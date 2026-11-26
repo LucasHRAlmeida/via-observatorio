@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baselineAt": "2026-10-10T01:26:00-03:00",
+  "platforms": [
+    {
+      "id": "exemplo",
+      "name": "EXEMPLO DIDÁTICO — não é plataforma investigada",
+      "group": "Exemplo",
+      "scope": "Fonte e dado fictícios",
+      "status": "catalogado",
+      "note": "Substitua por fontes reais antes de utilizar.",
+      "links": [
+        {
+          "label": "LGPD (apenas norma, não prova de conduta)",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+          "source": "norma"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "norma": {
+      "title": "LGPD — exemplo de estrutura",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    }
+  },
+  "evidence": [
+    {
+      "id": "EXEMPLO-01",
+      "platform": "exemplo",
+      "title": "Exemplo de lacuna a revisar — sem fato demonstrado",
+      "kind": "Lacuna documental",
+      "domain": "LGPD",
+      "quote": "EXEMPLO DIDÁTICO: inserir trecho real e localização.",
+      "reason": "EXEMPLO: inserir hipótese de confronto com norma.",
+      "norm": "LGPD, art. 9º — conferir aplicabilidade",
+      "limit": "Dado fictício; não permite inferir infração.",
+      "next": "Inserir evidência primária real, data, versão e contraprovas.",
+      "refs": [
+        "norma"
+      ],
+      "collectedAt": "não coletado",
+      "reviewed": false
+    }
+  ]
+}
