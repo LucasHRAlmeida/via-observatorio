@@ -10,7 +10,7 @@
   "fonte_canonica_editorial": {
     "repo": "LucasHRAlmeida/via-hub",
     "modulo": "soberania-informacional/",
-    "nota": "Não anexado a esta sessão. Para importar o fonte do módulo é preciso add_repo via-hub. O fonte dos HTMLs do observatório (v0.1/v0.2/adendo) NÃO está versionado em repo: foi entregue em chat e salvo só no Dropbox/disco."
+    "nota": "Clonado na VM do titular (~/via/via-hub, HEAD 4f0e999, verificado em 26/11): módulo soberania-informacional/ com README.md, index.html (35312 B), estrutura.css, autonomia-operacional/, soberania-cognitiva/, docs/. O fonte dos HTMLs do observatório (v0.1/v0.2/adendo) NÃO está em repo nem na VM (busca por nome em ~/via e ~/work, 26/11): foi entregue em chat e salvo só no Dropbox/disco."
   },
   "regras_de_deposito": {
     "privado_aqui": "Material com processo interno da díade, IDs de terceiros, conta médica, caminhos de máquina — fica neste repo privado.",
@@ -28,7 +28,7 @@
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ja_no_repo",
-      "nota": "Documento fundador. Dados: ARXIV_PAPERS, FIVE_GAPS, HIDDEN_DRIFTS (inversão de custódia, fechamento epistêmico, sequestro de WANTING, lock-in/fragmentação), DOSSIER_POSTS P33–P324."
+      "nota": "Documento fundador. Dados: ARXIV_PAPERS, FIVE_GAPS, HIDDEN_DRIFTS (inversão de custódia, fechamento epistêmico, sequestro de WANTING, lock-in/fragmentação), DOSSIER_POSTS P33–P324. Origem: T9 da conversa Gemini 5e9f06ee36760a5f. Defeitos verificados em 26/11 (ver REGISTRO-LEITURA-GEMINI-2026-11-26): var(--pastel-tech-soft) indefinida; classes badge-dark e card-paper indefinidas; fallback de computeSHA256 não é SHA-256; react/react-dom só major e @babel/standalone sem versão; assinatura pré-preenchida com CRMs do titular. Preservado como original; correção iria para arquivo separado."
     },
     {
       "id": "via_guia_operacao",
@@ -124,6 +124,19 @@
       "destino": "via-observatorio (privado)",
       "status": "depositado",
       "caminho_repo": "fontes/dossies/DOSSIE_Meta-eleicoes-soberania_2026-10-17_v0.1.md"
+    },
+    {
+      "id": "REGISTRO-LEITURA-GEMINI-2026-11-26",
+      "titulo": "Registro de leitura — duas conversas do Gemini + extensão de exportação injetada",
+      "tipo": "Markdown",
+      "origem": "leitura em somente-leitura pelo Claude in Chrome: gemini.google.com/u/1/app/5e9f06ee36760a5f e /18aa3b65a7e81a76",
+      "data": "2026-11-26",
+      "eixo": ["modelos", "dark patterns", "perfilamento", "soberania algorítmica/informacional"],
+      "sensivel": true,
+      "destino": "via-observatorio (privado)",
+      "status": "depositado",
+      "caminho_repo": "fontes/registros/REGISTRO-LEITURA-GEMINI-2026-11-26.md",
+      "nota": "Estado vivo da recusa do Deep Research (pesquisa travada, favorece roteamento); padrões da conversa 'Reflexões sobre a Era da IA' (gancho de engajamento 3/3, bajulação, humano fora do laço); tiers 4 Hydrogen/Neon/Carbon; extensão de terceiros com leitura do DOM e falso ícone 'Claude promo'."
     },
     {
       "id": "via_observatorio_privacidade_v0.2",
