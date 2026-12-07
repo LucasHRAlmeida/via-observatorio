@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatório VIA · assimetria plataforma × usuário</title>
-<meta name="description" content="Observatório VIA: lente, vetores, registros datados, lacunas nomeadas e o ciclo de correção. Estado: proposto, privado, não publicado.">
+<meta name="description" content="Preview privado do Observatório VIA com 14 páginas de plataforma. Evidência pendente; não publicado.">
 <style>
 :root{--ink:#10222f;--mut:#51677a;--navy:#0C3E67;--teal:#19A6C9;--green:#2EAF53;--gold:#b9831a;--red:#a83232;--paper:#fbfcfd;--wash:#eef3f6;--line:#d3dee6;
 --r1:0 1px 0 #fff inset,0 1px 2px rgba(12,62,103,.10);--r2:0 1px 0 #fff inset,0 6px 18px rgba(12,62,103,.12);--r3:0 1px 0 #fff inset,0 18px 40px rgba(12,62,103,.18)}
@@ -34,7 +34,12 @@ h2 small{display:block;font-size:12px;letter-spacing:.14em;text-transform:upperc
 .sub{color:var(--mut);max-width:46rem;margin:0 0 22px}
 .meta{font-size:13px;color:var(--mut)}
 code{font:13px ui-monospace,Menlo,monospace;background:var(--wash);padding:1px 6px;border-radius:5px}
-.ouro{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:28px;align-items:start}
+.ouro{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;align-items:start}
+.firm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:20px}
+.firm-link{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--r1)}
+.firm-link:hover,.firm-link:focus-visible{border-color:var(--teal);box-shadow:var(--r2)}
+.firm-link strong,.firm-link span{display:block}.firm-link span{margin-top:3px;color:var(--mut);font-size:13px}
+.firm-note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--gold);background:#fff8e8;color:#4f4430}
 .ouro svg{width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(12,62,103,.15))}
 .ouro .node{cursor:pointer}.ouro .node circle{fill:#fff;stroke:var(--navy);stroke-width:2.5;transition:.15s}
 .ouro .node text{font:700 13px system-ui;fill:var(--ink);text-anchor:middle;pointer-events:none}
@@ -77,10 +82,11 @@ footer{padding:30px 0 56px;color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media print{nav.idx{display:none}.card,.detail{box-shadow:none}}
 </style>
+<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <a class="skip" href="#main">Ir ao conteúdo</a>
-<div class="state"><div class="shell"><b>ESTADO</b> · proposto, privado, não publicado · definição aguarda ratificação do titular (Human Gate) · repositório lido em 5 dez 2026</div></div>
+<div class="state"><div class="shell"><b>ESTADO</b> · proposto, privado, não publicado · definição aguarda ratificação do titular (Human Gate) · revisão editorial em 7 dez 2026 · pesquisa pendente</div></div>
 
 <header class="top"><div class="shell">
   <p class="k">Observatório VIA · soberania informacional e algorítmica</p>
@@ -90,7 +96,7 @@ footer{padding:30px 0 56px;color:var(--mut);font-size:14px}
 </div></header>
 
 <nav class="idx" aria-label="Seções"><div class="shell">
-  <a href="#anel">Anel</a><a href="#lente">Lente</a><a href="#relacoes">Relações</a><a href="#registros">Registros</a><a href="#lacunas">Lacunas</a><a href="#regra">Regra</a>
+  <a href="#anel">Anel</a><a href="#lente">Lente</a><a href="#relacoes">Relações</a><a href="#registros">Registros</a><a href="#empresas">Empresas · 14</a><a href="#lacunas">Lacunas</a><a href="#regra">Regra</a>
 </div></nav>
 
 <main id="main">
@@ -126,6 +132,26 @@ footer{padding:30px 0 56px;color:var(--mut);font-size:14px}
   <p class="meta" id="vazio" hidden>Nenhum registro neste cruzamento.</p>
 </div></section>
 
+<section id="empresas"><div class="shell">
+  <h2><small>Empresa a empresa</small>14 grupos, 14 páginas dedicadas</h2>
+  <p class="sub">A lista vem do guia de operação do repositório. Cada página separa o que já existe no corpus do que ainda precisa de fonte. O humor mira a interface e a retórica; alegação de fato pede prova e contraponto.</p>
+  <div class="firm-list"><a class="firm-link" href="empresas/google.html"><strong>Google / Alphabet</strong><span>Busca, IA e publicidade</span></a>
+    <a class="firm-link" href="empresas/meta.html"><strong>Meta / WhatsApp</strong><span>Atenção, recomendação e loop</span></a>
+    <a class="firm-link" href="empresas/apple.html"><strong>Apple</strong><span>Ecossistema, conta e escolhas</span></a>
+    <a class="firm-link" href="empresas/microsoft.html"><strong>Microsoft / LinkedIn</strong><span>Arestas retas; fontes igualmente retas</span></a>
+    <a class="firm-link" href="empresas/amazon.html"><strong>Amazon / AWS</strong><span>Marketplace e infraestrutura</span></a>
+    <a class="firm-link" href="empresas/bytedance.html"><strong>ByteDance / TikTok</strong><span>Recomendação e continuidade</span></a>
+    <a class="firm-link" href="empresas/x.html"><strong>X</strong><span>Distribuição e moderação</span></a>
+    <a class="firm-link" href="empresas/openai.html"><strong>OpenAI</strong><span>Carta, acesso e limites</span></a>
+    <a class="firm-link" href="empresas/anthropic.html"><strong>Anthropic</strong><span>Princípios e prática</span></a>
+    <a class="firm-link" href="empresas/nvidia.html"><strong>NVIDIA</strong><span>Infraestrutura e dependências</span></a>
+    <a class="firm-link" href="empresas/samsung.html"><strong>Samsung</strong><span>Dispositivo, serviços e nuvem</span></a>
+    <a class="firm-link" href="empresas/alibaba.html"><strong>Alibaba Cloud</strong><span>Região, contrato e fluxo</span></a>
+    <a class="firm-link" href="empresas/tencent.html"><strong>Tencent Cloud</strong><span>Brasil e fontes locais</span></a>
+    <a class="firm-link" href="empresas/baidu.html"><strong>Baidu</strong><span>Produto real versus página de investidores</span></a></div>
+  <p class="firm-note">Rascunho editorial privado. As páginas não atribuem infrações. A <a href="https://github.com/LucasHRAlmeida/via-observatorio/issues/3">Issue #3</a> pede pesquisa comparável via Perplexity antes de promover hipótese a achado.</p>
+</div></section>
+
 <section id="lacunas"><div class="shell">
   <h2><small>Lacunas</small>Prova que falta, com o próximo passo</h2>
   <p class="sub">Lacuna não é desculpa: é o nome da prova que o próximo passo precisa buscar. Os códigos abaixo são identificadores desta página e de <code>docs/DD-microsoft-brasil-2026-12-05.md</code>.</p>
@@ -141,7 +167,7 @@ footer{padding:30px 0 56px;color:var(--mut);font-size:14px}
 </main>
 
 <footer><div class="shell">
-  Iniciativa VIA — Vida Integrada e Autônoma. Documento de trabalho de 5 de dezembro de 2026; não é assessoria jurídica nem representação à ANPD. Fontes: repositório privado <code>via-observatorio</code> e leituras datadas indicadas em cada registro.
+  Iniciativa VIA — Vida Integrada e Autônoma. Preview editorial de 7 de dezembro de 2026; não é assessoria jurídica nem representação à ANPD. Fontes: repositório privado <code>via-observatorio</code> e leituras datadas indicadas em cada registro.
 </div></footer>
 
 <script>
@@ -158,7 +184,8 @@ var ART=[
  {id:"ms",nome:"dados/microsoft_registros_para_mesclar.json",tipo:"JSON, 13/10/2026",decl:[],toca:["perf","sob"],estado:"6 registros, reviewed:false"},
  {id:"feed",nome:"dados/via_feed_exemplo.json",tipo:"JSON, esquema",decl:[],toca:[],estado:"fictício, não importável como dado"},
  {id:"man",nome:"proveniencia/manifest.json",tipo:"JSON",decl:["mod","dark","perf","sob"],toca:[],estado:"consolidado 26/11/2026"},
- {id:"dd",nome:"docs/DD-microsoft-brasil-2026-12-05.md",tipo:"Markdown, due diligence",decl:[],toca:["perf","sob"],estado:"rascunho para revisão adversarial"}
+ {id:"dd",nome:"docs/DD-microsoft-brasil-2026-12-05.md",tipo:"Markdown, due diligence",decl:[],toca:["perf","sob"],estado:"rascunho para revisão adversarial"},
+ {id:"companies",nome:"observatorio/empresas/ (14 páginas)",tipo:"HTML estático",decl:[],toca:["mod","dark","perf","sob"],estado:"rascunhos editoriais; evidência pendente · issue #3"}
 ];
 
 var NOS=[
@@ -175,8 +202,8 @@ var NOS=[
   fato:"O guia descreve 20 cartões (3 análises documentais, 17 serviços), base de 10/10/2026 e o contador de infrações demonstradas em zero.",
   art:["guia"],lim:"O HTML do painel não está no Git nem na VM (busca de 26/11). Sem o arquivo, os cartões não são recuperáveis."},
  {t:"Dados",rel:"expõem",para:"Proveniência",
-  fato:"Seis registros sobre a Microsoft (precedente, contraprova, lacunas), um feed de exemplo explicitamente fictício e a due diligence documental que os confronta com a LGPD e o CDC.",
-  art:["ms","feed","dd"],lim:"Todos os registros Microsoft têm reviewed:false. Importar o JSON substitui a base inteira. A due diligence aguarda revisão adversarial."},
+  fato:"Seis registros sobre a Microsoft, um feed de exemplo fictício, a due diligence e 14 páginas editoriais por plataforma. As páginas deixam fontes e contrapontos pendentes em vez de preencher lacunas com suposições.",
+  art:["ms","feed","dd","companies"],lim:"Todos os registros Microsoft têm reviewed:false. As páginas de empresas não são achados: aguardam pesquisa comparável, revisão de fonte e contraponto (issue #3)."},
  {t:"Proveniência",rel:"devolve o erro a",para:"Estatuto",
   fato:"O manifest registra hashes, destino e os defeitos do estatuto: variável CSS indefinida, classes sem regra, fallback que não é SHA-256, dependências sem versão fixa, assinatura pré-preenchida.",
   art:["man"],lim:"Regra do manifest: o original fica preservado e a correção vai para arquivo separado."}
@@ -215,7 +242,8 @@ var REG=[
   l:"Não é multa nem condenação por violação atual. Instrumento integral e anexo de interface seguem por ler."},
  {r:"INFERIDO",e:["perf","sob"],t:"Due diligence: diagnóstico obrigatório reaparece em ofertas personalizadas",d:"2026-12-05",f:"docs/DD-microsoft-brasil-2026-12-05.md, A4 · não revisado",
   x:"A documentação do Windows afirma que, com ofertas personalizadas ativadas, dados de diagnóstico obrigatórios podem personalizar ofertas e ser combinados com outros serviços e dados de terceiros. Complementa MS-03 sem substituí-lo.",
-  l:"Estado inicial da opção e indução de escolha não observados."}
+  l:"Estado inicial da opção e indução de escolha não observados."},
+ {r:"LACUNA",e:["mod","dark","perf","sob"],t:"14 páginas de plataforma aguardam evidência e contraponto",d:"2026-12-07",f:"observatorio/empresas/ · issue #3",x:"O guia nomeia Google, Meta/WhatsApp, Apple, Microsoft/LinkedIn, Amazon/AWS, ByteDance/TikTok, X, OpenAI, Anthropic, NVIDIA, Samsung, Alibaba Cloud, Tencent Cloud e Baidu. As páginas deste preview são esqueletos editoriais.",l:"Sem fonte atual por produto e país, não afirmar prática, intenção, violação ou efeito."}
 ];
 
 var GAPS=[
@@ -229,7 +257,8 @@ var GAPS=[
  ["G-ANPD","Lista primária de sanções da ANPD não aberta.","Consultar a fonte oficial e registrar data."],
  ["G-URL","Citações da due diligence sem URL e data de acesso nesta cópia.","Revisor adversarial completa a seção 3 do documento."],
  ["G-ROTEAMENTO","Roteamento versus filtro de conteúdo não separados no app Gemini.","Mesma tarefa no app e no CLI, sem extensão de terceiro."],
- ["G-HASH","Hash isolado não autentica publicação; fallback do estatuto não é SHA-256.","Errata em arquivo separado; original e sha256 do manifest preservados."]
+ ["G-HASH","Hash isolado não autentica publicação; fallback do estatuto não é SHA-256.","Errata em arquivo separado; original e sha256 do manifest preservados."],
+ ["G-BIGTECH","14 páginas dedicadas, com pesquisa e contrapontos ainda pendentes.","Confrontar as páginas com o levantamento da issue #3 antes de qualquer publicação."]
 ];
 
 function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
@@ -338,3 +367,4 @@ function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cl
 </script>
 </body>
 </html>
+
