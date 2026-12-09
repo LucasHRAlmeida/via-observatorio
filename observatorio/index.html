@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatório VIA · assimetria plataforma × usuário</title>
+<meta name="description" content="Preview privado do Observatório VIA com 14 páginas de plataforma. Evidência pendente; não publicado.">
+<style>
+:root{--ink:#10222f;--mut:#51677a;--navy:#0C3E67;--teal:#19A6C9;--green:#2EAF53;--gold:#b9831a;--red:#a83232;--paper:#fbfcfd;--wash:#eef3f6;--line:#d3dee6;
+--r1:0 1px 0 #fff inset,0 1px 2px rgba(12,62,103,.10);--r2:0 1px 0 #fff inset,0 6px 18px rgba(12,62,103,.12);--r3:0 1px 0 #fff inset,0 18px 40px rgba(12,62,103,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--navy);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-44px;background:#fff;padding:8px 12px;z-index:9}.skip:focus{top:8px}
+.shell{width:min(1120px,calc(100% - 32px));margin:auto}
+.state{background:var(--ink);color:#dfeaf1;font-size:12px;letter-spacing:.06em;padding:8px 0}
+.state b{color:#ffd37a}
+.top{background:linear-gradient(180deg,var(--navy),#0a3052);color:#fff;padding:44px 0 36px;box-shadow:var(--r3);position:relative}
+.top .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7fd6ee;margin:0}
+.top h1{font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.04em;margin:10px 0 14px;max-width:18ch}
+.top p.l{max-width:44rem;color:#cfe0eb;font-size:clamp(16px,2vw,20px)}
+.gauges{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 18px;min-width:128px}
+.g strong{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.g span{font-size:12px;color:#b9cfdd}
+.g.zero strong{color:#8de3a8}
+nav.idx{position:sticky;top:0;z-index:5;background:rgba(251,252,253,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.idx .shell{display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}
+nav.idx a{padding:6px 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:650;color:var(--mut)}
+nav.idx a:hover{background:var(--wash);color:var(--navy)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;line-height:1.12;margin:0 0 6px}
+h2 small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);max-width:46rem;margin:0 0 22px}
+.meta{font-size:13px;color:var(--mut)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--wash);padding:1px 6px;border-radius:5px}
+.ouro{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;align-items:start}
+.firm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:20px}
+.firm-link{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;box-shadow:var(--r1)}
+.firm-link:hover,.firm-link:focus-visible{border-color:var(--teal);box-shadow:var(--r2)}
+.firm-link strong,.firm-link span{display:block}.firm-link span{margin-top:3px;color:var(--mut);font-size:13px}
+.firm-note{margin-top:16px;padding:14px 16px;border-left:4px solid var(--gold);background:#fff8e8;color:#4f4430}
+.ouro svg{width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(12,62,103,.15))}
+.ouro .node{cursor:pointer}.ouro .node circle{fill:#fff;stroke:var(--navy);stroke-width:2.5;transition:.15s}
+.ouro .node text{font:700 13px system-ui;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.ouro .node.on circle{fill:var(--navy)}.ouro .node.on text{fill:#fff}
+.ouro .node:focus-visible circle{stroke:var(--teal);stroke-width:5}
+.ouro .edge{stroke:var(--teal);stroke-width:2.4;fill:none}
+.ouro .back{stroke:var(--gold);stroke-width:2.8;fill:none;stroke-dasharray:6 5}
+.ouro .lbl{font:600 10.5px system-ui;fill:var(--mut);text-anchor:middle}
+.detail{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--r2);min-height:330px}
+.detail h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.rel{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:10px 0 2px}
+.detail ul{padding-left:18px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--r1);transition:box-shadow .15s,transform .15s;position:relative}
+.card:hover{box-shadow:var(--r2);transform:translateY(-1px)}
+.card h3{margin:6px 0;font-size:17px;line-height:1.3}
+.card p{margin:6px 0;font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 9px}
+.t-VERIFICADO{background:#e5f6ea;color:#14672f}.t-INFERIDO{background:#e2f4fa;color:#0b4a63}.t-PROPOSTO{background:#fff3d6;color:#6b4e00}.t-LACUNA{background:#fbe6e6;color:#8a2020}
+.lim{border-left:3px solid var(--line);padding-left:10px;color:var(--mut);font-size:14px}
+.card .eix{font-size:12px;color:var(--navy);font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center}
+.bar b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.bar button{font:inherit;font-size:14px;font-weight:650;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;box-shadow:var(--r1)}
+.bar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;box-shadow:var(--r2);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--wash);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+td.c{text-align:center;font-weight:800;color:var(--teal)}td.c.f{color:var(--navy)}
+tr:last-child td{border-bottom:0}
+.vec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vec .card{border-top:4px solid var(--green)}
+.gap{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gap code{align-self:start;color:var(--red);background:#fbe6e6}
+.gap p{margin:0}.gap .nx{color:var(--mut);font-size:14px}
+.big0{font-size:96px;line-height:.9;font-weight:900;letter-spacing:-.06em;color:var(--navy);margin:0;font-variant-numeric:tabular-nums}
+footer{padding:30px 0 56px;color:var(--mut);font-size:14px}
+@media(max-width:820px){.ouro{grid-template-columns:1fr}.gap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{nav.idx{display:none}.card,.detail{box-shadow:none}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<div class="state"><div class="shell"><b>ESTADO</b> · proposto, privado, não publicado · definição aguarda ratificação do titular (Human Gate) · revisão editorial em 7 dez 2026 · pesquisa pendente</div></div>
+
+<header class="top"><div class="shell">
+  <p class="k">Observatório VIA · soberania informacional e algorítmica</p>
+  <h1>Quem sabe o quê, antes de quem escolhe.</h1>
+  <p class="l">O Observatório é a análise da assimetria entre plataforma e usuário. Esta página reúne, num só objeto, a lente, os vetores do estatuto fundador, os registros datados, as lacunas nomeadas e o ciclo pelo qual cada erro volta a corrigir a origem.</p>
+  <div class="gauges" id="gauges" aria-label="Painel de contagem"></div>
+</div></header>
+
+<nav class="idx" aria-label="Seções"><div class="shell">
+  <a href="#anel">Anel</a><a href="#lente">Lente</a><a href="#relacoes">Relações</a><a href="#registros">Registros</a><a href="#empresas">Empresas · 14</a><a href="#lacunas">Lacunas</a><a href="#regra">Regra</a>
+</div></nav>
+
+<main id="main">
+
+<section id="anel"><div class="shell">
+  <h2><small>Ouroboros</small>O ciclo, com as relações escritas</h2>
+  <p class="sub">Seis nós, cada um ligado ao seguinte por uma relação nomeada. Selecione um nó. A seta tracejada é o retorno: o que a leitura acha de errado volta ao estatuto como errata em arquivo separado, sem reescrever o original.</p>
+  <div class="ouro">
+    <svg id="ring" viewBox="0 0 520 520" role="group" aria-label="Anel de seis nós"></svg>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="lente"><div class="shell">
+  <h2><small>Lente e vetores</small>Quatro eixos, quatro vetores</h2>
+  <p class="sub">Definição de trabalho em <code>docs/definicao.md</code>, estado PROPOSTO. Os vetores vêm do estatuto fundador (<code>HIDDEN_DRIFTS</code>); aqui aparecem em paráfrase, sem o código React.</p>
+  <div class="vec" id="vec"></div>
+  <p class="meta" style="margin-top:14px">Cadeia de perfilamento, conforme a definição: coleta → circulação → enriquecimento → inferência → reempacotamento → consequência. Cada elo exige prova própria; existência de SDK não é prova de venda.</p>
+</div></section>
+
+<section id="relacoes"><div class="shell">
+  <h2><small>Relações</small>Qual artefato sustenta qual eixo</h2>
+  <p class="sub">Matriz construída a partir dos campos <code>eixo</code> do manifest e do conteúdo lido. Marca cheia: o artefato declara o eixo. Marca vazada: o artefato toca o eixo sem declará-lo.</p>
+  <div class="tw"><table id="mx"></table></div>
+</div></section>
+
+<section id="registros"><div class="shell">
+  <h2><small>Registros</small>O que está datado e com que rótulo</h2>
+  <p class="sub">Filtro local por rótulo e por eixo. Rótulos: VERIFICADO (lido na fonte citada), INFERIDO (liga dois verificados), PROPOSTO (espera o titular), LACUNA (prova a buscar).</p>
+  <div class="bar" id="f1" role="toolbar" aria-label="Rótulo"><b>Rótulo</b></div>
+  <div class="bar" id="f2" role="toolbar" aria-label="Eixo"><b>Eixo</b></div>
+  <div class="grid" id="cards"></div>
+  <p class="meta" id="vazio" hidden>Nenhum registro neste cruzamento.</p>
+</div></section>
+
+<section id="empresas"><div class="shell">
+  <h2><small>Empresa a empresa</small>14 grupos, 14 páginas dedicadas</h2>
+  <p class="sub">A lista vem do guia de operação do repositório. Cada página separa o que já existe no corpus do que ainda precisa de fonte. O humor mira a interface e a retórica; alegação de fato pede prova e contraponto.</p>
+  <div class="firm-list"><a class="firm-link" href="empresas/google.html"><strong>Google / Alphabet</strong><span>Busca, IA e publicidade</span></a>
+    <a class="firm-link" href="empresas/meta.html"><strong>Meta / WhatsApp</strong><span>Atenção, recomendação e loop</span></a>
+    <a class="firm-link" href="empresas/apple.html"><strong>Apple</strong><span>Ecossistema, conta e escolhas</span></a>
+    <a class="firm-link" href="empresas/microsoft.html"><strong>Microsoft / LinkedIn</strong><span>Arestas retas; fontes igualmente retas</span></a>
+    <a class="firm-link" href="empresas/amazon.html"><strong>Amazon / AWS</strong><span>Marketplace e infraestrutura</span></a>
+    <a class="firm-link" href="empresas/bytedance.html"><strong>ByteDance / TikTok</strong><span>Recomendação e continuidade</span></a>
+    <a class="firm-link" href="empresas/x.html"><strong>X</strong><span>Distribuição e moderação</span></a>
+    <a class="firm-link" href="empresas/openai.html"><strong>OpenAI</strong><span>Carta, acesso e limites</span></a>
+    <a class="firm-link" href="empresas/anthropic.html"><strong>Anthropic</strong><span>Princípios e prática</span></a>
+    <a class="firm-link" href="empresas/nvidia.html"><strong>NVIDIA</strong><span>Infraestrutura e dependências</span></a>
+    <a class="firm-link" href="empresas/samsung.html"><strong>Samsung</strong><span>Dispositivo, serviços e nuvem</span></a>
+    <a class="firm-link" href="empresas/alibaba.html"><strong>Alibaba Cloud</strong><span>Região, contrato e fluxo</span></a>
+    <a class="firm-link" href="empresas/tencent.html"><strong>Tencent Cloud</strong><span>Brasil e fontes locais</span></a>
+    <a class="firm-link" href="empresas/baidu.html"><strong>Baidu</strong><span>Produto real versus página de investidores</span></a></div>
+  <p class="firm-note">Rascunho editorial privado. As páginas não atribuem infrações. A <a href="https://github.com/LucasHRAlmeida/via-observatorio/issues/3">Issue #3</a> pede pesquisa comparável via Perplexity antes de promover hipótese a achado.</p>
+</div></section>
+
+<section id="lacunas"><div class="shell">
+  <h2><small>Lacunas</small>Prova que falta, com o próximo passo</h2>
+  <p class="sub">Lacuna não é desculpa: é o nome da prova que o próximo passo precisa buscar. Os códigos abaixo são identificadores desta página e de <code>docs/DD-microsoft-brasil-2026-12-05.md</code>.</p>
+  <div id="gaps"></div>
+</div></section>
+
+<section id="regra"><div class="shell">
+  <h2><small>Regra probatória</small>Contador de infrações demonstradas</h2>
+  <p class="big0" id="zero">0</p>
+  <p class="sub">Zero por desenho, herdado do guia de operação. Dado novo exige conclusão humana fora da página. A página não calcula, não sobe e não infere esse número. Fato observado, evidência preservada, hipótese nomeada, pedido proporcional.</p>
+  <p class="meta"><b>Fora desta página, de propósito:</b> conta pessoal, imagens, identificadores, caminhos de máquina e conversas permanecem na custódia privada. O código do estatuto fica no original, com os defeitos registrados no manifest. A publicação de qualquer peça sensível é Human Gate.</p>
+</div></section>
+</main>
+
+<footer><div class="shell">
+  Iniciativa VIA — Vida Integrada e Autônoma. Preview editorial de 7 de dezembro de 2026; não é assessoria jurídica nem representação à ANPD. Fontes: repositório privado <code>via-observatorio</code> e leituras datadas indicadas em cada registro.
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var EIXOS={mod:"Modelos",dark:"Dark patterns",perf:"Perfilamento",sob:"Soberania"};
+
+var ART=[
+ {id:"estatuto",nome:"estatuto-originario",tipo:"HTML/React, ~67 KB",decl:["dark","perf","sob"],toca:["mod"],estado:"original preservado"},
+ {id:"def",nome:"docs/definicao.md",tipo:"Markdown",decl:["mod","dark","perf","sob"],toca:[],estado:"PROPOSTO"},
+ {id:"guia",nome:"fontes/observatorio-html/via_guia_operacao.md",tipo:"Markdown, 10/10/2026",decl:["sob"],toca:["perf","dark"],estado:"depositado; HTML do painel ausente"},
+ {id:"reg",nome:"fontes/registros/ (4 registros)",tipo:"Markdown, out–nov/2026",decl:[],toca:["mod","dark","perf"],estado:"depositado"},
+ {id:"dos",nome:"fontes/dossies/DOSSIE_Meta-eleicoes…v0.1",tipo:"Markdown, 17/10/2026",decl:[],toca:["mod","perf","sob"],estado:"v0.1"},
+ {id:"ms",nome:"dados/microsoft_registros_para_mesclar.json",tipo:"JSON, 13/10/2026",decl:[],toca:["perf","sob"],estado:"6 registros, reviewed:false"},
+ {id:"feed",nome:"dados/via_feed_exemplo.json",tipo:"JSON, esquema",decl:[],toca:[],estado:"fictício, não importável como dado"},
+ {id:"man",nome:"proveniencia/manifest.json",tipo:"JSON",decl:["mod","dark","perf","sob"],toca:[],estado:"consolidado 26/11/2026"},
+ {id:"dd",nome:"docs/DD-microsoft-brasil-2026-12-05.md",tipo:"Markdown, due diligence",decl:[],toca:["perf","sob"],estado:"rascunho para revisão adversarial"},
+ {id:"companies",nome:"observatorio/empresas/ (14 páginas)",tipo:"HTML estático",decl:[],toca:["mod","dark","perf","sob"],estado:"rascunhos editoriais; evidência pendente · issue #3"}
+];
+
+var NOS=[
+ {t:"Estatuto",rel:"nomeia",para:"Lente",
+  fato:"Documento fundador em React, com ARXIV_PAPERS, FIVE_GAPS, HIDDEN_DRIFTS e DOSSIER_POSTS. Os quatro vetores: inversão de custódia, fechamento epistêmico, sequestro de WANTING, lock-in e fragmentação.",
+  art:["estatuto"],lim:"O estatuto é doutrina e código no mesmo arquivo. Só a doutrina migra, em paráfrase."},
+ {t:"Lente",rel:"organiza",para:"Instâncias",
+  fato:"A definição substitui o arquivo pelo olhar: assimetria entre plataforma e usuário, em quatro eixos.",
+  art:["def"],lim:"Estado PROPOSTO. Ratificar ou reescrever é decisão do titular."},
+ {t:"Instâncias",rel:"datam",para:"Painel",
+  fato:"Registros e dossiê aplicam os vetores a casos com data, fonte e rótulo; o dossiê eleitoral separa imprensa, negativa da empresa e hipótese.",
+  art:["reg","dos"],lim:"Parte do material é imprensa e extração automática; o dossiê está em v0.1."},
+ {t:"Painel",rel:"prescreve a regra de",para:"Dados",
+  fato:"O guia descreve 20 cartões (3 análises documentais, 17 serviços), base de 10/10/2026 e o contador de infrações demonstradas em zero.",
+  art:["guia"],lim:"O HTML do painel não está no Git nem na VM (busca de 26/11). Sem o arquivo, os cartões não são recuperáveis."},
+ {t:"Dados",rel:"expõem",para:"Proveniência",
+  fato:"Seis registros sobre a Microsoft, um feed de exemplo fictício, a due diligence e 14 páginas editoriais por plataforma. As páginas deixam fontes e contrapontos pendentes em vez de preencher lacunas com suposições.",
+  art:["ms","feed","dd","companies"],lim:"Todos os registros Microsoft têm reviewed:false. As páginas de empresas não são achados: aguardam pesquisa comparável, revisão de fonte e contraponto (issue #3)."},
+ {t:"Proveniência",rel:"devolve o erro a",para:"Estatuto",
+  fato:"O manifest registra hashes, destino e os defeitos do estatuto: variável CSS indefinida, classes sem regra, fallback que não é SHA-256, dependências sem versão fixa, assinatura pré-preenchida.",
+  art:["man"],lim:"Regra do manifest: o original fica preservado e a correção vai para arquivo separado."}
+];
+
+var REG=[
+ {r:"PROPOSTO",e:["mod","dark","perf","sob"],t:"A lente espera ratificação",d:"2026-11-26",f:"docs/definicao.md",
+  x:"Quatro eixos escritos, estado PROPOSTO. \"Virar uma coisa só\" (reconciliar painel HTML, PWA de soberania e estatuto) segue pendente.",
+  l:"Sem ratificação, eixo não é cânone."},
+ {r:"LACUNA",e:["sob"],t:"O HTML do painel não está versionado",d:"2026-11-26",f:"proveniencia/manifest.json",
+  x:"O fonte dos HTMLs v0.1, v0.2 e adendo foi entregue em chat e salvo só em disco e Dropbox. O conector extrai texto, não bytes.",
+  l:"Cartões descritos no guia não são auditáveis."},
+ {r:"VERIFICADO",e:["dark","perf"],t:"O estatuto carrega defeitos verificáveis",d:"2026-11-26",f:"manifest · registro Gemini 26/11",
+  x:"var(--pastel-tech-soft) indefinida; badge-dark e card-paper sem regra; computeSHA256 com fallback que não calcula SHA-256; react e @babel/standalone sem versão fixa.",
+  l:"Defeito do artefato, não de plataforma."},
+ {r:"VERIFICADO",e:["sob"],t:"Precedente MPF × Microsoft (2020) sobre consentimento no Windows 10",d:"2026-10-13",f:"MS-H01",
+  x:"Norma de confronto: LGPD art. 5º, XII; CDC art. 6º, III. No repo, apoiado em imprensa e notícia de tribunal.",
+  l:"Precedente histórico não equivale a status atual. Termo integral não lido no repo."},
+ {r:"VERIFICADO",e:["sob"],t:"Encarregado nomeado e canal LGPD para o Brasil",d:"2026-10-13",f:"MS-01 · contraprova",
+  x:"Norma: LGPD art. 41, § 1º. Canal por formulário.",
+  l:"Tempo e qualidade de resposta não testados."},
+ {r:"LACUNA",e:["perf"],t:"Bases legais declaradas sem vínculo a cada finalidade",d:"2026-10-13",f:"MS-02",
+  x:"Confronto: LGPD arts. 8º, § 4º, 9º e 18, § 2º.",
+  l:"Leitura de cerca de 100 mil de 107 mil caracteres; avisos por produto não lidos."},
+ {r:"INFERIDO",e:["perf","sob"],t:"Diagnóstico necessário coletado independentemente de escolha",d:"2026-10-13",f:"MS-03 · indício condicionado",
+  x:"Confronto: LGPD arts. 7º, 9º, § 3º e 18, § 2º. Se necessário a que, e se isso alcança a finalidade comercial, depende da interface.",
+  l:"A declaração não prova a interface do Windows 11 no Brasil."},
+ {r:"VERIFICADO",e:["sob"],t:"Revogação de consentimento e oposição declaradas",d:"2026-10-13",f:"MS-04 · contraprova",
+  x:"Confronto: LGPD arts. 8º, § 5º e 18, § 2º.",l:"Funcionamento efetivo não testado."},
+ {r:"LACUNA",e:["sob"],t:"Situação sancionatória na ANPD sem fonte primária",d:"2026-10-13",f:"MS-05",
+  x:"Confronto: LGPD arts. 52 a 55-K.",l:"Sem acesso à fonte primária da ANPD."},
+ {r:"VERIFICADO",e:["mod","perf"],t:"Litígio eleitoral na distribuição: fato, negativa e hipótese separados",d:"2026-10-17",f:"fontes/dossies (v0.1)",
+  x:"O dossiê separa imprensa datada, nota da empresa e hipótese, sem atribuir ilicitude.",l:"Decisão e comunicados em fonte primária ainda a ler."},
+ {r:"INFERIDO",e:["perf","sob"],t:"Due diligence: a decisão judicial sobre o TAC corrige o cartão MS-H01",d:"2026-12-05",f:"docs/DD-microsoft-brasil-2026-12-05.md, A11 · não revisado",
+  x:"Decisão da ACP 5009507-78.2018.4.03.6100 transcreve o TAC de 15/05/2020: interface de instalação com escolha livre, informada e inequívoca; escopo em versões consumidoras do Windows 10; R$ 2,5 milhões pagos sem reconhecimento de responsabilidade ou culpa. O acordo de 2024 com a União é outro ato.",
+  l:"Não é multa nem condenação por violação atual. Instrumento integral e anexo de interface seguem por ler."},
+ {r:"INFERIDO",e:["perf","sob"],t:"Due diligence: diagnóstico obrigatório reaparece em ofertas personalizadas",d:"2026-12-05",f:"docs/DD-microsoft-brasil-2026-12-05.md, A4 · não revisado",
+  x:"A documentação do Windows afirma que, com ofertas personalizadas ativadas, dados de diagnóstico obrigatórios podem personalizar ofertas e ser combinados com outros serviços e dados de terceiros. Complementa MS-03 sem substituí-lo.",
+  l:"Estado inicial da opção e indução de escolha não observados."},
+ {r:"LACUNA",e:["mod","dark","perf","sob"],t:"14 páginas de plataforma aguardam evidência e contraponto",d:"2026-12-07",f:"observatorio/empresas/ · issue #3",x:"O guia nomeia Google, Meta/WhatsApp, Apple, Microsoft/LinkedIn, Amazon/AWS, ByteDance/TikTok, X, OpenAI, Anthropic, NVIDIA, Samsung, Alibaba Cloud, Tencent Cloud e Baidu. As páginas deste preview são esqueletos editoriais.",l:"Sem fonte atual por produto e país, não afirmar prática, intenção, violação ou efeito."}
+];
+
+var GAPS=[
+ ["G-RATIF","Definição e quatro eixos sem ratificação.","Titular ratifica ou reescreve docs/definicao.md."],
+ ["G-PAINEL","HTML do painel (v0.1, v0.2, adendo) fora do Git.","Importar o fonte do disco/Dropbox; sem ele, nenhum cartão é republicável."],
+ ["G-NORMA","Artigos da LGPD e da Constituição citados no módulo sem conferência datada no Planalto (issue #1 do repo).","Reler no Planalto e gravar a data da consulta."],
+ ["G-TAC","Termo integral do TAC e anexo de interface não lidos.","Obter o instrumento e o Anexo 1; delimitar extensão ao Windows 11."],
+ ["G-WIN11","Tela de instalação do Windows 11 no Brasil não capturada.","Captura datada, com versão e configuração inicial."],
+ ["G-OFERTAS","Estado inicial e indução da opção de ofertas personalizadas.","Teste em instalação limpa."],
+ ["G-TRANSF","Mecanismo de transferência internacional por produto.","Pedido por produto: exportador, importador, países, categorias, finalidade, retenção, mecanismo."],
+ ["G-ANPD","Lista primária de sanções da ANPD não aberta.","Consultar a fonte oficial e registrar data."],
+ ["G-URL","Citações da due diligence sem URL e data de acesso nesta cópia.","Revisor adversarial completa a seção 3 do documento."],
+ ["G-ROTEAMENTO","Roteamento versus filtro de conteúdo não separados no app Gemini.","Mesma tarefa no app e no CLI, sem extensão de terceiro."],
+ ["G-HASH","Hash isolado não autentica publicação; fallback do estatuto não é SHA-256.","Errata em arquivo separado; original e sha256 do manifest preservados."],
+ ["G-BIGTECH","14 páginas dedicadas, com pesquisa e contrapontos ainda pendentes.","Confrontar as páginas com o levantamento da issue #3 antes de qualquer publicação."]
+];
+
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+
+(function(){
+ var g=document.getElementById("gauges");
+ [[ART.length,"artefatos integrados"],[REG.length,"registros datados"],[GAPS.length,"lacunas nomeadas"],[0,"infrações demonstradas"]].forEach(function(p,i){
+  var d=el("div","g"+(i===3?" zero":""));d.appendChild(el("strong",null,String(p[0])));d.appendChild(el("span",null,p[1]));g.appendChild(d)});
+})();
+
+(function(){
+ var svg=document.getElementById("ring"),NS="http://www.w3.org/2000/svg",cx=260,cy=260,R=190,n=NOS.length,pts=[],r=36;
+ function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+ var defs=mk("defs",{});
+ [["ah","#19A6C9"],["ab","#b9831a"]].forEach(function(m){
+  var mm=mk("marker",{id:m[0],viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"});
+  mm.appendChild(mk("path",{d:"M0 0L10 5L0 10z",fill:m[1]}));defs.appendChild(mm)});
+ svg.appendChild(defs);
+ var i;
+ for(i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a),a])}
+ for(i=0;i<n;i++){
+  var j=(i+1)%n,a1=pts[i][2],a2=a1+2*Math.PI/n,sa=a1+0.30,ea=a2-0.30;
+  var x1=cx+R*Math.cos(sa),y1=cy+R*Math.sin(sa),x2=cx+R*Math.cos(ea),y2=cy+R*Math.sin(ea),back=(j===0);
+  svg.appendChild(mk("path",{d:"M"+x1+" "+y1+" A"+R+" "+R+" 0 0 1 "+x2+" "+y2,"class":back?"back":"edge","marker-end":"url(#"+(back?"ab":"ah")+")"}));
+  var t=mk("text",{x:cx+(R+44)*Math.cos((a1+a2)/2),y:cy+(R+44)*Math.sin((a1+a2)/2),"class":"lbl"});
+  t.textContent=NOS[i].rel;svg.appendChild(t);
+ }
+ var c=mk("text",{x:cx,y:cy-4,"class":"lbl",style:"font-size:13px;font-weight:800"});c.textContent="assimetria";svg.appendChild(c);
+ var c2=mk("text",{x:cx,y:cy+14,"class":"lbl"});c2.textContent="plataforma × usuário";svg.appendChild(c2);
+ var groups=[],det=document.getElementById("detail");
+ function sel(k){
+  groups.forEach(function(g,q){g.classList.toggle("on",q===k)});
+  var no=NOS[k];det.textContent="";
+  det.appendChild(el("p","meta","Nó "+(k+1)+" de "+NOS.length));
+  det.appendChild(el("h3",null,no.t));
+  det.appendChild(el("p",null,no.fato));
+  det.appendChild(el("div","rel",no.t+" "+no.rel+" → "+no.para+(k===NOS.length-1?" (retorno ao início do anel)":"")));
+  var ul=el("ul");
+  no.art.forEach(function(id){var a=ART.filter(function(x){return x.id===id})[0];ul.appendChild(el("li",null,a.nome+" · "+a.tipo+" · "+a.estado))});
+  det.appendChild(ul);
+  det.appendChild(el("p","lim","Limite: "+no.lim));
+ }
+ NOS.forEach(function(no,k){
+  var g=mk("g",{"class":"node",tabindex:"0",role:"button","aria-label":"Nó "+(k+1)+": "+no.t});
+  g.appendChild(mk("circle",{cx:pts[k][0],cy:pts[k][1],r:r}));
+  var t=mk("text",{x:pts[k][0],y:pts[k][1]+4});t.textContent=no.t;g.appendChild(t);
+  g.addEventListener("click",function(){sel(k)});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(k)}});
+  svg.appendChild(g);groups.push(g);
+ });
+ sel(0);
+})();
+
+(function(){
+ var V=[["Inversão de custódia","A plataforma retém o que a pessoa precisa para exportar, contestar ou apagar.","sob"],
+        ["Fechamento epistêmico","A interface responde como se a lacuna já fosse fato.","dark"],
+        ["Sequestro de WANTING","O próximo desejo já vem escrito: a pergunta final puxa o turno seguinte.","dark"],
+        ["Lock-in e fragmentação","Sair custa mais que entrar; o corpus se parte entre contas, discos e vendors.","sob"]];
+ var c=document.getElementById("vec");
+ V.forEach(function(v){var d=el("article","card");d.appendChild(el("span","eix",EIXOS[v[2]]));d.appendChild(el("h3",null,v[0]));d.appendChild(el("p",null,v[1]));c.appendChild(d)});
+})();
+
+(function(){
+ var t=document.getElementById("mx"),h=el("tr");
+ h.appendChild(el("th",null,"Artefato"));
+ Object.keys(EIXOS).forEach(function(k){h.appendChild(el("th",null,EIXOS[k]))});
+ h.appendChild(el("th",null,"Estado"));t.appendChild(h);
+ ART.forEach(function(a){
+  var r=el("tr"),td=el("td",null,a.nome);td.appendChild(el("div","meta",a.tipo));r.appendChild(td);
+  Object.keys(EIXOS).forEach(function(k){
+   var f=a.decl.indexOf(k)>-1,o=a.toca.indexOf(k)>-1;
+   var c=el("td","c"+(f?" f":""),f?"●":(o?"○":""));
+   c.setAttribute("aria-label",f?"declara":(o?"toca":"sem relação"));r.appendChild(c)});
+  r.appendChild(el("td",null,a.estado));t.appendChild(r)});
+})();
+
+(function(){
+ var fr="todos",fe="todos",c=document.getElementById("cards"),vz=document.getElementById("vazio");
+ function mkBtns(box,items,set){
+  items.forEach(function(it,i){
+   var b=el("button",null,it[1]);b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");
+   b.addEventListener("click",function(){Array.prototype.forEach.call(box.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");set(it[0]);draw()});
+   box.appendChild(b)});
+ }
+ mkBtns(document.getElementById("f1"),[["todos","Todos"],["VERIFICADO","Verificado"],["INFERIDO","Inferido"],["PROPOSTO","Proposto"],["LACUNA","Lacuna"]],function(v){fr=v});
+ var ex=[["todos","Todos"]];Object.keys(EIXOS).forEach(function(k){ex.push([k,EIXOS[k]])});
+ mkBtns(document.getElementById("f2"),ex,function(v){fe=v});
+ function draw(){
+  c.textContent="";var n=0;
+  REG.forEach(function(x){
+   if((fr!=="todos"&&x.r!==fr)||(fe!=="todos"&&x.e.indexOf(fe)<0))return;n++;
+   var d=el("article","card"),p=el("p");
+   p.appendChild(el("span","tag t-"+x.r,x.r));p.appendChild(el("span","meta"," "+x.d+" · "+x.f));d.appendChild(p);
+   d.appendChild(el("h3",null,x.t));d.appendChild(el("p",null,x.x));d.appendChild(el("p","lim","Limite: "+x.l));
+   d.appendChild(el("p","eix",x.e.map(function(k){return EIXOS[k]}).join(" · ")));c.appendChild(d)});
+  vz.hidden=n!==0;
+ }
+ draw();
+})();
+
+(function(){
+ var b=document.getElementById("gaps");
+ GAPS.forEach(function(g){var r=el("div","gap");r.appendChild(el("code",null,g[0]));var d=el("div");d.appendChild(el("p",null,g[1]));d.appendChild(el("p","nx","Próximo passo: "+g[2]));r.appendChild(d);b.appendChild(r)});
+})();
+})();
+</script>
+</body>
+</html>
+

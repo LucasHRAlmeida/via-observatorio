@@ -1,0 +1,41 @@
+:root{color-scheme:light;--ink:#10222f;--mut:#51677a;--paper:#f5f7f8;--card:#fff;--line:#cbd6dc;--accent:#145f86;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
+.frame{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+.company-head{background:#102b40;color:#fff;padding:22px 0 44px;border-bottom:5px solid var(--accent)}
+.crumb{display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:34px}.crumb a{color:#d9ebf1}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+.company-head .eyebrow{color:#a8dced}.head-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.02;letter-spacing:-.045em;margin:0}
+.status{display:inline-block;max-width:290px;border:1px solid rgba(255,255,255,.48);padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.dek{font-size:clamp(19px,3vw,25px);line-height:1.35;max-width:720px;color:#dceaf1;margin:18px 0 0}
+.content{padding-block:24px 48px;display:grid;gap:16px}.alert{background:#fff3d8;border:1px solid #d2ad53;padding:13px 16px;color:#473b22}
+.panel{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:22px;box-shadow:0 3px 14px #10222f0d}
+h2{font-size:clamp(21px,3vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px}
+.panel p{margin:8px 0}.panel ul{padding-left:22px;margin:10px 0}.panel li+li{margin-top:8px}
+.cta{display:inline-block;margin-top:12px;border:1px solid var(--accent);padding:8px 12px;font-weight:700;text-decoration:none}
+.editorial{padding:17px 20px;border-left:5px solid var(--accent);background:#e9eff2}
+.editorial p{font:600 20px/1.3 Georgia,serif;margin:0}.editorial small{color:var(--mut)}
+.legal,.foot{font-size:13px;color:var(--mut)}.foot{padding-block:0 36px}
+.loop{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0}
+.loop li{counter-increment:step;border:1px solid var(--line);padding:14px;border-radius:var(--radius);background:#f8fafb}
+.loop li:before{content:"0" counter(step);display:block;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.1em}.loop b,.loop span{display:block}
+.tension{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+blockquote{margin:16px 0;padding-left:16px;border-left:3px solid var(--accent);font:600 23px/1.35 Georgia,serif}
+.company--google{--accent:#2667bd}.company--meta{--accent:#5a5fd1}.company--apple{--accent:#333}
+.company--microsoft{--accent:#17658e;--radius:0px}.company--amazon{--accent:#855200}
+.company--bytedance{--accent:#9e235d}.company--x{--accent:#111}.company--openai{--accent:#087465}
+.company--anthropic{--accent:#965122}.company--nvidia{--accent:#25713a}.company--samsung{--accent:#2454a3}
+.company--alibaba{--accent:#a55100}.company--tencent{--accent:#176caa}.company--baidu{--accent:#2853a0}
+.company--microsoft .panel,.company--microsoft .status,.company--microsoft .editorial,.company--microsoft .loop li{border-radius:0;box-shadow:none}
+.company--microsoft .panel{border:1px solid var(--ink);border-left:6px solid var(--accent)}
+.company--microsoft .company-head{border-bottom-width:9px}
+.company--meta .loop li:nth-child(2){transform:translateY(7px)}.company--meta .loop li:nth-child(3){transform:translateY(14px)}
+.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+.catalog a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}
+.catalog a:hover{border-color:var(--accent);box-shadow:0 6px 18px #10222f18}
+.catalog strong,.catalog span{display:block}.catalog span{color:var(--mut);font-size:13px;margin-top:5px}
+@media(max-width:700px){.head-row{align-items:flex-start;flex-direction:column}.loop,.tension{grid-template-columns:1fr}.company--meta .loop li:nth-child(n){transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{scroll-behavior:auto!important}}
+
