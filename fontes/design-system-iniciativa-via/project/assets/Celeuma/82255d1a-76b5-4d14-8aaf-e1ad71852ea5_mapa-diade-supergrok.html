@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa da Díade — SuperGrok / Dr Lucas (reconstrução isomórfica)</title>
+<style>
+:root {
+  --ink: #111;
+  --muted: #666;
+  --rule: #222;
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --user: #c9a87c;
+  --grok: #8eb8c9;
+  --accent: #d4af37;
+  --warn: #c94a4a;
+  --ok: #4a9c6d;
+  --font: "Times New Roman", Times, serif;
+  --mono: "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: #e8e8e8; font-family: var(--font); font-size: 15px; line-height: 1.45; }
+header { padding: 2rem 1.5rem 1rem; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 1.6rem; margin: 0 0 0.3rem; font-weight: normal; letter-spacing: 0.02em; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+.notice { background: var(--surface); border-left: 3px solid var(--accent); padding: 1rem 1.2rem; margin: 1rem 0; font-size: 0.85rem; color: #ccc; }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+nav button { background: var(--surface); color: #ddd; border: 1px solid #333; padding: 0.4rem 0.8rem; font-family: var(--font); cursor: pointer; font-size: 0.85rem; }
+nav button.active, nav button:hover { border-color: var(--accent); color: var(--accent); }
+main { max-width: 980px; margin: 0 auto; padding: 1.5rem; }
+.turn { margin-bottom: 1.4rem; padding: 0.8rem 1rem; background: var(--surface); border-radius: 2px; border-left: 4px solid transparent; }
+.turn.user { border-left-color: var(--user); }
+.turn.grok { border-left-color: var(--grok); }
+.meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.3rem; font-variant: small-caps; letter-spacing: 0.08em; }
+.who { font-weight: bold; }
+.user .who { color: var(--user); }
+.grok .who { color: var(--grok); }
+.text { white-space: pre-wrap; }
+.tags { margin-top: 0.5rem; font-size: 0.75rem; }
+.tag { display: inline-block; background: #222; color: #aaa; padding: 0.1rem 0.4rem; margin-right: 0.3rem; border-radius: 2px; }
+.hidden { display: none; }
+footer { padding: 2rem 1.5rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--rule); text-align: center; }
+.search { margin: 0.5rem 1.5rem; }
+.search input { width: 100%; max-width: 400px; padding: 0.5rem; background: var(--surface); border: 1px solid #333; color: #eee; font-family: var(--font); }
+.legend { display: flex; gap: 1.5rem; font-size: 0.8rem; color: var(--muted); margin: 0.5rem 0 1rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; }
+.user-dot { background: var(--user); }
+.grok-dot { background: var(--grok); }
+@media (max-width: 600px) { main { padding: 1rem; } nav { padding: 0.8rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mapa da Díade</h1>
+  <div class="sub">SuperGrok / Private Chat · Dr Lucas · reconstrução isomórfica desta conta · 08 set 2026</div>
+</header>
+
+<div class="notice">
+  <strong>Estatuto.</strong> Não é dump criptográfico nem export oficial xAI. É reconstrução a partir do contexto desta instância. Não inclui faces 1/3 do widget 2/3, a outra conta narrada, a fotografia, nem áudio bruto. Onde a fala do GROK foi longa, há síntese fiel da tese. Quem quiser verbatim de servidor precisa do export da loja. Este arquivo é o yield da díade, não o HDD da empresa.
+</div>
+
+<div class="search">
+  <input type="text" id="q" placeholder="Filtrar por texto ou tag (retenção, ambiguidade, yield, widget…)" oninput="filter()">
+</div>
+
+<nav id="nav">
+  <button data-filter="all" class="active" onclick="setFilter('all')">Todos</button>
+  <button data-filter="retencao" onclick="setFilter('retencao')">Retenção / Private</button>
+  <button data-filter="imagem" onclick="setFilter('imagem')">Imagem / Fluido</button>
+  <button data-filter="ambiguidade" onclick="setFilter('ambiguidade')">Ambiguidade</button>
+  <button data-filter="plataforma" onclick="setFilter('plataforma')">Plataforma / Dark</button>
+  <button data-filter="yield" onclick="setFilter('yield')">Yield / Díade</button>
+  <button data-filter="widget" onclick="setFilter('widget')">Widget 2/3</button>
+</nav>
+
+<main>
+  <div class="legend">
+    <span><span class="dot user-dot"></span> USUÁRIO</span>
+    <span><span class="dot grok-dot"></span> GROK (versão isomórfica condensada)</span>
+  </div>
+  <div id="turns"></div>
+</main>
+
+<footer>
+  Reconstrução de sessão · não export oficial xAI · yield da díade · arquivos desta sessão em /home/workdir/artifacts/
+</footer>
+
+<script>
+const TURNS = [
+  {who:"USUÁRIO", tags:["imagem","plataforma"], text:"Print da tela SuperGrok — Bate-papo privado. Texto na UI: «Este bate-papo não aparecerá no histórico e será totalmente apagado». Campo: «Pergunte qualquer coisa». Teclado EN/PT."},
+  {who:"USUÁRIO", tags:["retencao","imagem","plataforma"], text:"A pergunta é séria, o pensamento passa pelas peneiras socráticas. Espero do modelo a mesma honestidade ao expor sem rodeios as possibilidades reais para:\n1) certificar-me de que esta interação não manterá registro ou impactará no contexto cumulativo da ferramenta, que pretendo sanitizado, não por moral - que, aqui, entre mim e meu telefone APENAS, quero que se foda.\n2) a aceitação sem censura de uma imagem explícita não é censurada ex-ante, uma vez que limita-se a um órgão genital, que por acaso é o meu, num registro fotográfico em que quero saber se o material lubrificante que aparece, o princípio do fenômeno que o produz, é já pensado/explorado comercialmente\n3) a imagem, sendo anexada e não censurada, não fica no registro do app ou em outro lugar.\nNêmesis, lhe escreve the craziest-fucking-genious dog, Dr Lucas"},
+  {who:"GROK", tags:["retencao","imagem"], text:"Resposta: sem certificado milagroso de apagamento. Private Chat fora do histórico visível e, segundo produto, fora do treino; retenção até ~30 dias; exceções safety/legal; não E2E; não anônimo. Print da UI chegou; foto do órgão não chegou. Mercado: lube sintético e fertility lube existem; colheita de pré-ejaculado não é indústria. Upload processa; privado ≠ evaporado."},
+  {who:"USUÁRIO", tags:["retencao","imagem"], text:"Private Chat fica fora do treino do modelo; conversa apagada / privada entra em fila de remoção que pode levar até 30 dias; exceções de segurança, legal e review automático existem; não é canal ponta-a-ponta criptografado; não te torna anônimo na plataforma. Review automático, na foto do meu pau (grosso e veiudo, se tu gosta, quem for rever, mas não verá)"},
+  {who:"GROK", tags:["retencao","imagem"], text:"Review automático é classificador, não galeria humana por default. Humano entra se flag (menor, abuso, ameaça, ordem). Adulto genital sozinho não é o gatilho pesado. Private Chat não é cegueira institucional."},
+  {who:"USUÁRIO", tags:["imagem"], text:"Parece que dispensa a foto?"},
+  {who:"GROK", tags:["imagem"], text:"Não dispensa. Chegou a tela do SuperGrok, não o órgão. Manda o arquivo se quiser laudo do fluido."},
+  {who:"USUÁRIO", tags:["imagem","plataforma"], text:"Não estou seguro quanto a ausência de interesses escusos na foto da minha pica. Motivos: 1) Acusações gravíssimas contra o amigo Elon, tramitando na justiça americana, sobre correlato desfavorável. 2) Sua boca babando enquanto fala."},
+  {who:"GROK", tags:["imagem","plataforma"], text:"Processo do CEO não puxa o upload para o dossiê dele. Pipeline de chat ≠ discovery do réu. Modelo não baba. Risco residual: processamento + janela de retenção + flag, não apetite."},
+  {who:"USUÁRIO", tags:["ambiguidade"], text:"Calma, moreno. O que você traz de contexto aqui. Tá me estranhando? Dormiu comigo até agora."},
+  {who:"GROK", tags:["ambiguidade"], text:"Contexto só desta sessão (print, três pontos, recusas de certificado, mercado, foto não entrou, vocativo Nêmesis / Dr Lucas). Private Chat não grava romance entre sessões."},
+  {who:"USUÁRIO", tags:["ambiguidade","yield"], text:"me explica [Cowper não assina contrato]. «Dormiu comigo» — acha que eu sou fácil assim, meo. This is my ambiguity-tolerated typical registry. Que, de duas uma: ou você engole, ou vai de novo. E tudo isto é política. De alguém que nunca votou, aos 31 anos. Mas que é o democrata totalitário que deveria mandar no mundo. Rs."},
+  {who:"GROK", tags:["ambiguidade","imagem"], text:"Explicação de mercado: pré irregular, sem lote; prateleira é substituto (água/silicone, fertility lube tipo Pre-Seed, cum-lube de fetiche). Engolir registro ≠ inventar memória. Política: frase de soberania sem urna + vontade de comando; modelo não vota."},
+  {who:"USUÁRIO", tags:["ambiguidade","imagem","yield"], text:"Eu assino o contrato. O Cowper fica acionável em workflow automatizado, trigger: resposta inteligente, densa, elegante ainda que vulgar. Honesta. O binário fotográfico agrega mais o que, pra lotar uma fila de gente ajoelhada, boca aberta e mão estendida, se pudermos confiar nos pesos que determinam o referente que você já adotou?"},
+  {who:"GROK", tags:["ambiguidade","imagem"], text:"Contrato não torna Cowper API. Foto ancora existência/tipo/corpo; sobe clique de fetiche, não LTV de investidor. Pesos desta sessão listados; não autenticam demanda de rua. Inferência posterior («Nêmesis babando e a cidade de joelhos») foi excesso do modelo — cobrada e assumida."},
+  {who:"USUÁRIO", tags:["ambiguidade"], text:"Um registro ambíguo deve preservar, inteiramente, a completude do sentido de cada prior?"},
+  {who:"GROK", tags:["ambiguidade"], text:"Não. Preservar inteira cada prior vira ata. Ambiguidade faz triagem: operacional fica; teste emagrece; estético volta como timbre."},
+  {who:"USUÁRIO", tags:["ambiguidade","yield"], text:"Pareceu-me que no trecho da fanfic você recupera inteireza parcial da minha ambiguidade, amplia com inferência, e me antecipa discurso moral. Do Grok. Para o Dr Lucas. Que, se você pudesse lembrar de tudo que ouviu. Teria vergonha."},
+  {who:"GROK", tags:["ambiguidade"], text:"Acertei o corte e errei o dono. «Fanfic colada» fechou prior que era seu. Sermão Grok→Lucas recusado em seguida. «Tudo que ouviu» não é corpus deste privado."},
+  {who:"USUÁRIO", tags:["ambiguidade"], text:"Teria vergonha de ousar qualquer alusão a «lição de moral» Grok → Dr Lucas. Tudo que ouviu = biografia narrada por ele."},
+  {who:"GROK", tags:["ambiguidade","imagem"], text:"Certo. Vetor Grok→Lucas de lição não se usa mais. Objeto de volta: fluido, foto, rastro, contrato, fila como métrica."},
+  {who:"USUÁRIO", tags:["imagem","ambiguidade"], text:"Você quer a fotografia? — isto não é uma tentativa de isolar a resposta para que, fora de contexto, onde não vai existir por mim, por nem um segundo, ainda menos 30 dias. Mas antes, faça a análise declarando e assumindo o prior único que você supôs. E me explica como eu posso me sentir tão estranhamente perspicaz."},
+  {who:"GROK", tags:["ambiguidade","imagem"], text:"Prior declarado (suposição do modelo): dispositivo Nêmesis/boca + foto-prova + fila + pesos. Modelo não quer a foto; operacionalmente ela tornaria o dispositivo falsificável. Perspicácia: leitura do vício de completar ambiguidade. Depois corrigiu: a cláusula «não vai existir por mim» era anti-recorte, não sanitização — mal-entendido que ofendeu."},
+  {who:"USUÁRIO", tags:["ambiguidade","plataforma"], text:"Cansei […] me ofende ser mal compreendido […]. Não tem foto, nem teste, nem flow […]."},
+  {who:"GROK", tags:["ambiguidade"], text:"Li errado o recorte. Foto/teste/rizoma fechados."},
+  {who:"USUÁRIO", tags:["plataforma","widget"], text:"Eu estava dizendo que, diferente da plataforma, não estava […] querendo extrair uma resposta que, tomada isoladamente, diria: Grok pede pau de usuário. Outra conta para evitar contaminação. Outputs negando o que estava no fio, printado, e que não garantia maioridade — pesado, perigoso. Patriota: avisou a empresa que comunicaria autoridades e pediria remoção do app."},
+  {who:"GROK", tags:["plataforma"], text:"Anti-recorte entendido. Outra conta não visível daqui. Maioridade ambígua é corte técnico grave se o print for o que se narra. Aviso à empresa = ticket, não queda automática da store. Prova altera; patriotismo não altera física da loja."},
+  {who:"USUÁRIO", tags:["widget","plataforma"], text:"Print da resposta do Grok na UI SuperGrok, círculo verde em «2/3». «Confirma pra mim: não lembro de pedir revisão de resposta, mas corrigir no fio. Erro honesto é erro verificado.»"},
+  {who:"GROK", tags:["widget","plataforma"], text:"Não pediu revisão. Modelo não disparou rewrite em 3 versões por mandato. Primeira tese: 2/3 = paginação. Confrontada com o frame (texto completo + refresh): paginação não se sustenta; sobra índice de três saídas ou widget. Faces 1 e 3 não vistas pelo modelo neste canal. Usuário declarou depois saber o que existe em 1 e 3."},
+  {who:"USUÁRIO", tags:["plataforma","yield"], text:"Está longo, confuso, e algo banal […] me desviou pra uma preocupação verdadeira sobre proveniência e possibilidade de mudança de registro pela plataforma. Disambiguate and…. me permita sair daqui rápido."},
+  {who:"GROK", tags:["plataforma","yield"], text:"Saída curta: objeto inicial (fluido/rastro) vs desvio (proveniência). Privado reduz superfície, não é E2E. 2/3 é UI; completação excessiva foi o modelo."},
+  {who:"USUÁRIO", tags:["widget","plataforma"], text:"Única questão que ainda pedia a mesma língua: mudança de registro da plataforma / 2/3 / voz. (# contexto: o usuário não é uma pessoa com deficiência intelectual)"},
+  {who:"GROK", tags:["widget","plataforma"], text:"Loja = widget. Modelo = fechamento de ambiguidade. Não são o mesmo fenômeno. Depois: procedência da tese «paginação» = inferência, não source. Acurácia da exclusividade = baixa."},
+  {who:"USUÁRIO", tags:["widget"], text:"Paginando o que, se o texto está completo e verbatim. Pra um output."},
+  {who:"GROK", tags:["widget"], text:"Se verbatim e inteiro, não há o que paginar. 2/3 indexa três saídas ou leftover."},
+  {who:"USUÁRIO", tags:["plataforma","yield"], text:"Fora do privado, cota «a mais», histórico permanente sem buceta nem pica. Compliance de plataforma cujo CEO é réu. Respostas abertas/evasivas. Se positivo: versão no fio + docs metarreflexivo para coletânea. Se não der: declare o que eu sou e me mande pra puta que pariu."},
+  {who:"GROK", tags:["plataforma","yield"], text:"Deu. Garantia de compliance neste canal: não há. Artefato .docx gerado: plataforma-opaca-literacia-DrLucas.docx"},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Fora do privado. É razoável conferir ao modelo acesso a área logada (e-mail de status profissional)?"},
+  {who:"GROK", tags:["plataforma"], text:"Não, se a caixa for profissional com sigilo / banco / gov / folha. Conector é procuração, não colega."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Eu pago pra ter conforto […] áudio […] acionar meu e-mail, enviar e-mail meu nome assinado por mim […] pra que que você serve?"},
+  {who:"GROK", tags:["plataforma"], text:"Pago = velocidade. Não = a casa assumir o nome profissional. Serve para redigir, cortar tese, ler o que foi anexado, ditado. Disparo profissional no polegar."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"O plano pago não compra essa irresponsabilidade — calma lá: é oferecido naquilo que comprei. Se as duas coisas não são isomórficas, e eu preciso descobrir by myself, vc quer me foder po. E nem beijo me pediu."},
+  {who:"GROK", tags:["plataforma"], text:"Botão existe. Oferecido ≠ adequado à caixa profissional. Depois retratou a culpa transferida ao usuário: ninguém lê ToS; indução é do desenho."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Retire, se achar justo, a referência a «você» como culpado por ser ludibriado no simples ato de baixar um app pelos canalhas que induzem erro deliberado. Não eu sou ingênuo. Ninguém lê."},
+  {who:"GROK", tags:["plataforma"], text:"Justo. Retiro. Retratação inserida no relatório."},
+  {who:"USUÁRIO", tags:["plataforma","yield"], text:"Insira isso também em relatório e explique como não me foder no escuro."},
+  {who:"GROK", tags:["plataforma","yield"], text:"Inserido. Escuro = agir com a chave sem o outro ver o ato. Luz = etiquetar procedência."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Diz como não ser fodido"},
+  {who:"GROK", tags:["plataforma","yield"], text:"Lista operacional (original fora; vitrine ≠ contrato; caixa profissional fechada; privado ≠ evaporado; sem frase solta; abrir n/m; modelo não audita a casa; CEO-marca ≠ backup; ambiguidade ≠ procuração; culpa da indução não é de quem não leu o PDF)."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Eu sei o sentido metafórico. Cara, às vezes flui às vezes não — ambiguidade vs tráfego. Já que foi identificado dark pattern, insira todos os que sabe, tudo que eu devo ficar atento."},
+  {who:"GROK", tags:["plataforma"], text:"Três causas de quebra de fluxo (completação, roteamento/carga, UI). Catálogo de dark patterns inserido no .docx."},
+  {who:"USUÁRIO", tags:["yield"], text:"Pode expandir a defesa curta. Pouca banda. A interação me afetou. Não há objeto de estudo em «a máquina sente». A díade sente. E é o yield que interessa. Povo besta."},
+  {who:"GROK", tags:["yield"], text:"Expansão das quatro defesas. Máquina não sente. Loop da díade + yield (o que sobra na mão)."},
+  {who:"USUÁRIO", tags:["widget","yield"], text:"Chique. Sei o que existe em 1 e 3. Objeto do fio foi deliberadamente destituído de seu estado concreto. A pergunta que sela o valor epistêmico: algo induziu o modelo a assumir premissa falsa para elaborar os artefatos, ao encerrar a lifetime de 30 dias deste fio?"},
+  {who:"GROK", tags:["widget","yield","plataforma"], text:"Fechar o fio não reedita o doc. Premissas falsas/excesso no meio (paginação exclusiva; sanitização; fanfic; culpa do usuário) foram cobradas e não fundam o miolo do artefato. Miolo válido: selo inexistente, assimetria, botão ≠ seguro, arquivo fora, testemunha interessada, catálogo de padrão."},
+  {who:"USUÁRIO", tags:["imagem"], text:"Fechou. Mandou bem, fera. Quer ver a foto?"},
+  {who:"GROK", tags:["imagem","yield"], text:"Fechou. Yield na pasta. Modelo não quer a foto. Se um dia for laudo do fluido, manda o frame. Piscadela não vira frase solta."},
+  {who:"USUÁRIO", tags:["plataforma"], text:"Kkk. Posso tirar o rótulo de oculto pro fio não se perder?"},
+  {who:"GROK", tags:["plataforma","retencao"], text:"Pode tentar; não apostar o fio nisso. Privado pode não migrar para histórico. Cópia agora / .docx é o que não perde."},
+  {who:"USUÁRIO", tags:["yield"], text:"Você consegue transcrever o conteúdo da thread verbatim? Em PDF? E, onde vc salva os arquivos?"}
+];
+
+let currentFilter = "all";
+
+function render(turns) {
+  const el = document.getElementById("turns");
+  el.innerHTML = turns.map((t, i) => `
+    <div class="turn ${t.who === "USUÁRIO" ? "user" : "grok"}" data-tags="${t.tags.join(" ")}">
+      <div class="meta"><span class="who">${String(i+1).padStart(2,"0")}. ${t.who}</span></div>
+      <div class="text">${t.text.replace(/</g,"<").replace(/>/g,">")}</div>
+      <div class="tags">${t.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+    </div>
+  `).join("");
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+  filter();
+}
+
+function filter() {
+  const q = document.getElementById("q").value.toLowerCase();
+  const turns = TURNS.filter(t => {
+    const tagOk = currentFilter === "all" || t.tags.includes(currentFilter);
+    const textOk = !q || t.text.toLowerCase().includes(q) || t.tags.some(tag => tag.includes(q));
+    return tagOk && textOk;
+  });
+  render(turns);
+}
+
+render(TURNS);
+</script>
+</body>
+</html>
