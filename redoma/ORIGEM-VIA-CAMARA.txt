@@ -1,0 +1,4 @@
+Cópia de LucasHRAlmeida/via-camara:docs/redoma (nada foi removido de lá).
+HEAD do via-camara na cópia: ce166ffc430940cf18191cbe486c9593941d75ed
+Último commit que tocou docs/redoma: 7b62ab0b0c06ea70b02044557ed3117d47e90c8e 2026-11-06 02:48:53 +0000
+Não copiados (bytes brutos, ficam no via-camara, verificáveis pelos manifestos): docs/redoma/2026-11-05-whatsapp-support/prints/ (24 PNG) e x/ (4 arquivos).

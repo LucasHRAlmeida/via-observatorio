@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operação Observatório VIA</title>
+<meta name="claude:search" content="Painel de operação com seis frentes de trabalho em paralelo sobre um observatório de privacidade de dados. Mostra cada frente com estado, próximo passo e o que depende de decisão humana. Visual de sala de controle, com uma leitura dominante e faixas empilhadas.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0b0d0f,#f2f4f6);--panel:light-dark(#fff,#1f2327);--line:light-dark(#b9c1c8,#2c3237);--red:#e8251a;--mute:light-dark(#4a535b,#9aa4ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--ink);color:var(--bg);padding:24px;border-radius:6px}
+.big b{display:block;font:600 clamp(56px,10vw,96px)/1 "Inter Tight",sans-serif}
+.big .alarm{color:var(--red);font-weight:600}
+.big p{margin:12px 0 0}
+.strips{display:grid;gap:8px}
+.s{background:var(--panel);border-left:6px solid var(--line);padding:12px 16px;border-radius:4px}
+.s.hot{border-left-color:var(--red)}
+.s h2{font:600 17px/1.3 "Inter Tight",sans-serif;margin:0 0 4px}
+.s .st{font-size:13px;color:var(--mute)}
+.s .gate{font-size:13px;margin-top:4px}
+.s .gate::before{content:"Decisão sua: ";font-weight:600}
+h3{font:600 20px/1.2 "Inter Tight",sans-serif;margin:32px 0 8px}
+ul{margin:0;padding-left:20px}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+</style></head><body><main>
+<h1>Seis frentes do Observatório rodando em paralelo</h1>
+<p class="sub">Retrato de 12/12, 00h15. O estado vivo de cada frente está na sua lista de tarefas.</p>
+<div class="grid">
+<div class="big"><b>6</b><span class="alarm">frentes ativas</span><p>A revisão já mostrou por que as 6 evidências da Microsoft pararam: nunca houve etapa nem responsável para revisá-las. As 6 se sustentam nas fontes, e 3 pedem correção.</p><p>Merge do PR #4 autorizado, condicionado à prova de que o bundle sai limpo.</p></div>
+<div class="strips" id="s"></div>
+</div>
+<h3>PRs desta rodada</h3>
+<ul>
+<li><a href="https://github.com/LucasHRAlmeida/via-observatorio/pull/4">via-observatorio #4</a>: filtro no build. Mergeado, com o bundle público limpo.</li>
+<li><a href="https://github.com/LucasHRAlmeida/via-observatorio/pull/6">via-observatorio #6</a>: revisão das 6 evidências. Aguarda o seu merge.</li>
+<li><a href="https://github.com/LucasHRAlmeida/via-hub/pull/180">via-hub #180</a>: subconjunto limpo, em rascunho. Aguarda o seu sobe.</li>
+<li><a href="https://github.com/LucasHRAlmeida/via-soberania-informacional/pull/1">via-soberania-informacional #1</a>: conteúdo da feat/pwa, em rascunho. Aguarda a escolha da licença.</li>
+<li>Issue #3, 14 plataformas: o PR ainda não foi aberto, porque a pesquisa está em andamento.</li>
+</ul>
+<h3>Achados da revisão das 6 evidências</h3>
+<ul id="ev"></ul>
+<h3>Fora do escopo desta rodada</h3>
+<ul><li>Deploy no Cloudflare Pages: não será ligado. Vou trazer o que falta para ele.</li><li>Sincronia no Alto Comando: depende de login seu no Cloudflare Access.</li><li>Branch saneamento-2026-12-05 do privado: sem conteúdo novo. Apagar é escolha sua.</li></ul>
+<p class="note">Fonte: relatos das sessões de trabalho deste canal, ainda não conferidos um a um. Esta página não se atualiza sozinha.</p>
+</main>
+<script>{
+const F=[
+["Revisar as 6 evidências da Microsoft","Revisão feita. Agora gravando veredito e base num PR.","",1],
+["Corrigir o vazamento de inéditos no build do PR #4","Filtro na branch e prova do bundle, com merge em seguida.","",1],
+["Subconjunto limpo para o via-hub","Varrendo o PR #5. O PR fica em rascunho.","merge no via-hub",0],
+["Pesquisar as 14 plataformas da issue #3","Começando por Meta e OpenAI, com fontes primárias.","merge do PR em rascunho",0],
+["Conferir as citações da LGPD (issue #1)","Conferindo os artigos contra o texto oficial.","",0],
+["Conteúdo da feat/pwa para a main pública","Revisando os 20 arquivos pelas regras de depósito.","escolha da licença e merge",0]];
+document.getElementById('s').innerHTML=F.map(f=>`<div class="s${f[3]?' hot':''}"><h2>${f[0]}</h2><div class="st">${f[1]}</div>${f[2]?`<div class="gate">${f[2]}</div>`:''}</div>`).join('');
+const E=["MS-H01 (acordo MPF × Microsoft): a data certa é 18/03/2021. A multa só aparece na imprensa, e o acordo de 2024 obriga a União.","MS-01 (canal LGPD): a página tem links, não um formulário.","MS-02 (bases legais): atualizar o tamanho da página.","MS-03 e MS-04: conferem sem correção.","MS-05 (ANPD): trocar a fonte pela nota da ANPD de 29/08/2026, que não cita a Microsoft."];
+document.getElementById('ev').innerHTML=E.map(e=>`<li>${e}</li>`).join('');
+}</script></body></html>
