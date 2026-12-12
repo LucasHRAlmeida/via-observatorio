@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email temporário</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+button { font: inherit; margin-right: .5rem; }
+.addr { font-family: ui-monospace, monospace; background: color-mix(in srgb, Canvas 90%, CanvasText 10%); padding: .75rem; border-radius: .5rem; word-break: break-all; margin: 1rem 0; }
+.msg { border: 1px solid color-mix(in srgb, CanvasText 20%, transparent); border-radius: .5rem; margin: .75rem 0; padding: .75rem; }
+.meta { font-size: .875rem; opacity: .7; }
+pre { white-space: pre-wrap; word-break: break-word; background: color-mix(in srgb, Canvas 95%, CanvasText 5%); padding: .75rem; border-radius: .375rem; }
+.small { font-size: .8rem; opacity: .65; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>Email temporário</h1>
+<p>Caixa descartável via API do Guerrilla Mail. Funciona direto no navegador.</p>
+
+<div id="status">Pronto.</div>
+<button id="new">Gerar novo</button>
+<button id="copy" disabled>Copiar</button>
+
+<div id="addr" class="addr" style="display:none"></div>
+<div id="inbox"></div>
+
+<p class="small">Fonte: <a href="https://www.guerrillamail.com" target="_blank" rel="noopener">guerrillamail.com</a>. Caixa expira em cerca de 1 hora. Não use para contas importantes.</p>
+
+<script>
+const API = 'https://api.guerrillamail.com/ajax.php';
+let sid = null;
+let address = null;
+let pollTimer = null;
+let lastSeq = 0;
+
+async function api(params) {
+  const url = API + '?' + new URLSearchParams(params).toString();
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+async function create() {
+  document.getElementById('status').textContent = 'Criando…';
+  document.getElementById('inbox').innerHTML = '';
+  try {
+    const data = await api({ f: 'get_email_address' });
+    address = data.email_addr;
+    sid = data.sid_token;
+    lastSeq = 0;
+    localStorage.setItem('tempmail_gm', JSON.stringify({ address, sid }));
+    show();
+    startPoll();
+  } catch (e) {
+    document.getElementById('status').textContent = 'Erro: ' + e.message;
+  }
+}
+
+function show() {
+  document.getElementById('addr').style.display = 'block';
+  document.getElementById('addr').textContent = address;
+  document.getElementById('copy').disabled = false;
+  document.getElementById('status').textContent = 'Pronto. Caixa ativa.';
+}
+
+async function poll() {
+  if (!sid) return;
+  try {
+    const data = await api({ f: 'check_email', sid_token: sid, seq: lastSeq });
+    const list = data.list || [];
+    const box = document.getElementById('inbox');
+    if (list.length === 0 && box.innerHTML === '') {
+      box.innerHTML = '<p>Nenhuma mensagem ainda.</p>';
+    }
+    for (const m of list) {
+      if (document.getElementById('m' + m.mail_id)) continue;
+      const div = document.createElement('div');
+      div.id = 'm' + m.mail_id;
+      div.className = 'msg';
+      div.innerHTML = `<div class="meta">${m.mail_from || ''} · ${new Date(m.mail_timestamp * 1000).toLocaleString()}</div>
+        <strong>${m.mail_subject || '(sem assunto)'}</strong>
+        <div>${m.mail_excerpt || ''}</div>
+        <button class="open">Abrir</button>`;
+      div.querySelector('.open').onclick = async () => {
+        const full = await api({ f: 'fetch_email', email_id: m.mail_id, sid_token: sid });
+        const body = full.mail_body || full.mail_text || '(vazio)';
+        div.innerHTML += `<pre>${body}</pre>`;
+        div.querySelector('.open').remove();
+      };
+      box.prepend(div);
+      if (m.mail_id > lastSeq) lastSeq = m.mail_id;
+    }
+  } catch (e) {
+    console.warn(e);
+  }
+}
+
+function startPoll() {
+  if (pollTimer) clearInterval(pollTimer);
+  poll();
+  pollTimer = setInterval(poll, 10000);
+}
+
+document.getElementById('new').onclick = create;
+document.getElementById('copy').onclick = () => {
+  navigator.clipboard.writeText(address);
+  document.getElementById('status').textContent = 'Copiado.';
+};
+
+// restore
+try {
+  const saved = JSON.parse(localStorage.getItem('tempmail_gm') || 'null');
+  if (saved?.sid) {
+    address = saved.address;
+    sid = saved.sid;
+    show();
+    startPoll();
+  }
+} catch {}
+</script>
+</body>
+</html>

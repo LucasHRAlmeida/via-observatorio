@@ -1,0 +1,39 @@
+{
+  "user": {
+    "name": "Dr Lucas HR",
+    "email": "lucas.henrique.almeida@alumni.usp.br",
+    "user_type": "Human"
+  },
+  "membership_info": [
+    {
+      "group_id": "DM htl6acAAAAE",
+      "membership_state": "MEMBER_JOINED"
+    },
+    {
+      "group_id": "DM xjN6acAAAAE",
+      "membership_state": "MEMBER_JOINED"
+    },
+    {
+      "group_id": "DM _7vZfSAAAAE",
+      "membership_state": "MEMBER_JOINED"
+    }
+  ],
+  "starred_group_id": [
+    "Dm: htl6acAAAAE"
+  ],
+  "obfuscated_customer_id": "",
+  "user_state": "UNKNOWN_STATE",
+  "created_date": "",
+  "revision_date": "",
+  "deleted_date": "",
+  "user_presence_info": [],
+  "invited_rooms_last_viewed_date": "",
+  "num_unread_invites": 0,
+  "dnd_settings_update_date": "",
+  "working_hours_settings_update_date": "",
+  "custom_status_update_date": "",
+  "presence_shared": false,
+  "status_calculated_date": "",
+  "blocked_rooms": [],
+  "starred_message_ids": []
+}

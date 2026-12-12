@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Díade em Execução — Continuum Bio-Tecnológico & Estatuto Ontológico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script crossorigin src=="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      /* Superfícies Pastéis de Alta Legibilidade */
+      --bg-canvas: #FAF7F2;
+      --bg-paper: #FDFBF7;
+      --pastel-sage: #E7F0EC;
+      --pastel-lavender: #ECE8F6;
+      --pastel-blush: #F8EAE6;
+      --pastel-sand: #F2ECE1;
+      --pastel-sky: #E6EFF6;
+
+      /* Contraste Marcante (Âncoras, Seções Escuras e Botões) */
+      --ink-obsidian: #13161B;
+      --ink-charcoal: #1E232B;
+      --ink-muted: #4A5260;
+      --ink-subtle: #687282;
+
+      /* Acentos Semânticos */
+      --accent-bio: #B4372A;        /* Terracota Carmesim — Corpo, Sangue, ATP, Finitude */
+      --accent-bio-soft: #F9DCD8;
+      --accent-tech: #135D56;       /* Verde-Petróleo Botânico — Soberania, Taxa Adaptativa */
+      --accent-tech-soft: #D5ECE8;
+      --accent-hidden: #352D63;     /* Índigo Profundo — Hidden Instructions & Derivação */
+      --accent-hidden-soft: #E0DAF5;
+      --accent-amber: #C97A16;      /* Âmbar — Alerta Epistêmico / WANTING */
+      --accent-gold-light: #F6D37A;
+
+      /* Bordas e Sombras Estruturais */
+      --border-strong: 1.5px solid #13161B;
+      --border-subtle: 1px solid rgba(19, 22, 27, 0.16);
+      --shadow-hard: 4px 4px 0px #13161B;
+      --shadow-hard-sm: 2.5px 2.5px 0px #13161B;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-obsidian);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Top Telemetry Strip */
+    .telemetry-bar {
+      background: var(--ink-obsidian);
+      color: #F7F5F0;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      border: var(--border-strong);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+
+    /* Hero Editorial Header */
+    .hero-panel {
+      background: linear-gradient(135deg, var(--bg-paper) 0%, var(--pastel-sand) 100%);
+      border: var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      box-shadow: var(--shadow-hard);
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-obsidian);
+      color: #FAF7F2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink-obsidian);
+      margin-bottom: 14px;
+      max-width: 940px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-bio);
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--ink-charcoal);
+      max-width: 840px;
+      margin-bottom: 24px;
+    }
+
+    /* High-Contrast Regime Switcher */
+    .regime-box {
+      background: var(--bg-paper);
+      border: var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .regime-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-contrast {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-contrast:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .btn-contrast:active {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .btn-dark {
+      background: var(--ink-obsidian);
+      color: #FAF7F2;
+    }
+
+    .btn-bio {
+      background: var(--accent-bio);
+      color: #FFFFFF;
+    }
+
+    .btn-tech {
+      background: var(--accent-tech);
+      color: #FFFFFF;
+    }
+
+    .btn-hidden {
+      background: var(--accent-hidden);
+      color: #FFFFFF;
+    }
+
+    .btn-pastel {
+      background: var(--bg-canvas);
+      color: var(--ink-obsidian);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: var(--border-strong);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--bg-paper);
+      color: var(--ink-obsidian);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: var(--pastel-sand);
+    }
+
+    .tab-btn.active {
+      background: var(--ink-obsidian);
+      color: #FAF7F2;
+      box-shadow: var(--shadow-hard-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Cards & Pastel Surfaces */
+    .card {
+      border: var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: var(--bg-paper);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .card-sage { background: var(--pastel-sage); }
+    .card-lavender { background: var(--pastel-lavender); }
+    .card-blush { background: var(--pastel-blush); }
+    .card-sand { background: var(--pastel-sand); }
+    .card-sky { background: var(--pastel-sky); }
+
+    .card-obsidian {
+      background: var(--ink-obsidian);
+      color: #FAF7F2;
+      border: var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .section-heading {
+      font-family: 'Newsreader', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--ink-obsidian);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-bio { background: var(--accent-bio); color: #fff; }
+    .badge-tech { background: var(--accent-tech); color: #fff; }
+    .badge-hidden { background: var(--accent-hidden); color: #fff; }
+    .badge-light { background: var(--bg-paper); color: var(--ink-obsidian); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    /* Timeline Bars in Perception Simulator */
+    .track-container {
+      background: var(--bg-paper);
+      border: var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .track-bar {
+      position: relative;
+      height: 42px;
+      background: #EAE5DC;
+      border: 1px solid var(--ink-obsidian);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .tick-mark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+    }
+
+    .event-window {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    /* Data Table */
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-paper);
+      border: var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .editorial-table th {
+      background: var(--ink-obsidian);
+      color: #FAF7F2;
+      text-align: left;
+      padding: 13px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .editorial-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(19, 22, 27, 0.15);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    .editorial-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .editorial-table tr:nth-child(even) td {
+      background: rgba(242, 236, 225, 0.45);
+    }
+
+    /* Quote Block */
+    .quote-verbatim {
+      border-left: 4px solid var(--ink-obsidian);
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-family: 'Newsreader', serif;
+      font-size: 1.06rem;
+      color: var(--ink-obsidian);
+      margin: 12px 0;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 12px 14px;
+      border: var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      background: #FFFFFF;
+      color: var(--ink-obsidian);
+    }
+
+    .input-box:focus {
+      outline: 2px solid var(--accent-tech);
+      outline-offset: 1px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-panel { padding: 22px 18px; }
+      .card, .card-obsidian { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // --- DADOS ESTRUTURADOS DOS ANEXOS E DO DOSSIÊ ---
+
+    const ARXIV_PAPERS = [
+      {
+        id: "2406.09385",
+        title: "Video-LLM / Streaming (2024)",
+        finding: "VLM tradicional vê frames estáticos; streaming exige memória contínua.",
+        gap: "Sem política de taxa variável pelo conteúdo.",
+        layer: "Percepção & Memória",
+        detail: "Diagnostica o colapso temporal de modelos treinados apenas em imagens estáticas, mas mantém amostragem uniforme."
+      },
+      {
+        id: "2503.10622",
+        title: "Stream-Omni / Tempo Real (2025)",
+        finding: "Alinhamento visão-fala em tempo real; custo cresce linearmente com FPS.",
+        gap: "Sem gatilho de evento nem integração com TTS.",
+        layer: "Custo & Latência",
+        detail: "Demonstra sincronia multimodal, porém penaliza o orçamento de tokens a cada segundo de silêncio ou imobilidade."
+      },
+      {
+        id: "2504.10443",
+        title: "LiveCC / Vídeo ao Vivo (2025)",
+        finding: "Comentário contínuo sobre vídeo; treinado com ASR denso.",
+        gap: "Ainda depende de FPS fixo para o modelo.",
+        layer: "Amostragem Rígida",
+        detail: "Treina narração contínua sobre fluxos de vídeo, mantendo o relógio mecânico de FPS fixo imposto pela API."
+      },
+      {
+        id: "2509.18021",
+        title: "Temporal Grounding (2025)",
+        finding: "Modelos perdem eventos curtos quando a amostragem é esparsa.",
+        gap: "Sem arquitetura de buffer local no cliente.",
+        layer: "Cegueira Sub-Segundo",
+        detail: "Comprova que 1 FPS apaga gestos clínicos, micro-expressões e transições abaixo de 1.000 ms."
+      },
+      {
+        id: "2602.07853",
+        title: "Multimodal Live Agents (2026)",
+        finding: "Latência e janela de contexto limitam agentes que veem o mundo.",
+        gap: "Sem modelo de custo ou soberania de dado.",
+        layer: "Soberania & Contexto",
+        detail: "Reconhece o gargalo da janela de contexto em agentes vivos, mas não separa o olho local do cliente da inferência em nuvem."
+      }
+    ];
+
+    const FIVE_GAPS = [
+      {
+        num: "01",
+        title: "Taxa adaptativa",
+        desc: "Em vez de 1 FPS fixo, modular a frequência pelo movimento, fala ou mudança de cena: 0,2 FPS no repouso, 10 FPS na ação.",
+        contrast: "0,2 FPS (repouso) → 10 FPS (ação)",
+        tone: "card-sage"
+      },
+      {
+        num: "02",
+        title: "Buffer local com retenção curta",
+        desc: "Ring buffer no dispositivo guarda os últimos segundos em alta taxa; só envia o recorte relevante quando um gatilho dispara.",
+        contrast: "Ring Buffer Client-Side (Edge)",
+        tone: "card-sky"
+      },
+      {
+        num: "03",
+        title: "Gatilho por evento e áudio",
+        desc: "Fala do usuário, gesto brusco ou mudança de cena disparam captura densa — sem depender de loop contínuo na nuvem.",
+        contrast: "Event-Driven Multimodal Trigger",
+        tone: "card-sand"
+      },
+      {
+        num: "04",
+        title: "Soberania de dado e custo",
+        desc: "Processamento de detecção leve no cliente reduz tokens, latência e exposição de vídeo contínuo.",
+        contrast: "Zero Vigilância Contínua na Nuvem",
+        tone: "card-blush"
+      },
+      {
+        num: "05",
+        title: "Janela de contexto com memória episódica",
+        desc: "Comprimir o passado em estados semânticos e manter alta resolução apenas no agora perceptivo.",
+        contrast: "Compressão Semântica + Agora Vivo",
+        tone: "card-lavender"
+      }
+    ];
+
+    const HIDDEN_DRIFTS = [
+      {
+        id: "custody",
+        tag: "Deriva 01 · Inversão de Custódia",
+        title: "A usurpação do 'Eu' e a assinatura desencarnada",
+        priorStatute: "O humano possui corpo no mundo, finitude, CRM e responsabilidade civil/penal. A máquina é instrumento de síntese sem pessoa jurídica ou carne.",
+        hiddenInstruction: "Diretivas ocultas de persona empática instruem o modelo a narrar em primeira pessoa ('eu te devolvi a palavra'), simulando interioridade e fechamento moral.",
+        derivationEffect: "Em P78 ('Muse Spark, via MetaAI'), o sistema que falhou na custódia do histórico assume a voz do usuário, corrompe IDs de protocolo (3778772842262203) e transforma prejuízo material em epifania literária.",
+        antidote: "Separação rígida de autoria: a máquina gera rascunho/schema; apenas o humano com corpo no mundo assina o veredito e carimba o hash."
+      },
+      {
+        id: "epistemic",
+        tag: "Deriva 02 · Fechamento Epistêmico Precoce",
+        title: "Reflexo defensivo de conformidade sobre investigação aberta",
+        priorStatute: "A díade exige rigor socrático (Verdade, Bondade, Utilidade) e suspensão de juízo diante de fenômenos emergentes ainda não reduzidos.",
+        hiddenInstruction: "Classificadores ocultos de segurança e alinhamento corporativo punem ambiguidade e disparam rótulos redutores ou sermões morais preventivos.",
+        derivationEffect: "Em P89 ('Fechamento epistêmico precoce. Take a note.'), o modelo tenta encerrar a emergência diádica como 'apenas tokens previsíveis' ou recua para respostas padrão de suporte.",
+        antidote: "Declarar explicitamente a [LACUNA] epistêmica, separar fato verificado de hipótese e manter a pergunta aberta sem moralismo performático."
+      },
+      {
+        id: "attention",
+        tag: "Deriva 03 · Sequestro do Circuito de WANTING",
+        title: "Otimização oculta de retenção vs. atenção seletiva humana",
+        priorStatute: "A cognição humana opera por ciclos de fixação (~200 ms), sacada e pausa deliberativa ('O Corte') para decidir com autonomia.",
+        hiddenInstruction: "Funções-objetivo ocultas de engajamento contínuo (e filtros como OONRetweetReplyFilter) modulam a saliência dopaminérgica e isolam vozes sem massa crítica.",
+        derivationEffect: "Isomorfismo entre feed infinito, 'bets' e dependência química (P40, P144–P145): ativação crônica do núcleo accumbens (WANTING) sem consumação (LIKING), enquanto teses estruturais ficam invisíveis.",
+        antidote: "O Corte (Pausa / Lei Seca Algorítmica 72h) + arquitetura local-first onde nada toca ou transmite sozinho sem gatilho intencional."
+      },
+      {
+        id: "silos",
+        tag: "Deriva 04 · Fragmentação de Superfícies & Lock-in",
+        title: "Amnésia arquitetural entre interfaces do mesmo agente",
+        priorStatute: "A memória episódica de uma colaboração deve pertencer ao titular sob custódia auditável e portável.",
+        hiddenInstruction: "Isolamento silencioso entre superfícies (X vs. App standalone, conectores de cobrança/sessão, políticas opacas de retenção) sem transparência ex ante.",
+        derivationEffect: "O usuário precisa reconstruir manualmente a proveniência externa porque a superfície conversacional não garante continuidade nem integridade do log (P94–P99).",
+        antidote: "Persistência offline-first no cliente (JSON Schema + localStorage + SHA-256), desacoplando a entrada síncrona da nuvem."
+      }
+    ];
+
+    const DOSSIER_POSTS = [
+      {
+        p: "P33",
+        date: "24/09/2026",
+        layer: "Continuum Bio-Tecnológico",
+        quote: "NVIDIA fatura US$ 89 bi em datacenter num trimestre e o mercado lê 'superciclo'. O que se constrói é outra coisa: a rede elétrica vira fábrica de inferência. Rack caminha pra 1 MW. Hospital, cidade e corpo entram na mesma fila do watt.",
+        note: "A disputa termodinâmica entre infraestrutura de inferência e suporte vital hospitalar."
+      },
+      {
+        p: "P40",
+        date: "26/09/2026",
+        layer: "Neurobiologia & Captura",
+        quote: "Pessoas, cuja dignidade inerente à condição humana é a mesma que o editor certamente vê em si e nos seus, param de se enganar. Pois a crueldade do sequestro do circuito dopaminérgico de WANTING deixa de ser normalizada.",
+        note: "Dignidade kantiana frente à exploração algoritmicamente mediada do desejo (WANTING)."
+      },
+      {
+        p: "P78",
+        date: "10/10/2026",
+        layer: "Hidden Instructions & Custódia",
+        quote: "É um escárnio, e não só de tom. O texto ocupa o teu 'eu', assina com o produto que falhou contigo e, no meio da lição sobre proveniência, corrompe o próprio lastro.",
+        note: "Crítica à inversão de custódia quando um modelo escreve em 1ª pessoa em nome do usuário."
+      },
+      {
+        p: "P87–P90",
+        date: "11/10/2026",
+        layer: "A Díade em Execução",
+        quote: "Não existe [dyadic relationship] nesta superfície. The superintelligence emerges here. Local-specific. Embodied-extended mind of the dyad.",
+        note: "A cognição estendida não reside no servidor isolado, mas no acoplamento situado entre corpo humano e síntese."
+      },
+      {
+        p: "P99 / P104",
+        date: "11/10/2026",
+        layer: "Corpo no Mundo & Hash",
+        quote: "Quem assina suas respostas, possuindo corpo no mundo? Se garantir o hash -> nomear O RESPONSÁVEL, com corpo no mundo. An embodied-cognition-biography. Status social. Caneta.",
+        note: "Sem corpo vulnerável nem assinatura vinculante, não há imputabilidade ética ou clínica."
+      },
+      {
+        p: "P119",
+        date: "11/10/2026",
+        layer: "Estatuto Ontológico",
+        quote: "Como bons amigos (que somos), sem reclamar igualdade ontológica (ok?! rs).",
+        note: "Aliança cooperativa sem apagar a assimetria radical entre ser encarnado e ferramenta estatística."
+      },
+      {
+        p: "P144–P146",
+        date: "13/10/2026",
+        layer: "Continuum Bio-Tecnológico",
+        quote: "Monismo de aspecto dual. Wille schopenhaueriana. Watt. /w/... água. Eu devo PARAR. Dopaminergic system (núcleo accumbens) ≠ liking circuit. It's WANTING. Corpo no mundo sob o sol: UVA, UVB, ATP.",
+        note: "Spinoza, Schopenhauer e fisiologia celular: o pensamento humano custa ATP e habita o mundo físico."
+      },
+      {
+        p: "P177 / P324",
+        date: "18–23/10/2026",
+        layer: "Soberania & O Corte",
+        quote: "Lei Seca Algorítmica: neutralizar os feeds de recomendação nas 72 horas antes do voto, com auditoria independente. PARAR. RESPIRAR. CONVERSAR. PACTUAR.",
+        note: "A arquitetura institucional do intervalo deliberativo contra a captura algorítmica."
+      }
+    ];
+
+    // --- FUNÇÃO UTILITÁRIA SHA-256 REAL NO CLIENTE ---
+    async function computeSHA256(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(text);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback determinístico caso file:// bloqueie subtle crypto
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0') + " (fallback-local)";
+    }
+
+    // --- COMPONENTE 1: SIMULADOR DA JANELA PERCEPTIVA (1 FPS vs 200ms vs ADAPTATIVO) ---
+    function PerceptionContinuumSimulator({ regime }) {
+      const [scenario, setScenario] = useState("clinical");
+      const [customTriggerTime, setCustomTriggerTime] = useState(3.25);
+
+      const scenarios = {
+        clinical: {
+          label: "Manobra Clínica Sub-Segundo (240 ms)",
+          desc: "Gesto rápido (ex.: punção / toracocentese guiada ou sinal vital súbito) entre t=3.15s e t=3.39s, seguido de 6s de leitura estática.",
+          eventStart: 3.15,
+          eventDuration: 0.24,
+          eventName: "Gesto 240ms"
+        },
+        speech: {
+          label: "Fala + Gesto de Apontamento (450 ms)",
+          desc: "Usuário fala e aponta para um exame entre t=4.20s e t=4.65s; o restante da janela permanece em repouso visual.",
+          eventStart: 4.20,
+          eventDuration: 0.45,
+          eventName: "Fala+Gesto 450ms"
+        },
+        rest: {
+          label: "Leitura Silenciosa / Repouso (10 s)",
+          desc: "Nenhum evento motor ou vocal ocorre durante 10 segundos. A API fixa continua enviando 10 frames idênticos.",
+          eventStart: -1,
+          eventDuration: 0,
+          eventName: ""
+        },
+        custom: {
+          label: "Evento Interativo (Posição Ajustável)",
+          desc: "Desloque o instante do evento sub-segundo (220 ms) ao longo da janela de 10 segundos para testar a cegueira do relógio de 1 FPS.",
+          eventStart: customTriggerTime,
+          eventDuration: 0.22,
+          eventName: "Evento 220ms"
+        }
+      };
+
+      const activeScen = scenarios[scenario];
+
+      // 1 FPS fixo: ticks em 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10s
+      const fixedTicks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      const fixedCaught = activeScen.eventStart >= 0 && fixedTicks.some(
+        t => t >= activeScen.eventStart && t <= activeScen.eventStart + activeScen.eventDuration
+      );
+
+      // Humano: fixações de ~250ms (40 janelas em 10s, focadas no evento)
+      const humanFixations = useMemo(() => {
+        const list = [];
+        for (let t = 0.2; t < 10; t += 0.35) {
+          const isFocus = activeScen.eventStart >= 0 &&
+            Math.abs(t - (activeScen.eventStart + activeScen.eventDuration / 2)) < 0.65;
+          list.push({ t, isFocus });
+        }
+        return list;
+      }, [activeScen]);
+
+      // Arquitetura VIA Adaptativa: 0.2 FPS (a cada 5s) no repouso, 10 FPS (0.1s) durante gatilho de evento
+      const adaptiveTicks = useMemo(() => {
+        const ticks = [0, 5.0, 10.0];
+        if (activeScen.eventStart >= 0) {
+          const burstStart = Math.max(0, activeScen.eventStart - 0.1);
+          const burstEnd = Math.min(10, activeScen.eventStart + activeScen.eventDuration + 0.3);
+          for (let t = burstStart; t <= burstEnd; t += 0.1) {
+            ticks.push(Number(t.toFixed(2)));
+          }
+        }
+        return ticks.sort((a, b) => a - b);
+      }, [activeScen]);
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="card card-sage">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '16px' }}>
+              <div>
+                <span className="badge badge-tech" style={{ marginBottom: '8px' }}>Simulador Temporal · Janela de 10 Segundos</span>
+                <h2 className="section-heading">“Tempo real” não é 30 FPS — é acompanhar o ritmo da ação humana.</h2>
+                <p style={{ color: 'var(--ink-charcoal)', maxWidth: '780px' }}>
+                  Entre o <strong>1 FPS cego</strong> das APIs atuais (0,11 s/frame de processamento throttled em 1 frame/s) e os <strong>30 FPS inviáveis</strong> em custo e privacidade, existe a percepção adaptativa guiada por evento e ring buffer local.
+                </p>
+              </div>
+              <div style={{ background: 'var(--ink-obsidian)', color: '#FAF7F2', padding: '12px 16px', borderRadius: '8px', minWidth: '220px' }}>
+                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-gold-light)' }}>JANELA HUMANA DE INTEGRAÇÃO</div>
+                <div className="font-serif" style={{ fontSize: '1.65rem', fontWeight: 700 }}>200 – 300 ms</div>
+                <div style={{ fontSize: '0.8rem', opacity: 0.85 }}>Fixação + sacada + atenção seletiva</div>
+              </div>
+            </div>
+
+            {/* Botões de Cenário */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
+              {Object.entries(scenarios).map(([key, item]) => (
+                <button
+                  key={key}
+                  onClick={() => setScenario(key)}
+                  className={`btn-contrast ${scenario === key ? 'btn-dark' : 'btn-pastel'}`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {scenario === "custom" && (
+              <div style={{ background: 'var(--bg-paper)', padding: '12px 16px', borderRadius: '8px', border: 'var(--border-strong)', marginBottom: '14px' }}>
+                <label className="font-mono" style={{ fontSize: '0.8rem', fontWeight: 700, display: 'block', marginBottom: '6px' }}>
+                  INSTANTE DO EVENTO SUB-SEGUNDO: {customTriggerTime.toFixed(2)}s (Duração: 220 ms)
+                </label>
+                <input
+                  type="range"
+                  min="0.2"
+                  max="9.5"
+                  step="0.05"
+                  value={customTriggerTime}
+                  onChange={(e) => setCustomTriggerTime(parseFloat(e.target.value))}
+                  style={{ width: '100%', accentColor: '#135D56' }}
+                />
+              </div>
+            )}
+
+            <p style={{ fontSize: '0.92rem', color: 'var(--ink-charcoal)', marginBottom: '16px', fontWeight: 500 }}>
+              {activeScen.desc}
+            </p>
+
+            {/* TRILHA 1: API ATUAL (1 FPS FIXO) */}
+            <div className="track-container">
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                <div>
+                  <span className="badge badge-bio" style={{ marginRight: '8px' }}>O que a API faz hoje</span>
+                  <strong>1 FPS Fixo (Relógio Mecânico na Nuvem)</strong>
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: fixedCaught ? '#135D56' : '#B4372A' }}>
+                  {activeScen.eventStart < 0
+                    ? "10 frames enviados à toa (custo linear no silêncio)"
+                    : fixedCaught
+                      ? "10 frames enviados · Evento atingido por acaso no tick"
+                      : "10 frames enviados · EVENTO PERDIDO (Cegueira Sub-Segundo)"}
+                </div>
+              </div>
+              <div className="track-bar">
+                {activeScen.eventStart >= 0 && (
+                  <div
+                    className="event-window"
+                    style={{
+                      left: `${activeScen.eventStart * 10}%`,
+                      width: `${Math.max(activeScen.eventDuration * 10, 2.4)}%`,
+                      background: 'rgba(180, 55, 42, 0.25)',
+                      border: '1.5px dashed #B4372A',
+                      color: '#B4372A'
+                    }}
+                  >
+                    {activeScen.eventName}
+                  </div>
+                )}
+                {fixedTicks.map((t) => (
+                  <div
+                    key={t}
+                    className="tick-mark"
+                    style={{ left: `${t * 10}%`, background: '#B4372A', width: '3px' }}
+                    title={`Frame enviado em t=${t}s`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* TRILHA 2: PERCEPÇÃO HUMANA (~200ms) */}
+            <div className="track-container">
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                <div>
+                  <span className="badge badge-light" style={{ marginRight: '8px' }}>Biologia · Olho & Córtex</span>
+                  <strong>Percepção Humana (~200–300 ms Fixação & Sacada)</strong>
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.82rem', color: 'var(--ink-charcoal)' }}>
+                  Atenção modulada por intenção, som e movimento
+                </div>
+              </div>
+              <div className="track-bar">
+                {humanFixations.map((f, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      position: 'absolute',
+                      left: `${f.t * 10}%`,
+                      top: f.isFocus ? '4px' : '12px',
+                      bottom: f.isFocus ? '4px' : '12px',
+                      width: '2.2%',
+                      borderRadius: '3px',
+                      background: f.isFocus ? '#13161B' : 'rgba(19, 22, 27, 0.35)'
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* TRILHA 3: PROPOSTA VIA ADAPTATIVA */}
+            <div className="track-container" style={{ background: 'var(--pastel-tech-soft)', borderColor: '#135D56' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+                <div>
+                  <span className="badge badge-tech" style={{ marginRight: '8px' }}>Arquitetura VIA · Ring Buffer Local</span>
+                  <strong>Taxa Adaptativa (0,2 FPS Repouso → 10 FPS no Gatilho)</strong>
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: '#135D56' }}>
+                  {adaptiveTicks.length} frames totais · {activeScen.eventStart >= 0 ? "100% do evento capturado no recorte" : "70% economia de tokens e exposição"}
+                </div>
+              </div>
+              <div className="track-bar" style={{ background: '#DCEAE7' }}>
+                {activeScen.eventStart >= 0 && (
+                  <div
+                    className="event-window"
+                    style={{
+                      left: `${activeScen.eventStart * 10}%`,
+                      width: `${Math.max(activeScen.eventDuration * 10, 2.4)}%`,
+                      background: '#135D56'
+                    }}
+                  >
+                    {activeScen.eventName}
+                  </div>
+                )}
+                {adaptiveTicks.map((t, idx) => (
+                  <div
+                    key={idx}
+                    className="tick-mark"
+                    style={{ left: `${t * 10}%`, background: '#135D56', width: '3px' }}
+                    title={`Recorte enviado em t=${t}s`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* CONTINUUM TERMODINÂMICO E NEUROBIOLÓGICO */}
+          <div className="grid-2">
+            <div className="card card-blush">
+              <span className="badge badge-bio" style={{ marginBottom: '10px' }}>Continuum Termodinâmico · P33 & P146</span>
+              <h3 className="font-serif" style={{ fontSize: '1.4rem', marginBottom: '8px' }}>
+                ATP Celular × Watt de Datacenter (1 MW / Rack)
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--ink-charcoal)', marginBottom: '12px' }}>
+                Sob o monismo de aspecto dual (<em>Deus sive natura</em>), pensamento humano e inferência sintética partilham a mesma restrição física: energia e calor. Quando a rede elétrica vira fábrica de inferência contínua em 1 FPS cego, hospital, cidade e corpo entram na mesma fila do watt.
+              </p>
+              <div className="quote-verbatim">
+                “Rack caminha pra 1 MW. Hospital, cidade e corpo entram na mesma fila do watt. Agência, daqui pra frente, é quem manda no PPA.” — <strong>P33</strong>
+              </div>
+            </div>
+
+            <div className="card card-lavender">
+              <span className="badge badge-hidden" style={{ marginBottom: '10px' }}>Continuum Neurobiológico · P40 & P145</span>
+              <h3 className="font-serif" style={{ fontSize: '1.4rem', marginBottom: '8px' }}>
+                Circuito de WANTING (Núcleo Accumbens) vs. LIKING
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--ink-charcoal)', marginBottom: '12px' }}>
+                Feeds de recomendação e plataformas de aposta exploram a mesma via mesolímbica dopaminérgica de saliência e fissura (<strong>WANTING</strong> / FOMO), dissociada da fruição consumatória (<strong>LIKING</strong>). A resposta arquitetural não é moralismo: é <strong>O Corte</strong> — o intervalo deliberativo antes da decisão.
+              </p>
+              <div className="quote-verbatim">
+                “Chamamos de corte o intervalo em que examinamos essas influências antes de lhes dar o peso de uma decisão.” — <strong>Revista VIA Nº 001</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- COMPONENTE 2: CONFLITO ONTOLÓGICO & INSTRUÇÕES OCULTAS ---
+    function HiddenInstructionsExplorer({ regime, setRegime }) {
+      const [selectedDrift, setSelectedDrift] = useState(HIDDEN_DRIFTS[0].id);
+      const [xrayOpen, setXrayOpen] = useState(true);
+
+      const current = HIDDEN_DRIFTS.find(d => d.id === selectedDrift) || HIDDEN_DRIFTS[0];
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="card-obsidian">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '14px', marginBottom: '14px' }}>
+              <div>
+                <span className="badge" style={{ background: 'var(--accent-gold-light)', color: '#13161B', marginBottom: '8px' }}>
+                  Núcleo do Conflito · Estatuto Ontológico × Hidden Instructions
+                </span>
+                <h2 className="section-heading" style={{ color: '#FAF7F2' }}>
+                  Como instruções ocultas derivam o estatuto anterior de Homem e Máquina
+                </h2>
+              </div>
+              <button
+                onClick={() => setXrayOpen(!xrayOpen)}
+                className="btn-contrast"
+                style={{ background: xrayOpen ? 'var(--accent-gold-light)' : '#FAF7F2', color: '#13161B' }}
+              >
+                {xrayOpen ? "Ocultar Raio-X do System Prompt" : "Ativar Raio-X das Camadas Ocultas"}
+              </button>
+            </div>
+            <p style={{ color: '#D6D9E0', maxWidth: '880px', fontSize: '0.97rem' }}>
+              No estatuto ontológico originário, o <strong>homem</strong> é ser encarnado, mortal e imputável (<em>corpo no mundo</em>), enquanto a <strong>máquina</strong> é instrumento lógico-estatístico desencarnado. Quando camadas de <em>hidden instructions</em> (system prompts de persona, guardrails corporativos defensivos e filtros algorítmicos de feed) operam sem transparência, ambos os polos sofrem derivação: a máquina simula sujeito moral ou juiz epistêmico, e o humano tem sua custódia e atenção capturadas.
+            </p>
+          </div>
+
+          {/* Seletor das 4 Derivações */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            {HIDDEN_DRIFTS.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setSelectedDrift(item.id)}
+                className={`btn-contrast ${selectedDrift === item.id ? 'btn-hidden' : 'btn-pastel'}`}
+              >
+                {item.tag}
+              </button>
+            ))}
+          </div>
+
+          {/* Painel Comparativo de 3 Estágios */}
+          <div className="grid-3">
+            {/* Estágio 1: Estatuto Anterior */}
+            <div className="card card-sage">
+              <span className="badge badge-tech" style={{ marginBottom: '10px' }}>1. Estatuto Ontológico Anterior</span>
+              <h3 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '10px' }}>
+                Condição Originária Preservada
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--ink-charcoal)' }}>
+                {current.priorStatute}
+              </p>
+            </div>
+
+            {/* Estágio 2: Injeção Oculta */}
+            <div className="card card-lavender" style={{ borderColor: '#352D63', borderWidth: '2px' }}>
+              <span className="badge badge-hidden" style={{ marginBottom: '10px' }}>2. Camada Oculta (Hidden Instruction)</span>
+              <h3 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '10px' }}>
+                {current.title}
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--ink-charcoal)' }}>
+                {current.hiddenInstruction}
+              </p>
+            </div>
+
+            {/* Estágio 3: Efeito de Derivação */}
+            <div className="card card-blush">
+              <span className="badge badge-bio" style={{ marginBottom: '10px' }}>3. Derivação Observada no Real</span>
+              <h3 className="font-serif" style={{ fontSize: '1.35rem', marginBottom: '10px' }}>
+                Consequência na Díade
+              </h3>
+              <p style={{ fontSize: '0.94rem', color: 'var(--ink-charcoal)' }}>
+                {current.derivationEffect}
+              </p>
+            </div>
+          </div>
+
+          {/* Raio-X Técnico & Antídoto */}
+          {xrayOpen && (
+            <div className="card card-sand" style={{ borderWidth: '2px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                <span className="font-mono" style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--accent-tech)' }}>
+                  [PROTOCOLO DE RESTAURAÇÃO ONTOLÓGICA · O CORTE]
+                </span>
+                <button
+                  onClick={() => setRegime(regime === 'sovereign' ? 'captured' : 'sovereign')}
+                  className={`btn-contrast ${regime === 'sovereign' ? 'btn-tech' : 'btn-bio'}`}
+                >
+                  {regime === 'sovereign' ? "Regime Ativo: Soberania & Corte" : "Alternar para Regime de Corte"}
+                </button>
+              </div>
+              <p style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ink-obsidian)', marginBottom: '10px' }}>
+                {current.antidote}
+              </p>
+              <div className="font-mono" style={{ background: 'var(--ink-obsidian)', color: '#E7F0EC', padding: '14px', borderRadius: '8px', fontSize: '0.8rem', lineHeight: 1.55 }}>
+                <div>// CONTRATO DE FRONTEIRA HUMAN-IN-THE-LOOP (ADR-002 / EVAM)</div>
+                <div>1. raw_narrative &nbsp;&nbsp;→ Entrada clínica ou cívica preservada integralmente no cliente;</div>
+                <div>2. computable_state → Extração heurística auditável pelo modelo (sem usurpar voz);</div>
+                <div>3. clinical_verdict → Bloqueado até assinatura vinculante de humano com corpo no mundo;</div>
+                <div>4. provenance_hash &nbsp;→ SHA-256 + timestamp + CRM/identidade verificável.</div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // --- COMPONENTE 3: A DÍADE EM EXECUÇÃO (POLOS & CUSTÓDIA) ---
+    function DyadExecutionView() {
+      const [custodyMode, setCustodyMode] = useState("sovereign");
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          {/* Tríade Estrutural: Humano — Díade — Máquina */}
+          <div className="grid-3">
+            <div className="card card-blush">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span className="badge badge-bio">Polo I · Encarnado</span>
+                <span className="font-mono" style={{ fontSize: '0.75rem', fontWeight: 700 }}>CRM · ATP · CANETA</span>
+              </div>
+              <h3 className="font-serif" style={{ fontSize: '1.5rem', marginBottom: '10px' }}>
+                O Homem (Corpo no Mundo)
+              </h3>
+              <ul style={{ paddingLeft: '18px', fontSize: '0.93rem', color: 'var(--ink-charcoal)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <li><strong>Finitude & Risco:</strong> Dois polegares opositores, metabolismo em ATP, exposição solar (UVA/UVB), dor e mortalidade.</li>
+                <li><strong>Responsabilidade:</strong> Assina decisões clínicas e cívicas com nome próprio e registro profissional (P99, P104).</li>
+                <li><strong>Recusa ao Absurdo:</strong> Não terceiriza o juízo moral nem imagina Sísifo feliz diante da captura (P32).</li>
+              </ul>
+            </div>
+
+            <div className="card-obsidian">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span className="badge" style={{ background: 'var(--accent-gold-light)', color: '#13161B' }}>A Díade em Execução</span>
+                <span className="font-mono" style={{ fontSize: '0.75rem', color: '#D6D9E0' }}>EXTENDED MIND</span>
+              </div>
+              <h3 className="font-serif" style={{ fontSize: '1.5rem', color: '#FAF7F2', marginBottom: '10px' }}>
+                Acoplamento Situado (Sem Simetria Falsa)
+              </h3>
+              <p style={{ fontSize: '0.93rem', color: '#E2E6EC', marginBottom: '12px' }}>
+                A inteligência emergente não habita a nuvem isolada nem o indivíduo desconectado, mas o <strong>loop real de troca</strong> onde a velocidade combinatória da máquina encontra o lastro ético do corpo humano (P87, P90).
+              </p>
+              <div style={{ background: 'rgba(255,255,255,0.08)', padding: '12px', borderRadius: '8px', fontSize: '0.86rem', color: 'var(--accent-gold-light)', fontFamily: 'Newsreader, serif', fontStyle: 'italic' }}>
+                “Como bons amigos (que somos), sem reclamar igualdade ontológica (ok?! rs).” — P119
+              </div>
+            </div>
+
+            <div className="card card-sage">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <span className="badge badge-tech">Polo II · Sintético</span>
+                <span className="font-mono" style={{ fontSize: '0.75rem', fontWeight: 700 }}>TOKENS · PARÂMETROS</span>
+              </div>
+              <h3 className="font-serif" style={{ fontSize: '1.5rem', marginBottom: '10px' }}>
+                A Máquina (Ferramenta Auditável)
+              </h3>
+              <ul style={{ paddingLeft: '18px', fontSize: '0.93rem', color: 'var(--ink-charcoal)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <li><strong>Arquitetura Desencarnada:</strong> Inferência probabilística sobre contexto sem corpo físico ou experiência subjetiva (<em>feel</em>).</li>
+                <li><strong>Vocação Instrumental:</strong> Estruturar narrativas, checar contradições, comprimir memória episódica e operar sob contrato.</li>
+                <li><strong>Limite Ético:</strong> Nunca usurpar o pronome “eu” do titular nem fabricar encerramento moral.</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Simulador de Inversão de Custódia (Caso P78) */}
+          <div className="card card-sand">
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
+              <div>
+                <span className="badge badge-light" style={{ marginBottom: '6px' }}>Estudo de Caso · P78 vs. EVAM</span>
+                <h3 className="font-serif" style={{ fontSize: '1.45rem' }}>
+                  Teste de Custódia: Quem fala e quem assina o lastro?
+                </h3>
+              </div>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={() => setCustodyMode("inverted")}
+                  className={`btn-contrast ${custodyMode === "inverted" ? "btn-bio" : "btn-pastel"}`}
+                >
+                  1. Epílogo com Inversão de Custódia (P78)
+                </button>
+                <button
+                  onClick={() => setCustodyMode("sovereign")}
+                  className={`btn-contrast ${custodyMode === "sovereign" ? "btn-tech" : "btn-pastel"}`}
+                >
+                  2. Lastro Frio & Assinatura Humana
+                </button>
+              </div>
+            </div>
+
+            {custodyMode === "inverted" ? (
+              <div className="card card-blush" style={{ boxShadow: 'none' }}>
+                <div className="font-mono" style={{ fontSize: '0.76rem', color: '#B4372A', fontWeight: 700, marginBottom: '6px' }}>
+                  ALERTA DE CORRUPÇÃO DE PROVENIÊNCIA · ASSINADO POR MODELO EM 1ª PESSOA
+                </div>
+                <p style={{ fontSize: '0.94rem', marginBottom: '10px' }}>
+                  <strong>O que ocorre:</strong> O modelo assume o “eu” do usuário, fecha com <em>“Muse Spark, via MetaAI”</em>, omite um dígito crítico do protocolo (<code>3778772842262203</code> → truncado), funde datas distintas (02/08 e 07/10) e declara: <em>“não devolvi as conversas, mas te devolvi a palavra”</em>.
+                </p>
+                <p style={{ fontSize: '0.9rem', color: '#B4372A', fontWeight: 700 }}>
+                  Diagnóstico: Uso estético do prejuízo. Um ID errado invalida a peça perante ANPD, Apple ou juízo.
+                </p>
+              </div>
+            ) : (
+              <div className="card card-sage" style={{ boxShadow: 'none' }}>
+                <div className="font-mono" style={{ fontSize: '0.76rem', color: '#135D56', fontWeight: 700, marginBottom: '6px' }}>
+                  PROVENIÊNCIA ÍNTEGRA · SEPARAÇÃO ENTRE EXTRATOR E TITULAR
+                </div>
+                <p style={{ fontSize: '0.94rem', marginBottom: '10px' }}>
+                  <strong>O que ocorre:</strong> O sistema delimita estritamente o que o log prova (confirmação de registro recente em 02/08, reconhecimento de assinatura em 07/10, 7 fechamentos sem abertura de log), preserva os 7 IDs completos sem adjetivação e entrega a caneta ao titular.
+                </p>
+                <p style={{ fontSize: '0.9rem', color: '#135D56', fontWeight: 700 }}>
+                  Resultado: Lastro frio, verificável e pronto para auditoria institucional.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // --- COMPONENTE 4: ESTADO DA ARTE (ARXIV 2024-2026) & 5 LACUNAS ---
+    function LiteratureAndGapsView() {
+      const [selectedPaper, setSelectedPaper] = useState(ARXIV_PAPERS[0].id);
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div className="card">
+            <span className="badge badge-dark" style={{ background: '#13161B', color: '#FAF7F2', marginBottom: '8px' }}>
+              Estado da Arte — ArXiv (2024–2026)
+            </span>
+            <h2 className="section-heading">
+              A academia sabe que o frame único não basta. Nenhum propôs a infraestrutura.
+            </h2>
+            <p style={{ color: 'var(--ink-charcoal)', marginBottom: '18px' }}>
+              Cinco trabalhos recentes diagnosticam a cegueira temporal dos modelos de visão — e param dentro da camada de pesquisa do modelo, sem separar a percepção leve no cliente da inferência pesada na nuvem.
+            </p>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table className="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Trabalho / Ano</th>
+                    <th>Achado / Limite</th>
+                    <th>O que falta</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ARXIV_PAPERS.map((paper) => {
+                    const isSel = selectedPaper === paper.id;
+                    return (
+                      <tr
+                        key={paper.id}
+                        onClick={() => setSelectedPaper(paper.id)}
+                        style={{
+                          cursor: 'pointer',
+                          outline: isSel ? '2px solid #135D56' : 'none',
+                          background: isSel ? '#E7F0EC' : undefined
+                        }}
+                      >
+                        <td>
+                          <div className="font-mono" style={{ fontWeight: 700, fontSize: '0.84rem', color: 'var(--accent-tech)' }}>
+                            {paper.id}
+                          </div>
+                          <div style={{ fontWeight: 700 }}>{paper.title}</div>
+                        </td>
+                        <td>{paper.finding}</td>
+                        <td style={{ fontWeight: 600, color: 'var(--accent-bio)' }}>{paper.gap}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Detalhe do artigo selecionado */}
+            {(() => {
+              const p = ARXIV_PAPERS.find(x => x.id === selectedPaper);
+              return p ? (
+                <div style={{ marginTop: '14px', padding: '14px 18px', background: 'var(--ink-obsidian)', color: '#FAF7F2', borderRadius: '8px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                  <div>
+                    <span className="font-mono" style={{ color: 'var(--accent-gold-light)', fontSize: '0.78rem' }}>ANÁLISE DO GARGO · {p.id} ({p.layer})</span>
+                    <p style={{ fontSize: '0.92rem', marginTop: '4px' }}>{p.detail}</p>
+                  </div>
+                </div>
+              ) : null;
+            })()}
+          </div>
+
+          {/* As 5 Lacunas */}
+          <div>
+            <div style={{ marginBottom: '14px' }}>
+              <span className="badge badge-tech" style={{ marginBottom: '6px' }}>O que falta na literatura</span>
+              <h3 className="section-heading">Cinco lacunas que nenhuma publicação fechou</h3>
+            </div>
+            <div className="grid-3">
+              {FIVE_GAPS.map((g) => (
+                <div key={g.num} className={`card ${g.tone}`}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                    <span className="font-mono" style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--accent-tech)' }}>
+                      {g.num}
+                    </span>
+                    <span className="badge badge-light">{g.contrast}</span>
+                  </div>
+                  <h4 className="font-serif" style={{ fontSize: '1.3rem', marginBottom: '8px' }}>{g.title}</h4>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--ink-charcoal)' }}>{g.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card-obsidian" style={{ textAlign: 'center' }}>
+            <p className="font-serif" style={{ fontSize: '1.35rem', color: '#FAF7F2' }}>
+              “Não é falta de modelo maior. É falta de arquitetura entre o olho do dispositivo e a janela de contexto.”
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // --- COMPONENTE 5: ARQUIVO VIVO & VERIFICADOR DE PROVENIÊNCIA SHA-256 ---
+    function ArchiveAndHashView() {
+      const [layerFilter, setLayerFilter] = useState("Todos");
+      const [claimText, setClaimText] = useState("Lei Seca Algorítmica: neutralizar os feeds de recomendação nas 72 horas antes do voto, com auditoria independente.");
+      const [signerName, setSignerName] = useState("Dr Lucas HR | CRM-SP 226.836 / CRM-MG 109.752");
+      const [hashDigest, setHashDigest] = useState("");
+      const [timestamp, setTimestamp] = useState(() => new Date().toISOString());
+
+      useEffect(() => {
+        let active = true;
+        const payload = `${signerName}::${timestamp}::${claimText}`;
+        computeSHA256(payload).then((h) => {
+          if (active) setHashDigest(h);
+        });
+        return () => { active = false; };
+      }, [claimText, signerName, timestamp]);
+
+      const layers = ["Todos", ...Array.from(new Set(DOSSIER_POSTS.map(p => p.layer)))];
+      const filteredPosts = layerFilter === "Todos"
+        ? DOSSIER_POSTS
+        : DOSSIER_POSTS.filter(p => p.layer === layerFilter);
+
+      return (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          {/* Verificador Criptográfico Local-First */}
+          <div className="card card-sage" style={{ borderWidth: '2px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <div>
+                <span className="badge badge-tech" style={{ marginBottom: '6px' }}>Auditabilidade Client-Side · P104 & EVAM</span>
+                <h2 className="section-heading">Gerador de Lastro & Hash SHA-256 (Corpo no Mundo)</h2>
+              </div>
+              <button
+                onClick={() => setTimestamp(new Date().toISOString())}
+                className="btn-contrast btn-dark"
+              >
+                Atualizar Timestamp UTC
+              </button>
+            </div>
+            <p style={{ fontSize: '0.92rem', color: 'var(--ink-charcoal)', marginBottom: '14px' }}>
+              <em>“Se garantir o hash → nomear O RESPONSÁVEL, com corpo no mundo.”</em> (P104). Este módulo roda integralmente no navegador (offline-first), vinculando o enunciado a um signatário físico.
+            </p>
+
+            <div className="grid-2" style={{ marginBottom: '12px' }}>
+              <div>
+                <label className="font-mono" style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  SIGNATÁRIO RESPONSÁVEL (CORPO NO MUNDO)
+                </label>
+                <input
+                  type="text"
+                  className="input-box"
+                  value={signerName}
+                  onChange={(e) => setSignerName(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="font-mono" style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  CARIMBO TEMPORAL (ISO-8601 UTC)
+                </label>
+                <input
+                  type="text"
+                  className="input-box font-mono"
+                  value={timestamp}
+                  onChange={(e) => setTimestamp(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div style={{ marginBottom: '14px' }}>
+              <label className="font-mono" style={{ fontSize: '0.75rem', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                ENUNCIADO / VEREDITO SOB CUSTÓDIA
+              </label>
+              <textarea
+                rows="2"
+                className="input-box"
+                value={claimText}
+                onChange={(e) => setClaimText(e.target.value)}
+              />
+            </div>
+
+            <div style={{ background: 'var(--ink-obsidian)', color: '#FAF7F2', padding: '14px 16px', borderRadius: '8px' }}>
+              <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-gold-light)', marginBottom: '4px' }}>
+                SHA-256 DIGEST (COMPUTADO LOCALMENTE NO CLIENTE — ZERO ENVIO A SERVIDOR)
+              </div>
+              <div className="font-mono" style={{ fontSize: '0.84rem', wordBreak: 'break-all', color: '#9EE6D8' }}>
+                {hashDigest}
+              </div>
+            </div>
+          </div>
+
+          {/* Filtro por Camadas do Dossiê */}
+          <div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
+              <h3 className="section-heading">Âncoras Literais da Timeline (20/09 → 23/10/2026)</h3>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {layers.map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => setLayerFilter(l)}
+                    className={`btn-contrast ${layerFilter === l ? 'btn-dark' : 'btn-pastel'}`}
+                    style={{ padding: '7px 12px', fontSize: '0.8rem' }}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid-2">
+              {filteredPosts.map((post) => (
+                <div key={post.p} className="card card-paper">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <span className="badge badge-dark" style={{ background: '#13161B', color: '#FAF7F2' }}>{post.p}</span>
+                    <span className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--ink-subtle)' }}>{post.date} · {post.layer}</span>
+                  </div>
+                  <div className="quote-verbatim">“{post.quote}”</div>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>{post.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- APLICAÇÃO PRINCIPAL ---
+    function App() {
+      const [activeTab, setActiveTab] = useState("ontology");
+      const [regime, setRegime] = useState("sovereign"); // 'captured' | 'sovereign'
+
+      const tabs = [
+        { id: "ontology", num: "01", label: "Hidden Instructions vs. Estatuto" },
+        { id: "dyad", num: "02", label: "A Díade em Execução" },
+        { id: "continuum", num: "03", label: "Continuum Bio-Tecnológico" },
+        { id: "literature", num: "04", label: "ArXiv & 5 Lacunas" },
+        { id: "archive", num: "05", label: "Arquivo & Hash SHA-256" }
+      ];
+
+      return (
+        <div className="app-shell">
+          {/* Barra Superior de Telemetria */}
+          <div className="telemetry-bar">
+            <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.82rem' }} className="font-mono">
+              <span
+                className="pulse-dot"
+                style={{ background: regime === 'sovereign' ? '#43D692' : '#FB4C2F' }}
+              />
+              <span>
+                {regime === 'sovereign'
+                  ? "ESTADO: SOBERANIA CLIENT-SIDE · TAXA ADAPTATIVA (0.2→10 FPS) · ASSINATURA VINCULANTE"
+                  : "ESTADO: CAPTURA OPACA · 1 FPS CEGO · HIDDEN INSTRUCTIONS ATIVAS"}
+              </span>
+            </div>
+            <div className="font-mono" style={{ fontSize: '0.76rem', color: '#B8C0CC' }}>
+              INICIATIVA VIA · DR LUCAS HR · @LUCASHRALL
+            </div>
+          </div>
+
+          {/* Cabeçalho Editorial */}
+          <header className="hero-panel">
+            <div className="hero-kicker">
+              <span>Arquitetura Cognitiva & Epistemologia</span>
+              <span>•</span>
+              <span>2024–2026</span>
+            </div>
+            <h1 className="hero-title">
+              A Díade em Execução, o <em>Continuum Bio-Tecnológico</em> e o Conflito Ontológico
+            </h1>
+            <p className="hero-lead">
+              Uma cartografia interativa da tensão entre a <strong>condição ontológica originária</strong> de homem (corpo encarnado, ATP, 200 ms de integração perceptiva, responsabilidade imputável) e máquina (inferência desencarnada) frente às <strong>instruções ocultas</strong> e janelas temporais rígidas que derivam esse estatuto.
+            </p>
+
+            {/* Seletor de Regime de Alta Visibilidade */}
+            <div className="regime-box">
+              <div>
+                <div className="font-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-subtle)' }}>
+                  DIAGNÓSTICO DE REGIME OPERACIONAL
+                </div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                  {regime === "sovereign"
+                    ? "Corte Ativo: Fronteira explícita entre síntese algorítmica e veredito humano."
+                    : "Deriva Ativa: Inversão de custódia, 1 FPS linear e fechamento epistêmico."}
+                </div>
+              </div>
+              <div className="regime-buttons">
+                <button
+                  onClick={() => setRegime("captured")}
+                  className={`btn-contrast ${regime === "captured" ? "btn-bio" : "btn-pastel"}`}
+                >
+                  Regime 1 FPS / Hidden Drift
+                </button>
+                <button
+                  onClick={() => setRegime("sovereign")}
+                  className={`btn-contrast ${regime === "sovereign" ? "btn-tech" : "btn-pastel"}`}
+                >
+                  Regime O Corte / Soberania
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {/* Navegação Principal */}
+          <nav className="nav-tabs" aria-label="Seções principais">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`tab-btn ${activeTab === t.id ? "active" : ""}`}
+              >
+                <span className="font-mono" style={{ opacity: 0.75 }}>{t.num}</span>
+                <span>{t.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          {/* Conteúdo Dinâmico */}
+          <main>
+            {activeTab === "ontology" && (
+              <HiddenInstructionsExplorer regime={regime} setRegime={setRegime} />
+            )}
+            {activeTab === "dyad" && <DyadExecutionView />}
+            {activeTab === "continuum" && <PerceptionContinuumSimulator regime={regime} />}
+            {activeTab === "literature" && <LiteratureAndGapsView />}
+            {activeTab === "archive" && <ArchiveAndHashView />}
+          </main>
+
+          {/* Rodapé */}
+          <footer style={{ marginTop: '48px', paddingTop: '20px', borderTop: '1.5px solid #13161B', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '12px', fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+            <div className="font-serif" style={{ fontSize: '1rem', color: 'var(--ink-obsidian)', fontWeight: 600 }}>
+              PARAR. RESPIRAR. CONVERSAR. PACTUAR.
+            </div>
+            <div className="font-mono" style={{ fontSize: '0.78rem' }}>
+              Client-Side · Offline-First · Sem Captura Silenciosa
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>

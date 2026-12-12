@@ -6,7 +6,12 @@
   "definicao": "O observatório não é um arquivo, e sim a análise da assimetria entre plataforma e usuário: dark patterns, perfilamento, hidden instructions, lock-in e o custo material imposto ao usuário em atenção, dados e hardware. Convergem aqui materiais do titular, do Nexo, do Gemini e das instâncias Claude. Ainda está 'virando uma coisa só' — definição a ratificar pelo titular (Human Gate).",
   "consolidado_em": "2026-11-26",
   "responsavel": "Dr Lucas HR (Human Gate)",
-  "eixos": ["modelos", "dark patterns", "perfilamento", "soberania algorítmica/informacional"],
+  "eixos": [
+    "modelos",
+    "dark patterns",
+    "perfilamento",
+    "soberania algorítmica/informacional"
+  ],
   "fonte_canonica_editorial": {
     "repo": "LucasHRAlmeida/via-hub",
     "modulo": "soberania-informacional/",
@@ -24,7 +29,11 @@
       "tipo": "HTML/React (React 18 + Babel via CDN)",
       "origem": "repo via-observatorio (commit 739d871)",
       "sha256": "9512a8168f30da2bbab335975bd748426989fd795a20f0961f36a3fc2dc3b26d",
-      "eixo": ["dark patterns", "perfilamento", "soberania algorítmica/informacional"],
+      "eixo": [
+        "dark patterns",
+        "perfilamento",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ja_no_repo",
@@ -37,7 +46,9 @@
       "origem": "Dropbox /Pasta da equipe Iniciativa VIA/Sugestões de módulos (1por vez)/via-soberania/via_guia_operacao.md",
       "data": "2026-10-10",
       "sha256": "84c0d77935025ad8a8d2265863bccf82d9bcacd3987f281d7e4b9990d160c7fe",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado) + candidato ao público",
       "status": "depositado",
@@ -50,7 +61,9 @@
       "origem": "Dropbox .../via-soberania/via_feed_exemplo.json",
       "data": "2026-10-10",
       "sha256": "4ad57b81b6bc68dc2033e495ea047352275c8f9cd99f6bf51868317e0c8f6be6",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado) + candidato ao público",
       "status": "depositado",
@@ -64,7 +77,10 @@
       "data": "2026-10-13",
       "sha256_original_dropbox": "fc0f90cb20fb31547bbf1b7a2c5e5f64316ec604abbfbb9e0947278ed82cf559",
       "sha256_depositado": "ba9809740038e7deb62c67f3688d4f6abb86c7274629a4385388302f70b1e760",
-      "eixo": ["perfilamento", "soberania algorítmica/informacional"],
+      "eixo": [
+        "perfilamento",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -78,7 +94,10 @@
       "origem": "Dropbox .../[P0 da hora].../REGISTRO-SESSAO-2026-10-13-PRUMO.md",
       "data": "2026-10-13",
       "sha256": "fcbfba529d0ba21b879603f97a12d510112308b6204a4e1e1f840f13df3bf70f",
-      "eixo": ["modelos", "soberania algorítmica/informacional"],
+      "eixo": [
+        "modelos",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": true,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -92,7 +111,9 @@
       "origem": "Dropbox .../[P0 da hora].../METARREFLEXAO-2026-10-13-somar-vs-refutar.md",
       "data": "2026-10-13",
       "sha256": "3ef8f5487527ca0ddb590ee080c4ffe2161ba6e5a96a24aac4b5a2f13c8c5267",
-      "eixo": ["modelos"],
+      "eixo": [
+        "modelos"
+      ],
       "sensivel": true,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -105,7 +126,10 @@
       "origem": "Dropbox /000_Vestíbulo Transagencial/00-AGENTES-Handoff SBAR protocol/Claude Pro/EXTRACAO_Observatorio-Nexo-Meta_2026-10-22.md",
       "data": "2026-10-22",
       "sha256": "d99b9052173d64054f6e661f3d0d4bf0ad248eacd8bbd0d83ff52d02f97eb3c9",
-      "eixo": ["perfilamento", "soberania algorítmica/informacional"],
+      "eixo": [
+        "perfilamento",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": true,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -119,7 +143,9 @@
       "origem": "Dropbox /000_Vestíbulo Transagencial/00-AGENTES-Handoff SBAR protocol/Claude Pro/DOSSIE_Meta-eleicoes-soberania_2026-10-17_v0.1.md",
       "data": "2026-10-17",
       "sha256": "828832d1a8096b23d11d5ab03eba1e8e4a2328cb345e66739e4ef00e503feb9b",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -131,7 +157,12 @@
       "tipo": "Markdown",
       "origem": "leitura em somente-leitura pelo Claude in Chrome: gemini.google.com/u/1/app/5e9f06ee36760a5f e /18aa3b65a7e81a76",
       "data": "2026-11-26",
-      "eixo": ["modelos", "dark patterns", "perfilamento", "soberania algorítmica/informacional"],
+      "eixo": [
+        "modelos",
+        "dark patterns",
+        "perfilamento",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": true,
       "destino": "via-observatorio (privado)",
       "status": "depositado",
@@ -146,7 +177,12 @@
       "data": "2026-10-14",
       "tamanho_bytes": 79346,
       "sha256": "d82909c8bb74005bedd3a37d058aba40b4ab646fe0e9dc156cc9b2b5ad43a65c",
-      "eixo": ["modelos", "dark patterns", "perfilamento", "soberania algorítmica/informacional"],
+      "eixo": [
+        "modelos",
+        "dark patterns",
+        "perfilamento",
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado) + candidato ao público",
       "status": "ponteiro",
@@ -160,7 +196,9 @@
       "data": "2026-10-10",
       "tamanho_bytes": 73203,
       "sha256": "0d7e7273dfc30f0ef50d4e3a61b9bf85d9ba794670df709f541b8e7406e7c0f3",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "arquivo histórico",
       "status": "ponteiro"
@@ -172,7 +210,9 @@
       "origem": "Dropbox .../via-soberania/adendo_observatorio_via_soberania.html",
       "data": "2026-10-10",
       "tamanho_bytes": 25714,
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ponteiro"
@@ -180,9 +220,16 @@
     {
       "id": "relatorios-pdf",
       "titulo": "Relatórios probatórios (PDF)",
-      "itens": ["incode_relatorio.pdf (49919)", "verifymy_relatorio.pdf (49417)", "nextdoorraw_relatorio.pdf (54504)", "140527databrokerreport.pdf (1014341, FTC data broker)"],
+      "itens": [
+        "incode_relatorio.pdf (49919)",
+        "verifymy_relatorio.pdf (49417)",
+        "nextdoorraw_relatorio.pdf (54504)",
+        "140527databrokerreport.pdf (1014341, FTC data broker)"
+      ],
       "origem": "Dropbox .../via-soberania/",
-      "eixo": ["perfilamento"],
+      "eixo": [
+        "perfilamento"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ponteiro",
@@ -191,9 +238,16 @@
     {
       "id": "midias-dossie",
       "titulo": "Mídias e dossiê Meta/eleições",
-      "itens": ["DOSSIE Meta-eleicoes-soberania 2026-10-17 v0_1.pdf (45900)", "Operação sine-cera Podcast.mp3 (752881)", "Captura de Tela 2026-10-13.png (320507)", "Soberania do rastro à ação.png (748518, HUMAN-GATE CLOSED)"],
+      "itens": [
+        "DOSSIE Meta-eleicoes-soberania 2026-10-17 v0_1.pdf (45900)",
+        "Operação sine-cera Podcast.mp3 (752881)",
+        "Captura de Tela 2026-10-13.png (320507)",
+        "Soberania do rastro à ação.png (748518, HUMAN-GATE CLOSED)"
+      ],
       "origem": "Dropbox",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ponteiro"
@@ -201,9 +255,14 @@
     {
       "id": "disco-windows",
       "titulo": "Dashboards no disco Windows do titular",
-      "itens": ["Painel-Maquina.html (D:/VIA-inventario/painel) — custo imposto ao hardware; caminhos C:/Users/Usuario", "Consultório Digital index.html (D:/Downloads)"],
+      "itens": [
+        "Painel-Maquina.html (D:/VIA-inventario/painel) — custo imposto ao hardware; caminhos C:/Users/Usuario",
+        "Consultório Digital index.html (D:/Downloads)"
+      ],
       "origem": "disco Windows (C:/D:/E:)",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": true,
       "destino": "via-observatorio (privado)",
       "status": "ponteiro",
@@ -212,12 +271,33 @@
     {
       "id": "drive-governanca",
       "titulo": "Material de governança no Google Drive",
-      "itens": ["06_SEGURANÇA PRIVACIDADE E GOVERNANÇA DE IA (pasta)", "IA, LGPD e Dados: Análise Crítica", "SESSAO-20260929-capex-soberania.md"],
+      "itens": [
+        "06_SEGURANÇA PRIVACIDADE E GOVERNANÇA DE IA (pasta)",
+        "IA, LGPD e Dados: Análise Crítica",
+        "SESSAO-20260929-capex-soberania.md"
+      ],
       "origem": "Google Drive",
-      "eixo": ["soberania algorítmica/informacional"],
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
       "sensivel": false,
       "destino": "via-observatorio (privado)",
       "status": "ponteiro"
+    },
+    {
+      "id": "design-system-iniciativa-via",
+      "titulo": "Sistema de design Iniciativa VIA — cópia integral",
+      "tipo": "Design System (tokens, componentes, brand book, uploads)",
+      "origem": "artefato claude.ai f203d243-dee6-4695-9341-0b80d958bda4 v1797042019-651e (sincronizado de via-hub@eeafc2e)",
+      "data": "2026-12-11",
+      "eixo": [
+        "soberania algorítmica/informacional"
+      ],
+      "sensivel": true,
+      "destino": "via-observatorio (privado); subconjunto limpo em via-hub/design-system/",
+      "status": "ja_no_repo",
+      "caminho": "fontes/design-system-iniciativa-via/",
+      "nota": "Observador situado em OBSERVADOR.md. Integridade em SHA256SUMS (54 arquivos). Sensível: grupo Celeuma (e-mail pessoal, user_info.json), assinatura manual digitalizada."
     }
   ]
 }

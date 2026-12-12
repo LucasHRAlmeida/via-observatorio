@@ -1,0 +1,76 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Celeuma": {
+      "files": {},
+      "name": "Celeuma",
+      "order": []
+    },
+    "Logos": {
+      "files": {
+        "Assinatura~20manual~20digitalizada.png": {
+          "blob": "07bedf3bf8ea43d8413ad150f6b1b038",
+          "name": "Assinatura manual digitalizada.png",
+          "size": 42313,
+          "type": "image/png"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "Assinatura manual digitalizada.png"
+      ],
+      "tile": "l"
+    },
+    "logo~20poluido": {
+      "files": {
+        "IMG_3051.jpeg": {
+          "blob": "b2ec0931048d619e8f028c53c5b4f8c0",
+          "name": "IMG_3051.jpeg",
+          "sha256": "e0c20daa0f388b2f3bf91b06cafb5a89b6dc22b01b3a0951ddbd8588f2650772",
+          "size": 61908,
+          "type": "image/jpeg"
+        }
+      },
+      "name": "logo poluido",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-11T06:03:17.679Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/modo-operacional.md"
+    ]
+  },
+  "groups": [
+    "Logos",
+    "logo~20poluido",
+    "Celeuma"
+  ],
+  "lastChange": {
+    "at": "2026-12-11T07:01:07Z",
+    "by": "Lucas HR Almeida",
+    "note": "Paleta, tipos e componentes do via-hub; marcadores navy/teal/cor e verifique-o-canone preenchidos com o cânone; captura do selo mantida.",
+    "via": "GitHub · LucasHRAlmeida/via-hub@eeafc2e"
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "global": "React",
+      "name": "react",
+      "version": "18.3.1"
+    },
+    {
+      "global": "ReactDOM",
+      "name": "react-dom",
+      "version": "18.3.1"
+    }
+  ],
+  "namespace": "VIA",
+  "sections": {},
+  "title": "Iniciativa VIA"
+}

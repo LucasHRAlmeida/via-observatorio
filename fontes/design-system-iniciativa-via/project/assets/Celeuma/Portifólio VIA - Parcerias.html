@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciativa VIA — Portfólio Técnico para Parcerias Institucionais</title>
+  <meta name="description" content="Portfólio técnico da Iniciativa VIA — Vida Integrada e Autônoma: arquitetura local-first, educação em saúde, saúde pública, ferramentas de apoio à decisão e modelos de parceria." />
+  <meta name="theme-color" content="#0C3E67" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Iniciativa VIA — Portfólio Técnico para Parcerias" />
+  <meta property="og:description" content="Ciência e Tecnologia a serviço do Cuidado: módulos locais, auditáveis e orientados à autonomia e à decisão responsável." />
+  <style>
+    :root{
+      --navy:#0C3E67;
+      --teal:#19A6C9;
+      --green:#2EAF53;
+      --white:#FFFFFF;
+      --ink:#16232E;
+      --ink2:#4A5A68;
+      --rule:#D6DEE5;
+      --wash:#F2F6F9;
+      --soft:#EAF4F8;
+      --amber:#9A5A0D;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--white);color:var(--ink);font-family:Inter,Arial,"DejaVu Sans",sans-serif;line-height:1.58}
+    a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
+    a:hover{color:var(--teal)}
+    .wrap{width:min(var(--max),calc(100% - 36px));margin:0 auto}
+    .topbar{border-bottom:1px solid var(--rule);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10}
+    .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .seal{width:46px;height:46px;object-fit:contain;flex:0 0 auto}
+    .brandtext{min-width:0}
+    .wordmark{font-weight:800;letter-spacing:.16em;color:var(--navy);font-size:1.04rem;line-height:1.05}
+    .wordmark span{color:var(--teal)}
+    .tagline{font-size:.77rem;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    nav{display:flex;gap:14px;font-size:.84rem;flex-wrap:wrap;justify-content:flex-end}
+    nav a{text-decoration:none;color:var(--ink2)}
+    .hero{padding:78px 0 62px;background:linear-gradient(180deg,#fff 0%,#f7fafc 100%);border-bottom:1px solid var(--rule)}
+    .eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 12px}
+    h1{font-size:clamp(2.25rem,5vw,4.65rem);line-height:1.03;letter-spacing:-.045em;color:var(--navy);max-width:940px;margin:0}
+    .lede{font-size:clamp(1.05rem,2vw,1.35rem);max-width:820px;color:var(--ink2);margin:24px 0 0}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);gap:44px;align-items:end;margin-top:42px}
+    .thesis{font-size:1.1rem;max-width:760px}
+    .identity{border-left:3px solid var(--green);background:var(--wash);padding:18px 20px;font-size:.91rem}
+    .identity strong{color:var(--navy)}
+    .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .pill{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:6px 10px;font-size:.78rem;color:var(--ink2)}
+    main section{padding:66px 0;border-bottom:1px solid var(--rule)}
+    h2{font-size:clamp(1.75rem,3vw,2.55rem);line-height:1.12;color:var(--navy);margin:0 0 18px;letter-spacing:-.025em}
+    h3{font-size:1.08rem;color:var(--navy);margin:0 0 8px}
+    .intro{max-width:830px;color:var(--ink2);font-size:1.02rem;margin-bottom:30px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .card{border:1px solid var(--rule);border-radius:12px;padding:20px;background:#fff}
+    .card .kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:700;margin-bottom:8px}
+    .card p{margin:0;color:var(--ink2);font-size:.93rem}
+    .card ul{padding-left:18px;margin:12px 0 0;color:var(--ink2);font-size:.92rem}
+    .card li{margin:6px 0}
+    .architecture{background:var(--navy);color:#fff}
+    .architecture h2,.architecture h3{color:#fff}
+    .architecture .intro{color:#dce7ef}
+    .architecture .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+    .architecture .card p,.architecture .card li{color:#e6eef4}
+    .architecture .card .kicker{color:#69d1e7}
+    .status{display:inline-block;border-radius:999px;background:rgba(46,175,83,.12);color:#1d7537;padding:3px 8px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    .module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .module{border:1px solid var(--rule);padding:20px;border-radius:12px;display:flex;flex-direction:column;gap:9px}
+    .module h3{font-size:1.08rem}
+    .module p{margin:0;color:var(--ink2);font-size:.92rem}
+    .module .meta{font-size:.75rem;color:var(--ink2);margin-top:auto;padding-top:4px}
+    .module .links{display:flex;flex-wrap:wrap;gap:12px;font-size:.84rem}
+    .pathway{counter-reset:item;display:grid;gap:12px;max-width:900px}
+    .step{position:relative;border-left:3px solid var(--teal);padding:4px 0 4px 18px}
+    .step:before{counter-increment:item;content:counter(item,decimal-leading-zero);position:absolute;left:-44px;top:2px;color:var(--teal);font:700 .72rem/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .step strong{color:var(--navy)}
+    .step p{margin:4px 0 0;color:var(--ink2)}
+    .note{background:var(--wash);border-left:3px solid var(--navy);padding:16px 18px;margin-top:26px;color:var(--ink2);font-size:.9rem}
+    .note strong{color:var(--navy)}
+    table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:20px}
+    th{text-align:left;color:var(--navy);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:2px solid var(--navy);padding:10px 10px 8px 0}
+    td{vertical-align:top;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;color:var(--ink2)}
+    .cta{background:var(--soft)}
+    .cta-box{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;border:1px solid #cfe5ee;border-radius:14px;padding:28px;background:#fff}
+    .cta-box p{color:var(--ink2)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{display:inline-block;text-decoration:none;border-radius:8px;padding:11px 14px;font-size:.86rem;font-weight:700;border:1px solid var(--navy)}
+    .btn.primary{background:var(--navy);color:#fff}
+    .btn.secondary{background:#fff;color:var(--navy)}
+    footer{padding:32px 0 50px;color:var(--ink2);font-size:.82rem}
+    footer strong{color:var(--navy)}
+    .fine{margin-top:12px;font-size:.74rem;max-width:900px}
+    @media(max-width:840px){
+      .topbar{position:static}.topbar .wrap{align-items:flex-start}.hero-grid,.cta-box{grid-template-columns:1fr}.grid-3,.grid-2,.module-list{grid-template-columns:1fr}nav{display:none}.hero{padding-top:48px}.identity{margin-top:0}.step:before{display:none}.step{padding-left:14px}
+    }
+    @media print{
+      .topbar{position:static}.hero{padding-top:28px}nav,.actions{display:none}main section{padding:36px 0}.architecture{-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:inherit;text-decoration:none}.wrap{width:100%;max-width:none}body{font-size:10.5pt}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <img class="seal" src="../../assets/brand/selo-la31.svg" alt="Selo institucional LA31" />
+        <div class="brandtext">
+          <div class="wordmark">VI<span>A</span></div>
+          <div class="tagline">Vida Integrada e Autônoma · Ciência e Tecnologia a serviço do Cuidado.</div>
+        </div>
+      </div>
+      <nav aria-label="Navegação do portfólio">
+        <a href="#tese">Tese</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#parcerias">Parcerias</a>
+        <a href="#governanca">Governança</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Portfólio técnico · parcerias institucionais · 2026</p>
+      <h1>Software de utilidade pública como infraestrutura de compreensão e decisão.</h1>
+      <p class="lede">A Iniciativa VIA — Vida Integrada e Autônoma — integra cuidado, educação, curadoria técnica e tecnologia para reduzir a distância entre conhecimento confiável e decisão responsável, preservando autoria, contexto e autoridade humana.</p>
+      <div class="hero-grid">
+        <div>
+          <p class="thesis">O problema central não é “usar inteligência artificial” ou ampliar mais um canal digital. É construir instrumentos verificáveis, leves e distribuíveis que cheguem à rotina clínica, educacional e institucional sem transformar cada interação em extração de dados ou dependência de uma plataforma proprietária.</p>
+          <div class="pills" aria-label="Características técnicas">
+            <span class="pill">HTML/CSS/JavaScript estático</span>
+            <span class="pill">Execução local quando aplicável</span>
+            <span class="pill">Sem etapa de build</span>
+            <span class="pill">Código versionado</span>
+            <span class="pill">Privacidade por minimização</span>
+            <span class="pill">Integração progressiva</span>
+          </div>
+        </div>
+        <aside class="identity">
+          <strong>Dr Lucas HR</strong><br />
+          Médico Generalista · FMRP-USP<br />
+          CRM-SP 226836 | CRM-MG 109752<br /><br />
+          <strong>Iniciativa VIA — Vida Integrada e Autônoma</strong><br />
+          Ciência e Tecnologia a serviço do Cuidado.
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="tese">
+      <div class="wrap">
+        <h2>1. Tese institucional: furar a bolha pela utilidade, não pela dependência algorítmica</h2>
+        <p class="intro">A VIA trata distribuição como problema de arquitetura institucional. Em vez de depender exclusivamente de descoberta por buscadores e redes sociais, transforma módulos digitais em material de apoio utilizável por profissionais, serviços, instituições de ensino e organizações de saúde.</p>
+        <div class="grid-3">
+          <article class="card"><div class="kicker">Inter-pares</div><h3>Uso direto na prática</h3><p>Links e recursos digitais podem ser prescritos como material educativo pós-consulta, apoio a preceptoria, comunicação de risco e reforço de orientações clínicas.</p></article>
+          <article class="card"><div class="kicker">Sistema de saúde</div><h3>Baixa fricção de implantação</h3><p>Conteúdo estático e ferramentas locais podem ser acessados por navegador, favoritos, QR codes ou atalhos, reduzindo exigências de infraestrutura para pilotos educacionais e operacionais.</p></article>
+          <article class="card"><div class="kicker">Instituições</div><h3>Prova antes da promessa</h3><p>Código, escopo, limitações e documentação são expostos como evidência técnica. A parceria começa por um caso de uso observável, não por um discurso genérico de transformação digital.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitetura" class="architecture">
+      <div class="wrap">
+        <h2>2. Arquitetura técnica e princípios de implementação</h2>
+        <p class="intro">O portal público é servido por GitHub Pages e organiza aplicações estáticas e módulos versionados. A preferência arquitetural é local-first: processamento no dispositivo quando o caso de uso permite, coleta mínima de dados e ausência de backend como padrão para ferramentas educacionais autossuficientes.</p>
+        <div class="grid-3">
+          <article class="card"><div class="kicker">Camada 01</div><h3>Distribuição estática</h3><p>HTML, CSS e JavaScript sem pipeline de build obrigatório. Isso favorece portabilidade, inspeção, cache, hospedagem simples e baixo custo operacional.</p></article>
+          <article class="card"><div class="kicker">Camada 02</div><h3>Estado local</h3><p>Quando a aplicação requer progresso, preferências ou simulação, o desenho prioriza armazenamento no navegador e evita envio desnecessário de informação pessoal a servidores.</p></article>
+          <article class="card"><div class="kicker">Camada 03</div><h3>Interoperabilidade delimitada</h3><p>Integrações clínicas e padrões como FHIR são horizonte de arquitetura, não claim automático. Só são declarados como implantados quando houver evidência específica do sistema e do fluxo real.</p></article>
+        </div>
+        <div class="note"><strong>Privacidade:</strong> “client-side” não equivale, por si só, a conformidade automática com a Lei Geral de Proteção de Dados Pessoais (LGPD). A vantagem é reduzir superfície de coleta e facilitar minimização; a conformidade final depende do contexto de uso, finalidade, governança, integrações, logs e responsabilidades institucionais.</div>
+      </div>
+    </section>
+
+    <section id="modulos">
+      <div class="wrap">
+        <h2>3. Portfólio atual: módulos como argumentos verificáveis</h2>
+        <p class="intro">O ecossistema é modular. Cada frente explicita estágio, função e limites, permitindo que uma parceria selecione apenas o componente útil ao seu problema.</p>
+        <div class="module-list">
+          <article class="module"><span class="status">Publicado</span><h3>Saúde na Última Semana — Revista Eletrônica VIA</h3><p>Curadoria semanal de saúde pública, ciência, cuidado e tecnologia, organizada por relevância temporal e com ênfase em fontes primárias e implicações práticas.</p><div class="meta">Aplicação: comunicação de risco, educação em saúde, apoio pós-consulta e circulação institucional.</div><div class="links"><a href="../../revista/">Abrir módulo</a></div></article>
+          <article class="module"><span class="status">Publicado</span><h3>VIA MENTE — MBRP-8</h3><p>Webapp psicoeducacional estruturado em prática formal, prática cotidiana e registro local, com arquitetura pedagógica orientada à autonomia do usuário.</p><div class="meta">Aplicação: educação, autocuidado estruturado e programas de acompanhamento não substitutivos de assistência profissional.</div><div class="links"><a href="../../via-mente-mbrp/">Abrir módulo</a></div></article>
+          <article class="module"><span class="status">Publicado</span><h3>VIA Economia & Saúde</h3><p>Trilha interativa com conteúdo, diagnóstico orientativo, simuladores locais e plano de ação para literacia econômica aplicada à vida e ao cuidado.</p><div class="meta">Aplicação: educação financeira em saúde, planejamento e tomada de decisão pessoal.</div><div class="links"><a href="../../via-economia-saude/">Abrir módulo</a></div></article>
+          <article class="module"><span class="status">Publicado</span><h3>VIA Soberania Informacional</h3><p>Frente dedicada a proteção de dados, autonomia e direitos digitais, com documentação de evidência, representação administrativa e tese institucional.</p><div class="meta">Aplicação: literacia em privacidade, governança de dados e discussão de soberania tecnológica.</div><div class="links"><a href="../../soberania-informacional/">Abrir módulo</a></div></article>
+          <article class="module"><span class="status">Publicado</span><h3>Regulação Federal de IA em Saúde + EVAM</h3><p>Briefing sobre governança de transferências interestaduais no Sistema Único de Saúde (SUS), acompanhado de conversor local de narrativa clínica para resumo e schema regulatório.</p><div class="meta">Aplicação: demonstração de redução de ruído informacional e estruturação de dados para processos regulatórios.</div><div class="links"><a href="../../regulacao-federal-ia/">Abrir briefing</a><a href="../../regulacao-federal-ia/evam/">Abrir EVAM</a></div></article>
+          <article class="module"><span class="status">Publicado</span><h3>VIA Literacia — Programação, Git e GitHub</h3><p>Trilha introdutória de aprendizagem com progresso local, fonte pedagógica versionada e documentação de uso.</p><div class="meta">Aplicação: formação tecnológica, autonomia digital e educação de profissionais não programadores.</div><div class="links"><a href="../../via-literacia-programacao-github/">Abrir módulo</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcerias">
+      <div class="wrap">
+        <h2>4. Modelos de parceria</h2>
+        <p class="intro">A VIA propõe começar por acoplamentos pequenos, reversíveis e mensuráveis. O desenho evita pedir que a instituição “adote uma plataforma”; pede que teste um instrumento definido em um fluxo real.</p>
+        <div class="grid-2">
+          <article class="card"><div class="kicker">Clínicos, ambulatórios e preceptoria</div><h3>Material de apoio prescritível</h3><ul><li>Uso de links, QR codes e módulos pós-consulta.</li><li>Materiais de comunicação de risco e educação em saúde.</li><li>Feedback qualitativo do profissional sobre clareza, tempo poupado e adesão do paciente.</li></ul></article>
+          <article class="card"><div class="kicker">Atenção Primária e gestão</div><h3>Piloto de baixa infraestrutura</h3><ul><li>Atalhos em terminais de triagem e computadores de equipes.</li><li>Seleção de 1–3 módulos para um problema concreto.</li><li>Métrica de adoção, tempo de uso e utilidade percebida; sem prometer efeito clínico antes de avaliação apropriada.</li></ul></article>
+          <article class="card"><div class="kicker">Sociedades e entidades profissionais</div><h3>Revisão, chancela e co-desenvolvimento</h3><ul><li>Revisão técnica independente por grupos de trabalho.</li><li>Definição de critérios de qualidade e segurança.</li><li>Coautoria de versões educacionais ou protocolos de comunicação.</li></ul></article>
+          <article class="card"><div class="kicker">Universidades, laboratórios e pesquisa</div><h3>Instrumentação para estudo</h3><ul><li>Protótipos verificáveis como objeto de avaliação.</li><li>Estudos de usabilidade, compreensão, calibração e decisão.</li><li>Separação entre ferramenta educacional, apoio à decisão e dispositivo clínico conforme risco e finalidade.</li></ul></article>
+          <article class="card"><div class="kicker">Mídia e tecnologia cívica</div><h3>Pauta demonstrável</h3><ul><li>Arquitetura local-first e minimização de dados.</li><li>Software público como argumento de soberania informacional.</li><li>Código, documentação e limites acessíveis à inspeção editorial.</li></ul></article>
+          <article class="card"><div class="kicker">Terceiro setor e comunidades</div><h3>Redistribuição com identidade preservada</h3><ul><li>Materiais educativos reutilizáveis por link.</li><li>Adaptação de linguagem e acessibilidade conforme público.</li><li>Governança de versão para evitar circulação de material obsoleto.</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>5. Como um piloto começa</h2>
+        <p class="intro">O protocolo de entrada privilegia uma hipótese testável e a menor ação que gere evidência útil.</p>
+        <div class="pathway">
+          <div class="step"><strong>Definir um problema operacional.</strong><p>Ex.: comunicação pós-consulta, literacia digital, estruturação de encaminhamento ou educação de equipe.</p></div>
+          <div class="step"><strong>Escolher um módulo e um fluxo.</strong><p>Quem usa, quando usa, em qual dispositivo e com qual decisão ou compreensão esperada.</p></div>
+          <div class="step"><strong>Revisar conteúdo, risco e privacidade.</strong><p>Claims, público-alvo, necessidade de dados, acessibilidade e limites clínicos são verificados antes do uso.</p></div>
+          <div class="step"><strong>Executar um piloto curto.</strong><p>Preferência por unidades, equipes ou grupos pequenos com acompanhamento próximo.</p></div>
+          <div class="step"><strong>Medir utilidade humana.</strong><p>Adoção real, clareza, tempo, compreensão, retrabalho, erros detectados e barreiras de uso antes de métricas de vaidade.</p></div>
+          <div class="step"><strong>Decidir expansão ou descarte.</strong><p>O módulo evolui somente se o resultado observado justificar a próxima camada de complexidade.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="governanca">
+      <div class="wrap">
+        <h2>6. Governança, segurança e limites de afirmação</h2>
+        <p class="intro">A VIA trata responsabilidade como parte da arquitetura. Versões, fontes, permissões e efeitos devem permanecer rastreáveis, e publicação não é confundida com validação.</p>
+        <table>
+          <thead><tr><th>Princípio</th><th>Implementação</th><th>Limite explícito</th></tr></thead>
+          <tbody>
+            <tr><td>Minimização de dados</td><td>Processamento local e ausência de backend quando tecnicamente suficiente.</td><td>Não implica conformidade jurídica automática; integrações e contexto de uso precisam de avaliação própria.</td></tr>
+            <tr><td>Proveniência</td><td>Conteúdo e código versionados, documentação pública de escopo e manutenção.</td><td>Versionamento não substitui revisão clínica ou científica independente.</td></tr>
+            <tr><td>Autoridade humana</td><td>Ferramentas orientam compreensão e decisão delimitada.</td><td>Não substituem encontro clínico qualificado, responsabilidade profissional ou decisão institucional.</td></tr>
+            <tr><td>Interoperabilidade</td><td>Padrões de saúde digital são incorporados como eixo de arquitetura quando pertinentes.</td><td>Integração real com RNDS/FHIR só é declarada quando demonstrada em fluxo implementado.</td></tr>
+            <tr><td>Expansão</td><td>Pilotos reversíveis, métricas de utilidade e revisão após uso.</td><td>Impacto clínico, redução de internações ou economia sistêmica exigem desenho avaliativo apropriado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <p class="eyebrow">Próxima conversa</p>
+            <h2>Escolha um problema real. A VIA leva o módulo, a documentação e o desenho de piloto.</h2>
+            <p>Parcerias podem começar por revisão técnica, demonstração remota, piloto em serviço, co-desenvolvimento editorial ou avaliação acadêmica. O primeiro entregável deve caber em uma reunião e terminar em um teste observável.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://iniciativa-via.com/via-hub/">Conhecer o VIA-HUB</a>
+            <a class="btn secondary" href="https://wa.me/5516996180196">WhatsApp Business</a>
+            <a class="btn secondary" href="https://github.com/LucasHRAlmeida/via-hub">Código e documentação</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Dr Lucas HR — Médico Generalista (FMRP-USP)</strong><br />
+      CRM-SP: 226836 | CRM-MG: 109752 · WhatsApp Business +55 16 99618-0196<br />
+      <strong>Iniciativa VIA — Vida Integrada e Autônoma</strong> · Ciência e Tecnologia a serviço do Cuidado.
+      <div class="fine">Documento institucional de apresentação técnica. Conteúdo de saúde publicado pela VIA é educacional e não substitui avaliação, diagnóstico ou tratamento profissional. Capacidades técnicas e integrações são descritas conforme estado demonstrável; hipóteses de impacto devem ser testadas antes de serem tratadas como resultados.</div>
+    </div>
+  </footer>
+</body>
+</html>
