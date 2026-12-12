@@ -11,8 +11,8 @@ let failed = false;
 const err = (f, m) => { console.error(`✗ ${f}: ${m}`); failed = true; };
 const seen = new Set();
 
-for (const f of readdirSync("src/data").filter(n => n.endsWith(".json"))) {
-  const d = JSON.parse(readFileSync(`src/data/${f}`, "utf8"));
+for (const f of readdirSync("../dados").filter(n => n.endsWith(".json"))) {
+  const d = JSON.parse(readFileSync(`../dados/${f}`, "utf8"));
   if (!validate(d)) { validate.errors.forEach(e => err(f, `${e.instancePath} ${e.message}`)); continue; }
   const pids = new Set(d.platforms.map(p => p.id));
   for (const p of d.platforms) p.links.forEach(l => !d.sources[l.source] && err(f, `link→fonte inexistente: ${l.source}`));
