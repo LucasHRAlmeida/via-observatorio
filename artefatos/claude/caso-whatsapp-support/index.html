@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Caso VIA × WhatsApp Support</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura, linha do tempo de chat no centro; rótulo AI✨ vs "sem rótulo" codificado em forma, não só em cor. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#1b2420; --muted:#5b6862; --line:#d9dfdb;
+  --accent:#0f6b4f; --flag:#a4410e; --flag-bg:#fbeee5; --ai:#3b4bb0; --ai-bg:#eceefb;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2c3632;
+  --accent:#5cc79f; --flag:#f0a06f; --flag-bg:#2d1d14; --ai:#9fa9f2; --ai-bg:#1e2236; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2c3632;
+  --accent:#5cc79f; --flag:#f0a06f; --flag-bg:#2d1d14; --ai:#9fa9f2; --ai-bg:#1e2236; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;padding-block:40px 64px;display:grid;gap:44px}
+h1,h2{font-family:var(--display);font-weight:650;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}
+h2{font-size:clamp(22px,4vw,28px)}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:grid;gap:14px}
+.lede{font-size:18px;color:var(--fg);max-width:62ch}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted)}
+section{display:grid;gap:16px;min-width:0}
+.en{border-left:3px solid var(--line);padding-left:14px;color:var(--muted);font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:11.5px;padding:1px 7px;border-radius:4px;white-space:nowrap;vertical-align:1px}
+.chip.ai{background:var(--ai-bg);color:var(--ai);border:1px solid var(--ai)}
+.chip.none{background:var(--flag-bg);color:var(--flag);border:1px dashed var(--flag)}
+.chip.user{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
+.log time{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.log .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.log .who b{font-size:13px;font-weight:600}
+.log q{quotes:"“" "”"}
+.log li.hit{background:var(--flag-bg);margin-inline:-10px;padding-inline:10px;border-radius:4px}
+.findings{display:grid;gap:18px;counter-reset:f}
+.f{display:grid;gap:6px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.f h3{margin:0;font-size:17px;line-height:1.35}
+.f .no{font-size:14px;color:var(--muted)}
+.f .no::before{content:"Não prova: ";font-weight:600;color:var(--fg)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.prints{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.prints figure{margin:0;display:grid;gap:6px}
+.prints img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block}
+.prints figcaption{font-size:12.5px;color:var(--muted);line-height:1.4}
+.tickets{font-family:var(--mono);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--muted)}
+.hash{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">Registro público · Iniciativa VIA · 05/11/2026 · atualizado em 06/11/2026</span>
+    <h1>O rótulo de IA que some no suporte do WhatsApp</h1>
+    <p class="lede">Uso o WhatsApp Business há anos e sou assinante pago. Desde julho, o suporte oficial gerou dez números de chamado nas minhas conversas. Na noite de 05/11, no chamado 1639444171309211, as mensagens automáticas deixaram de vir marcadas como IA no momento em que o chat passou a se dizer humano. Abaixo, o que as capturas e os exports mostram e o que eles não provam.</p>
+    <p class="meta">Dr Lucas HR Almeida · fundador da Iniciativa VIA · horários em BRT (UTC−3)</p>
+    <p class="en"><strong>EN summary.</strong> In WhatsApp's official support chat, replies were tagged “AI✨” until the ticket was “transferred to a team”. After that, no message carried a tag in my screenshots, including two canned notices that themselves say “some of our responses are generated by AI”, one sent in the same minute as “Yes, I'm a real person”. Neither chat export I checked carries a per-message AI tag. On 24 Oct the bot said support offers no option to reach a human; on 6 Nov the chat confirmed a human agent, then sent 18 identical media notices in 18 seconds. Across ten ticket numbers since July, the bot also acknowledged my paid Meta One Essential subscription while refusing a human review.</p>
+  </header>
+
+  <section aria-labelledby="t0">
+    <h2 id="t0">O que mudou em 06/11</h2>
+    <ul class="plain">
+      <li>Conferi o export de 06/11, que cobre 24/10 a 06/11. Ele também não traz marca de IA por mensagem.</li>
+      <li>Corrigi a contagem de chamados de oito para dez. Os dois de 24/10 tinham ficado de fora da lista.</li>
+      <li>Acrescentei a continuação do chamado de 05/11, até o erro e a pausa à 01:00.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t1">
+    <h2 id="t1">05/11, das 22:31 às 22:54</h2>
+    <p class="small">Trechos literais. <span class="chip ai">AI✨</span> = rótulo exibido pelo próprio WhatsApp junto ao horário. <span class="chip none">sem rótulo</span> = mensagem do suporte sem rótulo. O nome declarado pelo atendente foi omitido aqui.</p>
+    <ol class="log">
+      <li><time>22:31</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Your ticket number is 1639444171309211. […] Answers from AI can be checked in the Help Center.</q></div></li>
+      <li><time>22:32</time><div><div class="who"><b>Suporte</b><span class="chip ai">AI✨</span></div><q>I'm transferring you to a team that can help with this.</q></div></li>
+      <li><time>22:33</time><div><div class="who"><b>Suporte</b><span class="chip ai">AI✨</span></div><q>Pode ser que a funcionalidade de IA ainda não esteja disponível para sua conta ou região.</q></div></li>
+      <li class="hit"><time>22:33</time><div><div class="who"><b>Suporte</b><span class="chip ai">AI✨</span></div><q>Infelizmente, não posso transferir você para a equipe novamente.</q></div></li>
+      <li class="hit"><time>22:33</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Seu tíquete 1639444171309211 foi transferido para essa equipe.</q></div></li>
+      <li><time>22:36</time><div><div class="who"><b>Eu</b><span class="chip user">áudio 0:24</span></div></div></li>
+      <li class="hit"><time>22:36</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Como algumas das nossas respostas são geradas por IA, nem sempre conseguimos compreender vídeos, GIFs ou determinados formatos de mídia.</q></div></li>
+      <li><time>22:38</time><div><div class="who"><b>Eu</b></div><q>está sem rótulo · confirmou ser humano</q></div></li>
+      <li class="hit"><time>22:39</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Sim, sou uma pessoa real.</q> <span class="small">(seguido de nome e cargo)</span></div></li>
+      <li><time>22:39</time><div><div class="who"><b>Eu</b><span class="chip user">arquivo .zip</span></div></div></li>
+      <li class="hit"><time>22:39</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Since some of our responses are generated by AI, we can't always understand videos, gifs, or certain media formats.</q></div></li>
+      <li><time>22:40</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>O que acontece quando você tenta usar a IA? Aparece alguma mensagem de erro?</q></div></li>
+      <li><time>22:45</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>O que acontece quando você tenta usar a IA? Aparece alguma mensagem de erro?</q> <span class="small">(repetida)</span></div></li>
+      <li><time>22:46</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div>Pede o número de telefone da conta.</div></li>
+      <li><time>22:48</time><div><div class="who"><b>Eu</b></div><q>peço alguma forma de identificação da funcionária, apenas</q></div></li>
+      <li class="hit"><time>22:48</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span><span class="chip none">×2 idênticas</span></div><q>Entendo a desconfiança, mas não sou uma IA, sou uma pessoa real e estou lendo cada mensagem sua.</q></div></li>
+      <li><time>22:50</time><div><div class="who"><b>Eu</b></div><q>de onde é prestado o suporte? pois o conteúdo envolve transferência de dados</q></div></li>
+      <li class="hit"><time>22:54</time><div><div class="who"><b>Suporte</b><span class="chip none">sem rótulo</span></div><q>Não posso compartilhar informações pessoais ou de localização por aqui.</q></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t1b">
+    <h2 id="t1b">06/11, das 00:08 à 01:00</h2>
+    <p class="small">Trechos literais do export de 06/11. O export não registra o rótulo de IA, por isso este trecho não indica quais mensagens vieram com rótulo no aplicativo. Os nomes declarados foram omitidos.</p>
+    <ol class="log">
+      <li class="hit"><time>00:08</time><div><div class="who"><b>Suporte</b></div><q>Eu confirmo que sou um agente humano e estou investigando seu problema atualmente.</q> <span class="small">(pede uma captura de tela do erro nesta conversa)</span></div></li>
+      <li><time>00:12</time><div><div class="who"><b>Eu</b><span class="chip user">18 arquivos</span></div></div></li>
+      <li class="hit"><time>00:12</time><div><div class="who"><b>Suporte</b><span class="chip none">×18 idênticas em 18 s</span></div><q>Como algumas das nossas respostas são geradas por IA, nem sempre conseguimos compreender vídeos, GIFs ou determinados formatos de mídia.</q></div></li>
+      <li><time>00:15</time><div><div class="who"><b>Suporte</b></div><q>Peço desculpas, poderia por favor esclarecer para onde você está enviando essas imagens?</q></div></li>
+      <li><time>00:21</time><div><div class="who"><b>Suporte</b></div><q>Peço desculpas, mas não consigo acessar imagens compartilhadas no X.</q></div></li>
+      <li><time>00:31</time><div><div class="who"><b>Suporte</b></div><q>Agora recebi e revisei as capturas de tela que você compartilhou.</q></div></li>
+      <li><time>00:52</time><div><div class="who"><b>Suporte</b></div><q>[…] sou uma agente humana e, a partir de agora, vou cuidar pessoalmente do seu caso</q> <span class="small">(resume os dois problemas e pede o número da conta e a data da falha)</span></div></li>
+      <li class="hit"><time>00:53</time><div><div class="who"><b>Suporte</b><span class="chip none">×6 até 01:03</span></div><q>Pedimos desculpas, mas tivemos um problema inesperado. Tente novamente em 2 ou 3 horas.</q></div></li>
+      <li><time>00:59</time><div><div class="who"><b>Eu</b></div><q>eu estou</q></div></li>
+      <li class="hit"><time>01:00</time><div><div class="who"><b>Suporte</b></div><q>Como não recebi retorno, vou pausar este chat por enquanto.</q> <span class="small">(34 segundos depois da minha resposta)</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="t2">
+    <h2 id="t2">O que está documentado</h2>
+    <div class="findings">
+      <article class="f"><span class="tag">capturas de 05/11</span>
+        <h3>O rótulo existe, mas deixa de ser aplicado.</h3>
+        <p>Quatro mensagens levam <span class="chip ai">AI✨</span> até 22:33. Depois da “transferência”, nenhuma leva nas capturas. Entre elas há dois avisos padronizados que dizem, eles próprios, que as respostas podem ser geradas por IA. Cada aviso chega no mesmo minuto em que envio um áudio ou um arquivo.</p>
+        <p class="no">que o atendente seja uma IA. Prova que eu não tinha como saber o que era automático.</p></article>
+      <article class="f"><span class="tag">exports oficiais do chat</span>
+        <h3>O arquivo que o cliente consegue baixar não diz o que foi IA.</h3>
+        <p>No export de 30/07 a 09/10, as 104 mensagens do suporte não trazem marca de IA por mensagem. No export de 06/11, que cobre 24/10 a 06/11, as 97 mensagens do suporte também não. Em ambos há só um aviso geral em cada abertura de chamado. No aplicativo, as mensagens automáticas aparecem com <span class="chip ai">AI✨</span>.</p>
+        <p>O export de 06/11 começa em 24/10. O período de 30/07 a 09/10, presente no export anterior, não vem nele.</p>
+        <p class="no">o que a Meta guarda internamente, nem a causa da diferença de período entre os exports.</p></article>
+      <article class="f"><span class="tag">export, 24/10</span>
+        <h3>O bot disse que não havia como falar com um humano. Depois, o chat passou a se dizer humano.</h3>
+        <p>Em 24/10, ao perguntar sobre escalação: <q>o Suporte do WhatsApp não oferece opção de falar com um atendente humano.</q> Doze dias depois, o mesmo chat declarou <q>sou uma pessoa real</q>. No mesmo 24/10 pedi o encarregado de dados da empresa no Brasil. Recebi um encaminhamento genérico a formulários de privacidade, que se repetiu mais duas vezes, inclusive quando escrevi <q>com quem falo?</q> Nenhum nome foi informado.</p>
+        <p class="no">que a regra de 24/10 valesse para todas as equipes da Meta. O atendimento de 05/11 se apresentou como suporte técnico do Agente Comercial.</p></article>
+      <article class="f"><span class="tag">export, 09/10</span>
+        <h3>O bot reconhece a assinatura paga e recusa o humano.</h3>
+        <p><q>Você é um assinante do Meta One Essential</q> (07/10). Em 09/10, depois do meu pedido expresso de revisão humana: <q>I understand that you're looking for a human agent. However, I'm the best way to assist you.</q> Em seguida, a mesma mensagem de encerramento chegou nove vezes, inclusive em resposta a <q>com quem eu falo?</q></p>
+        <p class="no">se havia humano disponível naquele horário.</p></article>
+      <article class="f"><span class="tag">export, 06/11</span>
+        <h3>O chat confirmou um agente humano e seguiu sem acompanhar o que recebia.</h3>
+        <p>Às 00:08 o suporte confirmou ser humano e pediu uma captura. Enviei 18 arquivos. O canal respondeu com 18 avisos idênticos, e às 00:15 perguntou para onde eu estava enviando as imagens. Às 00:21 disse não acessar imagens do X, embora elas estivessem no próprio chat. A confirmação de recebimento veio às 00:31.</p>
+        <p class="no">que o atendente seja uma IA. Um bot à frente do canal, com uma pessoa usando textos prontos atrás dele, produziria o mesmo padrão.</p></article>
+      <article class="f"><span class="tag">export, 05 e 06/11</span>
+        <h3>Três nomes em uma noite, e o chamado terminou em erro e pausa.</h3>
+        <p>Três atendentes se apresentaram por nome entre 22:35 e 00:52. Dois citaram o mesmo número de caso. A terceira resumiu corretamente os dois problemas e pediu o número da conta e a data da falha. Minhas respostas passaram a receber a mensagem de erro, seis vezes até 01:03. À 01:00 o chat foi pausado por falta de retorno, 34 segundos depois de eu responder.</p>
+        <p class="no">que a falha tenha sido intencional. Também registro que, no texto do export, eu ainda não tinha informado o número da conta quando o erro começou.</p></article>
+      <article class="f"><span class="tag">exports, 30/07 a 06/11</span>
+        <h3>Dez números de chamado, três “transferências”, nenhuma resolução.</h3>
+        <p>Uma transferência terminou com um roteiro de redefinição de PIN, sem relação com o caso. Outra pediu de novo dados que já estavam no chat. A de 05/11 pediu o número da conta três vezes e parou em erro e pausa, sem resposta sobre o mérito.</p>
+        <div class="tickets"><span>1559240982528648</span><span>905429608753951</span><span>2500275270453190</span><span>1612672717138735</span><span>3778772842262203</span><span>1763327624880329</span><span>2919279891769615</span><span>958329590293537</span><span>1796827401645801</span><span>1639444171309211</span></div>
+        <p class="small">Número de caso informado na equipe de suporte técnico: 29471033135823873.</p>
+        <p class="no">que esses chamados formem um só caso no sistema da Meta.</p></article>
+      <article class="f"><span class="tag">capturas e export</span>
+        <h3>O suporte diz que o agente de IA pode não estar disponível para a conta. A conta teve o agente.</h3>
+        <p>Em 06/08 e em 05/11 o suporte sugeriu lista de espera. Em 29/10 exportei do próprio painel de IA da conta a configuração e as conversas do agente.</p>
+        <p class="no">o estado atual de elegibilidade da conta.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t3">
+    <h2 id="t3">Capturas</h2>
+    <div class="prints">
+      <figure><img src="prints/01-status-2233-fee082ac.jpg" alt="Captura das 22:33: abertura do chamado e mensagens marcadas AI" loading="lazy"><figcaption>22:31–22:32. Abertura e mensagens com AI✨.</figcaption></figure>
+      <figure><img src="prints/05-status-2234d-90f921e9.jpg" alt="Captura: mensagem AI dizendo que não pode transferir e mensagem sem rótulo dizendo que transferiu" loading="lazy"><figcaption>22:33. “Não posso transferir” (AI✨) e “foi transferido” (sem rótulo).</figcaption></figure>
+      <figure><img src="prints/07-status-2238a-f07ec123.jpg" alt="Captura: aviso sobre respostas geradas por IA, sem rótulo" loading="lazy"><figcaption>22:36. Aviso de IA sem rótulo, logo após um áudio.</figcaption></figure>
+      <figure><img src="prints/13-status-2248-b9dd3bb2.jpg" alt="Captura: mesma mensagem enviada duas vezes" loading="lazy"><figcaption>22:48. A mesma mensagem, duas vezes.</figcaption></figure>
+      <figure><img src="prints/16-status-2259a-fff16de2.jpg" alt="Captura: recusa em informar localização do suporte" loading="lazy"><figcaption>22:54. Recusa em dizer de onde o suporte é prestado.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t4">
+    <h2 id="t4">O que eu peço</h2>
+    <ul class="plain">
+      <li>Que cada mensagem automática do suporte venha marcada como tal, na tela e no export.</li>
+      <li>Revisão por uma pessoa identificável, com retorno por escrito, dos chamados acima.</li>
+      <li>A informação de onde e por quem meus dados de cliente são tratados, direito previsto na LGPD (art. 9º).</li>
+      <li>A entrega dos benefícios da assinatura paga, ou o reembolso do período sem eles.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t5">
+    <h2 id="t5">Método</h2>
+    <p class="small">As capturas originais estão no meu aparelho. As cópias e o export foram preservados em repositório privado, com SHA-256 de cada arquivo, e não foram editados. Os nomes dos atendentes foram omitidos de propósito: o problema é o processo, não uma pessoa. Os exports omitem áudios, imagens e documentos, então as contagens acima valem para o texto. As afirmações acima são o que os arquivos mostram. Hipóteses ficaram de fora.</p>
+    <p class="hash">Manifesto das 18 capturas de 05/11: sha256 das cópias registrado em <span>docs/redoma/2026-11-05-whatsapp-support/MANIFESTO-prints.sha256</span> · export 30/07–09/10: texto sha256 2bedee34495113e3a4bafb63f518eecb12efae740aeeabb614f771bfc02c4df6 · export de 06/11 (24/10–06/11): zip sha256 a60b78fe56213b1c915b3cdd3fa8ba7b2a803a59a52812487dfa71f53dad5b9b · chat.txt sha256 03a116984d26903ff251388fb4c2d348e24d7f2fe5e035d3c063d2cb1a8ace2d</p>
+  </section>
+</main>
+
+</body></html>
