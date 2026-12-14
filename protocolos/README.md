@@ -31,6 +31,8 @@ Dado pessoal (nome completo, e-mail da conta, documento) não entra no repositó
 
 ## Ordem proposta
 
-Microsoft (piloto) → Meta → Google → Anthropic → OpenAI.
+Microsoft (piloto, por já ter due diligence) → xAI/X, OpenAI e Anthropic → Meta → Google.
+
+O post do titular no X de 14/12/2026 às 19:51 BRT (https://x.com/lucashrall/status/2132609352439652539) se dirige a xAI (Grok), OpenAI e Anthropic e data a hipótese publicamente. Os requerimentos a essas três são a contraparte formal daquele registro. O post não é citado nos requerimentos: eles só perguntam, e o post fica na custódia como registro próprio do titular.
 
 Documento de trabalho da Iniciativa VIA; não é assessoria jurídica.
