@@ -33,7 +33,7 @@ Sou titular de dados pessoais tratados pela Microsoft, identificado pela conta [
 
 10. **Controlador e encarregado (art. 41, § 1º).** A entidade que atua como controladora dos meus dados no Brasil e o contato do encarregado para titulares no Brasil.
 
-Peço resposta por escrito, em português, no endereço [E-MAIL DA CONTA MICROSOFT], no prazo de 15 dias previsto no art. 19, II. Se alguma providência não puder ser adotada de imediato, peço a indicação das razões de fato ou de direito, como prevê o art. 18, § 4º.
+Peço resposta por escrito, em português, no endereço [E-MAIL DA CONTA MICROSOFT]. A declaração completa de confirmação e acesso (item 1, e os itens 4 e 5 no que se referem aos meus dados) deve ser fornecida no prazo de 15 dias previsto no art. 19, II. Para os demais itens, peço resposta no mesmo prazo, ou, se alguma providência não puder ser adotada de imediato, a indicação das razões de fato ou de direito, como prevê o art. 18, § 4º.
 
 Guardo o comprovante deste requerimento.
 
@@ -44,7 +44,7 @@ Guardo o comprovante deste requerimento.
 
 ## Versão curta (para formulário com limite de caracteres)
 
-Sou titular, conta [E-MAIL DA CONTA MICROSOFT], residente no Brasil. Com base no art. 18 da LGPD, requeiro, sem custos e no prazo do art. 19, II (15 dias), declaração completa sobre os dados que a Microsoft trata a meu respeito (origem, critérios, finalidade, inclusive dados de terceiros e inferências); a base legal de cada finalidade (personalização, ofertas personalizadas do Windows, publicidade, combinação de dados, Copilot); a demonstração de cada consentimento, se houver; se dados de diagnóstico obrigatórios dos meus dispositivos foram usados em ofertas; as entidades com as quais meus dados foram compartilhados (art. 18, VII); países e mecanismo de transferência internacional por produto; prazos de retenção e efeito de desligar cada controle; e o controlador e o contato do encarregado para o Brasil (art. 41, § 1º). Anexo a versão completa. Resposta em português neste e-mail. [NOME COMPLETO]
+Sou titular, conta [E-MAIL DA CONTA MICROSOFT], residente no Brasil. Com base no art. 18 da LGPD, requeiro, sem custos, declaração completa sobre os dados que a Microsoft trata a meu respeito (origem, critérios, finalidade, inclusive dados de terceiros e inferências); a base legal de cada finalidade (personalização, ofertas personalizadas do Windows, publicidade, combinação de dados, Copilot); a demonstração de cada consentimento, se houver; se dados de diagnóstico obrigatórios dos meus dispositivos foram usados em ofertas; as entidades com as quais meus dados foram compartilhados (art. 18, VII); países e mecanismo de transferência internacional por produto; prazos de retenção e efeito de desligar cada controle; e o controlador e o contato do encarregado para o Brasil (art. 41, § 1º). A declaração de confirmação e acesso no prazo do art. 19, II (15 dias); os demais itens no mesmo prazo ou com as razões do art. 18, § 4º. Anexo a versão completa. Resposta em português neste e-mail. [NOME COMPLETO]
 
 ---
 
@@ -53,4 +53,5 @@ Sou titular, conta [E-MAIL DA CONTA MICROSOFT], residente no Brasil. Com base no
 - Fica de fora o que não é direito de titular: cumprimento do TAC de 2020 e as cláusulas de lei aplicável da Store. Isso segue na due diligence.
 - Nenhuma frase afirma infração. O contador da due diligence continua em 0.
 - O § 4º do art. 18 trata da resposta quando a providência não pode ser imediata; a referência está no texto para fixar o dever de motivar.
+- O prazo legal de 15 dias (art. 19, II) cobre só a declaração completa de confirmação e acesso. Para os demais itens, os 15 dias são prazo pedido, não prazo legal: resposta posterior não é, por si, descumprimento. Achado da revisão automática da PR #13.
 - Antes de enviar: abrir o canal, conferir que ainda é o indicado pela política, e gravar a captura com número de protocolo.
