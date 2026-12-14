@@ -23,9 +23,9 @@ Só o que é direito do titular sobre os próprios dados e a própria conta. Que
 1. Conferir, no dia do envio, o canal do encarregado na política vigente (e-mail, formulário ou ambos). Registrar a URL e a data.
 2. Enviar a partir da conta em que o titular é cliente, para que a empresa o identifique sem pedir documento extra.
 3. Guardar o comprovante: e-mail enviado (.eml) ou captura do formulário com o número de protocolo. Gravar sha256 em `redoma/custodia/`.
-4. Anotar data de envio, canal, número de protocolo e data-limite (envio + 15 dias) no `REGISTRO.md` do vendor.
+4. Anotar data de envio, canal, número de protocolo e data-limite legal da declaração de confirmação e acesso (envio + 15 dias, art. 19, II) no `REGISTRO.md` do vendor. Os demais itens têm prazo pedido, não legal.
 5. Com resposta ou sem ela, o resultado vira registro no feed, com rótulo e revisão humana.
-6. Sem resposta completa no prazo: avaliar petição à ANPD, com o comprovante.
+6. Sem a declaração de confirmação e acesso em 15 dias: avaliar petição à ANPD, com o comprovante. Itens além disso pendentes não são atraso legal por si; seguem o art. 18, § 4º (razões da não adoção imediata) e entram no registro como resposta parcial.
 
 Dado pessoal (nome completo, e-mail da conta, documento) não entra no repositório: os textos usam campos entre colchetes, preenchidos na hora do envio.
 

@@ -9,7 +9,7 @@
 | data de envio | a preencher |
 | número de protocolo | a preencher |
 | comprovante (sha256) | a preencher, em `redoma/custodia/` |
-| data-limite (art. 19, II) | envio + 15 dias |
+| data-limite legal (art. 19, II) | envio + 15 dias, só para a declaração de confirmação e acesso; demais itens com prazo pedido |
 | resposta | — |
 | registro público prévio | post do titular no X, 14/12/2026 19:51 BRT, https://x.com/lucashrall/status/2132609352439652539 (resposta dirigida a @grok, @elonmusk, @sama, @DarioAmodei, @OpenAI, @AnthropicAI), com complemento às 19:52, https://x.com/lucashrall/status/2132609672792137806. Fica como está, pela regra dele de validação dos registros públicos. Lido em 14/12/2026 ~20:45 BRT. Captura com sha256 a gravar em `redoma/custodia/` |
 | situação | NÃO ENVIADO |
