@@ -21,3 +21,12 @@ A política não traz e-mail do encarregado para o Brasil. Se o envio for por fo
 A ausência de contato direto do encarregado no Brasil é, ela mesma, dado para o observatório (art. 41, § 1º).
 
 O requerimento só pergunta e não afirma nada; por isso não contradiz o post público, que permanece como registro próprio do titular, anterior ao envio.
+
+## Canal conferido em 14/12/2026, ~21h20 BRT (claude, Claude in Chrome)
+
+- aka.ms/BrazilContactUs redireciona para https://www.microsoft.com/pt-br/privacy/br-contact-us-notice ("Última atualização: Dezembro de 2025").
+- A página nomeia o Encarregado de Proteção de Dados: **Brian Quirk**. Não dá e-mail; manda as questões de privacidade por um link "aqui".
+- Há duas rotas para exercer direitos: solicitação **relacionada à conta Microsoft** e solicitação **não relacionada a conta pessoal**. A escolha entre as duas é do titular.
+- O rodapé identifica a Microsoft do Brasil Importação e Comércio de Software e Vídeo Games Ltda., CNPJ 04.712.500/0001-07, Av. Presidente Juscelino Kubitschek, 1.909, cj. 181, São Paulo/SP.
+- Antes / agora: antes (política lida em 14/12, cópia de 26/10), "não nomeia entidade brasileira" e "sem e-mail do encarregado". Agora, nesta página de contato: o encarregado tem nome e há entidade brasileira identificada no rodapé; e-mail do encarregado continua ausente.
+- A aba ficou aberta no navegador do titular, sem nenhum campo preenchido.
