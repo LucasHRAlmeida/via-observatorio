@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "_nota": "REGISTROS PARA MESCLAR, não base completa. Importar este arquivo diretamente SUBSTITUI a base atual (19 registros). Exporte a base antes e mescle 'platforms', 'sources' e 'evidence'. Coleta e leitura: Claude (Prumo), 13/10/2026, fontes públicas abertas nesta sessão. Todos os registros entram como não revisados. Pelo código (normalizeIncoming), plataformas importadas viram 'catalogado'; a v0.2 do HTML já traz a Microsoft embutida como 'analisado'.",
+  "_nota": "REGISTROS PARA MESCLAR, não base completa. Importar este arquivo diretamente SUBSTITUI a base atual (19 registros). Exporte a base antes e mescle 'platforms', 'sources' e 'evidence'. Coleta e leitura: Claude (Prumo), 13/10/2026, fontes públicas abertas nesta sessão. Os registros entraram como não revisados em 13/10/2026; revisão documental concluída em 12/12/2026 (fonte primária, URL, data e coerência registro × fonte), com o que a fonte não sustenta marcado [INCERTO:] no campo limit. Pelo código (normalizeIncoming), plataformas importadas viram 'catalogado'; a v0.2 do HTML já traz a Microsoft embutida como 'analisado'. Atenção na importação para o painel HTML legado: pelo guia de operação, a importação marca todos os registros como não revisados e não aceita o campo reviewed recebido como verificação independente; lá, a revisão precisa ser marcada de novo no próprio painel. O app do PR #4 lê reviewed, reviewedBy e reviewedAt diretamente deste arquivo.",
   "baselineAt": "2026-10-13T17:50:00-03:00",
   "platforms": [
     {
@@ -42,12 +42,16 @@
       "url": "https://telesintese.com.br/acordo-entre-mpf-e-microsoft-garante-anuencia-na-coleta-de-dados/"
     },
     "trf3-2024": {
-      "title": "TRF3, 08/10/2024 — Gabcon homologa acordo na ACP 5009507-78.2018.4.03.6100",
+      "title": "TRF3, 08/10/2024 — Gabcon homologa em 04/10/2024 transação entre MPF e União na Apelação 5009507-78.2018.4.03.6100",
       "url": "https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/433433-gabinete-da-conciliacao-homologa-acordo-para-fortalecer"
     },
     "jfsp-2021": {
-      "title": "JFSP — decisão de 24/03/2021 na ACP 5009507-78.2018.4.03.6100",
+      "title": "JFSP — decisão homologatória assinada em 18/03/2021 na ACP 5009507-78.2018.4.03.6100 (arquivo publicado em 24/03/2021), transcreve o TAC de 15/05/2020",
       "url": "https://www.jfsp.jus.br/documentos/administrativo/NUCS/decisoes/2021/2021-03-24-microsoft.pdf"
+    },
+    "anpd-balanco-2026": {
+      "title": "ANPD — Nota Técnica nº 1/2026/CPPE/CGF/SFI/ANPD, balanço de atividades de fiscalização 2024–2025, assinada em 29/08/2026",
+      "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/acoes-e-programas/governanca/governanca-estrategica/balanco-de-atividades-de-fiscalizacao-2024-2025.pdf/@@display-file/file"
     }
   },
   "evidence": [
@@ -57,21 +61,23 @@
       "title": "TAC MPF × Microsoft (2020) sobre consentimento no Windows 10",
       "kind": "Precedente oficial",
       "domain": "LGPD",
-      "quote": "SÍNTESE: ACP do MPF-SP (abr/2018) encerrada em relação à Microsoft por TAC (jul/2020): escolha de compartilhamento na instalação, informação clara, minimização, autorização prévia para terceiros; multa diária de R$ 10 mil; depósito de R$ 2,5 milhões. Acordo homologado no TRF3 em 04/10/2024 entre MPF e União (Senacon informa reclamações anualmente).",
+      "quote": "SÍNTESE: ACP do MPF-SP ajuizada em 24/04/2018. TAC assinado em 15/05/2020, homologado por decisão de 18/03/2021: modificação da interface de instalação do Windows 10 para usuários brasileiros, informação clara, minimização e autorização prévia para compartilhamento com terceiros; R$ 2.500.000,00 pagos \"sem reconhecer responsabilidade ou culpa\". Excluídas as versões corporativas, o Windows 10 Mobile e o IoT Core. Em 04/10/2024 o TRF3 homologou transação distinta, entre MPF e União, que obriga a Senacon a oficiar o SNDC e informar anualmente as reclamações ao MPF.",
       "reason": "Mostra que a prática anterior de coleta no Windows 10 foi contestada e ajustada por compromisso. Não informa o estado atual do Windows 11.",
       "norm": "LGPD, art. 5º, XII; CDC, art. 6º, III",
-      "limit": "Fontes secundárias (imprensa) e notícia do tribunal; termo do TAC não lido na íntegra. Precedente histórico não equivale a status atual.",
-      "next": "Obter o termo do TAC e os autos; verificar cumprimento e eventual execução de multa.",
+      "limit": "Multa diária de R$ 10 mil consta só na imprensa (Telesíntese); a decisão registra que não houve aplicação de multa. O pagamento não é multa nem condenação. Anexo 1 do TAC não lido. [INCERTO: extensão ao Windows 11. A notícia do TRF3 fala em \"Windows 10 e versões posteriores\"; a decisão, só em Windows 10.] Precedente histórico não equivale a status atual.",
+      "next": "Obter o instrumento integral do TAC e o Anexo 1; verificar cumprimento e se o compromisso alcança o Windows 11.",
       "refs": [
         "tac-2020",
         "trf3-2024",
         "jfsp-2021"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Precedente",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Conferido em decisão JFSP 18/03/2021, notícia TRF3 08/10/2024 e Telesíntese 09/07/2020; corrigidos data da decisão, natureza do pagamento, multa e partes da transação.",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "MS-01",
@@ -79,20 +85,22 @@
       "title": "Encarregado nomeado e canal LGPD para o Brasil",
       "kind": "Contraprova",
       "domain": "LGPD",
-      "quote": "SÍNTESE: página LGPD (dez/2025) nomeia o encarregado (Brian Quirk), oferece formulário de solicitação, lista direitos do titular e identifica a Microsoft do Brasil (CNPJ 04.712.500/0001-07).",
+      "quote": "SÍNTESE: página LGPD (dez/2025) nomeia o encarregado (Brian Quirk), oferece links de solicitação (aka.ms/privacyresponsemsa para conta pessoal; aka.ms/privacyresponseother para as demais), lista direitos do titular e identifica a Microsoft do Brasil (CNPJ 04.712.500/0001-07).",
       "reason": "Atende, no plano documental, à divulgação de identidade e contato do encarregado.",
       "norm": "LGPD, art. 41, §1º",
-      "limit": "Canal por formulário; tempo e qualidade de resposta não testados.",
+      "limit": "Canal por link; tempo e qualidade de resposta não testados. [INCERTO: se o link abre formulário; não verificado.]",
       "next": "Registrar um pedido real de titular e cronometrar a resposta (art. 19).",
       "refs": [
         "ms-lgpd-br",
         "lgpd"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Contraprova",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Conferido na página LGPD da Microsoft (dez/2025): encarregado, CNPJ e direitos; 'formulário' corrigido para links.",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "MS-02",
@@ -100,20 +108,22 @@
       "title": "Bases legais declaradas sem vínculo com cada finalidade",
       "kind": "Lacuna documental",
       "domain": "LGPD",
-      "quote": "SÍNTESE: a declaração lista consentimento, execução de contrato, obrigação legal e interesse legítimo de forma geral, sem associar base a finalidade.",
+      "quote": "CITAÇÃO: \"Nossa base legal para processamento pode variar dependendo de como e em quais produtos ou serviços processemos seus dados.\" SÍNTESE: a declaração lista consentimento, contrato, obrigação legal e interesse legítimo em bloco, sem associar base a finalidade.",
       "reason": "Sem o vínculo base–finalidade, o titular não consegue saber quando pode revogar consentimento e quando cabe oposição.",
       "norm": "LGPD, arts. 8º, §4º, 9º e 18, §2º",
-      "limit": "Leitura de cerca de 100 mil de 107 mil caracteres; avisos por produto não lidos.",
+      "limit": "Leitura de cerca de 100 mil de 120 mil caracteres da declaração (set/2026); avisos por produto não lidos.",
       "next": "Ler a seção Windows e os avisos por produto; pedir à empresa o mapa base × finalidade.",
       "refs": [
         "ms-privacidade",
         "lgpd"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Esclarecimento",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Conferido na declaração de privacidade pt-BR (set/2026); citação literal acrescida.",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "MS-03",
@@ -121,7 +131,7 @@
       "title": "Dados de diagnóstico necessários coletados independentemente de escolha",
       "kind": "Indício condicionado",
       "domain": "LGPD",
-      "quote": "CITAÇÃO: \"sempre coletarão os dados de diagnóstico necessários\"",
+      "quote": "CITAÇÃO: \"Os produtos que coletam dados de diagnóstico sempre coletarão os dados de diagnóstico necessários, mas você pode controlar se deseja nos enviar dados de diagnóstico opcionais.\"",
       "reason": "Tratamento que não depende de consentimento precisa de outra base, informação destacada quando for condição do serviço e possibilidade de oposição.",
       "norm": "LGPD, arts. 7º, 9º, §3º, e 18, §2º",
       "limit": "Não se sabe como a instalação do Windows 11 no Brasil apresenta isso; a declaração não prova a interface.",
@@ -131,10 +141,12 @@
         "lgpd"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Apuração focalizada",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Citação literal conferida na declaração de privacidade pt-BR (set/2026), seção Dados de diagnóstico.",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "MS-04",
@@ -142,7 +154,7 @@
       "title": "Revogação de consentimento e oposição declaradas",
       "kind": "Contraprova",
       "domain": "LGPD",
-      "quote": "SÍNTESE: a declaração afirma revogação a qualquer momento pelo painel de privacidade e oposição ou restrição, citando marketing direto.",
+      "quote": "CITAÇÃO: \"Você pode revogar esse consentimento a qualquer momento.\" SÍNTESE: a declaração afirma direito de se opor ao uso ou restringi-lo e, para marketing direto, oposição a qualquer momento (a página grafa \"se ousar\").",
       "reason": "Mecanismos declarados de revogação e oposição pesam a favor no plano documental.",
       "norm": "LGPD, arts. 8º, §5º, e 18, §2º",
       "limit": "Funcionamento efetivo e facilidade não testados.",
@@ -152,10 +164,12 @@
         "lgpd"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Contraprova",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Conferido na declaração de privacidade pt-BR (set/2026), seção Como acessar e controlar seus dados pessoais.",
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "MS-05",
@@ -163,19 +177,22 @@
       "title": "Situação sancionatória na ANPD sem fonte primária",
       "kind": "Lacuna documental",
       "domain": "LGPD",
-      "quote": "SÍNTESE: página de fiscalização da ANPD em manutenção em 13/10/2026; levantamento secundário de jan/2026 não lista a Microsoft entre sancionados.",
+      "quote": "SÍNTESE: o balanço de fiscalização 2024–2025 da ANPD (Nota Técnica nº 1/2026, 29/08/2026) não menciona a Microsoft; o único processo sancionador contra empresa privada listado é o da Bytedance (TikTok). A página de fiscalização da ANPD estava em manutenção em 13/10/2026.",
       "reason": "Ausência em lista secundária não é prova de ausência de processo.",
       "norm": "LGPD, arts. 52 a 55-K (sanções)",
-      "limit": "Sem acesso à fonte primária da ANPD.",
+      "limit": "Ausência no balanço não prova ausência de processo. [INCERTO: situação após 29/08/2026 e processos não listados no balanço; página de fiscalização da ANPD não consultada nesta revisão.]",
       "next": "Consultar a ANPD quando a página voltar, ou pedir a informação via Lei de Acesso à Informação.",
       "refs": [
+        "anpd-balanco-2026",
         "lgpd"
       ],
       "collectedAt": "2026-10-13",
-      "reviewed": false,
+      "reviewed": true,
       "priority": "Esclarecimento",
       "counter": "",
-      "origin": "Claude (Prumo) · 13/10/2026 · fontes abertas na sessão; sem revisão humana"
+      "origin": "Leitura documental de fontes públicas · coleta 13/10/2026 · revisão documental 12/12/2026",
+      "reviewedBy": "Revisão documental, instância Claude, por ordem do titular (Human Gate), 12/12/2026. Base: Fonte secundária trocada pela fonte primária da ANPD (Nota Técnica nº 1/2026).",
+      "reviewedAt": "2026-12-12"
     }
   ]
 }
