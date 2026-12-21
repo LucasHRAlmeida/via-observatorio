@@ -1,13 +1,31 @@
 # VIA Observatório — app (React + Vite)
 
-Os dados vêm de `../dados/*.json` (fonte única do repositório). O exemplo didático (`via_feed_exemplo.json`) é validado pelo schema, mas não entra no app.
+Aplicação React 18 + Vite 5 + TypeScript. Os dados vêm exclusivamente de `../dados/*.json`; o exemplo didático é validado, mas não entra no feed público.
 
-Comandos, dentro de `app/`:
+## Desenvolvimento
 
-- `npm ci`
-- `npm run validate` — confere os JSON contra `schema/via-feed.schema.json` e as referências cruzadas.
-- `npm run build` — validação, verificação de tipos e build para `dist/`.
+Dentro de `app/`:
 
-Publicação (Cloudflare Pages): diretório raiz `app`, comando `npm run build`, saída `dist`. `VITE_PUBLIC_ONLY=true` em produção: o filtro é aplicado no build (`scripts/build-feed.mjs`, via plugin em `vite.config.ts`), então evidências não revisadas, as fontes citadas só por elas e as plataformas sem evidência revisada não entram no bundle e `false` nos previews, protegidos por Cloudflare Access.
+```bash
+npm ci
+npm run validate
+npm run typecheck
+npm run build
+```
 
-Prova antes de publicar: `VITE_PUBLIC_ONLY=true npm run build && node scripts/check-bundle.mjs dist` deve encerrar com zero trechos não revisados encontrados.
+## Produção — Cloudflare Worker
+
+```bash
+npm run deploy:worker
+```
+
+O script:
+
+1. remove o build anterior;
+2. executa `VITE_PUBLIC_ONLY=true npm run build`;
+3. executa `node scripts/check-bundle.mjs dist`;
+4. só se as barreiras passarem, executa `wrangler deploy --config wrangler.toml`.
+
+O Worker independente `via-observatorio` serve os arquivos de `dist/` por Static Assets. A configuração de domínio personalizado é deliberadamente separada do deploy inicial. O Worker `no-corte` e seu domínio não são alterados.
+
+A versão pública exclui registros não revisados, fontes citadas exclusivamente por eles e notas internas no próprio build. O gate é uma verificação técnica complementar; não substitui revisão editorial humana.
