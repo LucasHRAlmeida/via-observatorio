@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossie de Proveniencia e Auditoria Publica — Iniciativa VIA</title>
+  <meta name="description" content="Arquivo verificavel de evidencias, cadeia de custodia SHA-256 e auditoria publica sobre praticas da industria de IA e plataformas digitais.">
+  <style>
+    :root {
+      --bg: #0c0d0f;
+      --surface: #14161a;
+      --surface-2: #1c1f26;
+      --ink: #eef0f4;
+      --muted: #9aa2b1;
+      --border: #2a2f3a;
+      --accent: #e05a3a;
+      --accent-soft: rgba(224, 90, 58, 0.14);
+      --ok: #38b37e;
+      --ok-soft: rgba(56, 179, 126, 0.14);
+      --warn: #d9a036;
+      --warn-soft: rgba(217, 160, 54, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-2: #f0eee8;
+      --ink: #16181c;
+      --muted: #525965;
+      --border: #d8d5cc;
+      --accent: #b83318;
+      --accent-soft: rgba(184, 51, 24, 0.09);
+      --ok: #1b7f52;
+      --ok-soft: rgba(27, 127, 82, 0.10);
+      --warn: #946200;
+      --warn-soft: rgba(148, 98, 0, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .brand span { color: var(--accent); }
+
+    nav.menu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    nav.menu a { color: var(--muted); }
+    nav.menu a:hover { color: var(--ink); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.16;
+      margin: 0 0 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 78ch;
+      margin: 0 0 24px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-strip strong { color: var(--ink); }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 24px;
+      max-width: 75ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .kpi .num {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi .lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .badge-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .badge-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      text-transform: uppercase;
+    }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    .table-wrap { overflow-x: auto; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .filters input, .filters select, textarea {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: var(--sans);
+    }
+    .filters input { flex: 1 1 260px; }
+    .filters select { flex: 0 1 220px; }
+
+    .ev-list { display: flex; flex-direction: column; gap: 14px; }
+    .ev-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .ev-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .ev-id {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ev-quote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 2px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .hash-box {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      word-break: break-all;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+      background: var(--surface);
+      transition: border-color 0.15s ease;
+    }
+    .dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+    .verifier-out {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      display: none;
+    }
+    .verifier-out.show { display: block; }
+    .verifier-out.match { border-color: var(--ok); background: var(--ok-soft); }
+    .verifier-out.nomatch { border-color: var(--warn); background: var(--warn-soft); }
+
+    pre.cli {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      padding: 32px 0 54px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      :root, [data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f5f5f5;
+        --ink: #000000;
+        --muted: #333333;
+        --border: #999999;
+        --accent: #000000;
+      }
+      header.topbar, .no-print, .filters, #verificador { display: none !important; }
+      body { font-size: 11pt; color: #000; background: #fff; }
+      section { padding: 18px 0; break-inside: avoid; }
+      .ev-item, .card { break-inside: avoid; box-shadow: none; }
+      a::after { content: " (" attr(href) ")"; font-size: 0.8em; font-family: var(--mono); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">Iniciativa VIA <span>/ Dossie de Proveniencia</span></div>
+      <nav class="menu">
+        <a href="#tese">Praticas Auditadas</a>
+        <a href="#camadas">3 Camadas &amp; Metricas</a>
+        <a href="#evidencias">Evidencias</a>
+        <a href="#verificador">Verificador SHA-256</a>
+        <a href="#metodologia">Cadeia de Custodia</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <button class="btn no-print" id="btn-theme" type="button">Tema claro</button>
+        <button class="btn btn-primary no-print" id="btn-print" type="button">Exportar PDF / Imprensa</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="kicker">Auditoria Publica Independente · Cadeia de Custodia Verificavel</div>
+      <h1>Documentacao de praticas da industria de IA, assimetria de poder e soberania informacional</h1>
+      <p class="lead">
+        Este sitio consolida registros verificaveis, metricas auditadas e provas criptograficas (SHA-256) produzidos no ambito da Iniciativa VIA e do Experimento X. O objetivo e estritamente probatorio, jornalistico e regulatorio: substituir discurso institucional por registro rastreavel, reproduzivel e independente da infraestrutura das empresas auditadas.
+      </p>
+      <div class="meta-strip">
+        <span><strong>Titular:</strong> Dr. Lucas HR Almeida (CRM-SP 226836 · CRM-MG 109752)</span>
+        <span><strong>Manifesto JSON:</strong> <a href="/api/manifest.json">/api/manifest.json</a></span>
+        <span><strong>Checksums CLI:</strong> <a href="/manifest.sha256">/manifest.sha256</a></span>
+        <span><strong>Rastreadores / Cookies:</strong> 0</span>
+      </div>
+    </div>
+
+    <!-- SECAO 1: DIAGNOSTICO ESTRUTURAL -->
+    <section id="tese">
+      <h2>1. Praticas estruturais sob auditoria</h2>
+      <p class="section-sub">
+        Os eixos abaixo sistematizam padroes recorrentes observados em plataformas de IA generativa, redes sociais algoritmicas e intermediarios digitais de saude. Cada afirmacao publica neste dossie deve vincular-se a registro datado e verificavel na secao de evidencias.
+      </p>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-accent">Eixo 01 · Opacidade Operacional</span>
+          <h3 style="margin-top:10px;">Changelogs silenciosos e respostas nao auditaveis</h3>
+          <p>Modelos implantados em escala publica alteram comportamento, taxa de recusa, latencia e filtros sem registro publico versionado de mudancas, impedindo que usuarios, pesquisadores e orgaos reguladores auditem por que uma interacao muda de um dia para o outro.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-accent">Eixo 02 · Assimetria de Consentimento</span>
+          <h3 style="margin-top:10px;">Coleta opaca e consentimento nao granular</h3>
+          <p>Fluxos de adesao reduzidos a botoes binarios ("ciente") e termos unilaterais transferem todo o risco informacional ao cidadao, em desacordo com o principio de consentimento livre, informado e granular na protecao de dados.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-accent">Eixo 03 · Teatro de Seguranca</span>
+          <h3 style="margin-top:10px;">Roteiros protocolares no lugar de responsabilizacao real</h3>
+          <p>Substituicao de governanca verificavel por mensagens padronizadas de isencao de responsabilidade, desenhadas para blindagem juridica corporativa enquanto o produto continua operando sem auditoria independente externa.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-accent">Eixo 04 · Captura de Mercado em Saude</span>
+          <h3 style="margin-top:10px;">Renda via SEO e fechamento de padroes abertos</h3>
+          <p>Plataformas comerciais lucram com intermediacao algoritmica e posicionamento em buscadores sem garantir interoperabilidade aberta de dados clinicos (como FHIR), enquanto o custo regulatorio recai desproporcionalmente sobre profissionais autonomos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECAO 2: 3 CAMADAS DO EXPERIMENTO X + METRICAS VERIFICADAS -->
+    <section id="camadas">
+      <h2>2. Arquitetura existente (3 camadas) e metricas verificadas</h2>
+      <p class="section-sub">
+        O Experimento X (<a href="https://experimentox.iniciativa-via.com/" target="_blank" rel="noopener">experimentox.iniciativa-via.com</a>) esta estruturado em tres camadas publicas complementares. Os numeros abaixo refletem exatamente a leitura publicada em <code>/linha/</code> (lacuna entre 24/10 e 01/11 declarada de forma explicita).
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <span class="badge">Camada 01 · /</span>
+          <h3 style="margin-top:10px;">No corte — Starlink</h3>
+          <p>Corte tecnico em escala da operacao orbital (450–500 km, Falcon 9 vs. promessas V3/V4). Separa infraestrutura mensuravel de narrativa comercial.</p>
+          <p><a href="https://experimentox.iniciativa-via.com/" target="_blank" rel="noopener">Abrir camada 01 &rarr;</a></p>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent">Camada 02 · /linha/</span>
+          <h3 style="margin-top:10px;">Linha do tempo @lucashrall &harr; @grok</h3>
+          <p>Transcricao verbatim de posts publicos e respostas do @grok, com medicao de latencia, taxa de silencio e classificacao mecanica por fase e camada.</p>
+          <p><a href="https://experimentox.iniciativa-via.com/linha/" target="_blank" rel="noopener">Abrir camada 02 &rarr;</a></p>
+        </div>
+        <div class="card">
+          <span class="badge">Camada 03 · /carroceiro/</span>
+          <h3 style="margin-top:10px;">O Carroceiro Teimoso</h3>
+          <p>Objeto interativo em 3 camadas descascaveis (Carroca, Zeros e uns, Densidade) sobre acumulacao de peso, codigo e memoria.</p>
+          <p><a href="https://experimentox.iniciativa-via.com/carroceiro/" target="_blank" rel="noopener">Abrir camada 03 &rarr;</a></p>
+        </div>
+      </div>
+
+      <div class="grid-kpi" id="kpi-grid"></div>
+
+      <h3 style="font-family:var(--mono); font-size:0.88rem; text-transform:uppercase; color:var(--muted); margin: 24px 0 10px;">
+        Distribuicao por camada e fase (F1 a F6 · 20/09 a 23/10/2026 · fonte /linha/)
+      </h3>
+      <div class="table-wrap">
+        <table id="tabela-camadas">
+          <thead>
+            <tr>
+              <th>Camada tematica</th>
+              <th class="num">F1</th>
+              <th class="num">F2</th>
+              <th class="num">F3</th>
+              <th class="num">F4</th>
+              <th class="num">F5</th>
+              <th class="num">F6</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECAO 3: CATALOGO DE EVIDENCIAS -->
+    <section id="evidencias">
+      <h2>3. Catalogo de evidencias e proveniencia</h2>
+      <p class="section-sub">
+        Carregado diretamente de <code>/data/evidencias.json</code>. Apos rodar o script local <code>gerar_manifesto_sha256.py</code> sobre o acervo completo de 89 dias (exports do X, prints de tela, /parsimony e documentos), todos os hashes SHA-256 e links locais passam a aparecer aqui automaticamente.
+      </p>
+
+      <div class="filters no-print">
+        <input type="search" id="f-busca" placeholder="Filtrar por texto, entidade, hash ou ID...">
+        <select id="f-entidade">
+          <option value="">Todas as entidades</option>
+        </select>
+        <select id="f-categoria">
+          <option value="">Todas as categorias</option>
+        </select>
+        <button class="btn" id="f-limpar" type="button">Limpar</button>
+      </div>
+
+      <div id="ev-count" style="font-family:var(--mono); font-size:0.82rem; color:var(--muted); margin-bottom:12px;"></div>
+      <div class="ev-list" id="ev-list"></div>
+    </section>
+
+    <!-- SECAO 4: VERIFICADOR SHA-256 CLIENT-SIDE -->
+    <section id="verificador">
+      <h2>4. Verificador criptografico SHA-256 (100% local no navegador)</h2>
+      <p class="section-sub">
+        Qualquer jornalista, perito ou advogado pode arrastar um arquivo (print PNG/JPG, export JSONL, PDF ou HTML) ou colar um texto verbatim abaixo. O calculo usa <code>crypto.subtle.digest("SHA-256")</code> localmente — nenhum byte sai do computador de quem audita — e compara o resultado contra o manifesto publicado.
+      </p>
+
+      <div class="grid-2">
+        <div>
+          <div class="dropzone" id="dropzone">
+            <p style="margin:0 0 10px; font-weight:600;">Arraste um arquivo de evidencia aqui</p>
+            <p style="margin:0 0 14px; font-size:0.85rem; color:var(--muted);">PNG, JPG, PDF, JSON, TXT, HTML — processamento exclusivamente local</p>
+            <input type="file" id="file-input" style="max-width:100%;">
+          </div>
+        </div>
+        <div>
+          <label for="text-input" style="display:block; font-family:var(--mono); font-size:0.8rem; color:var(--muted); margin-bottom:6px;">
+            Ou cole texto verbatim (UTF-8) para calcular SHA-256:
+          </label>
+          <textarea id="text-input" rows="5" style="width:100%;" placeholder="Cole o texto exato do post ou registro..."></textarea>
+          <div style="margin-top:8px;">
+            <button class="btn btn-primary" id="btn-hash-text" type="button">Calcular SHA-256 do texto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="verifier-out" id="verifier-out"></div>
+    </section>
+
+    <!-- SECAO 5: METODOLOGIA E CADEIA DE CUSTODIA -->
+    <section id="metodologia">
+      <h2>5. Metodologia probatoria e reproducao independente</h2>
+      <p class="section-sub">
+        Para validade jornalistica e juridica (art. 422 do CPC e preservacao de prova digital), cada peca deve ser verificavel fora do controle de qualquer plataforma comercial.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Reproducao via linha de comando</h3>
+          <p>Baixe <code>/manifest.sha256</code> junto com a pasta de anexos e valide a integridade bit a bit em qualquer terminal Linux/macOS:</p>
+          <pre class="cli">curl -sO https://SEU-DOMINIO/manifest.sha256
+sha256sum -c manifest.sha256</pre>
+        </div>
+        <div class="card">
+          <h3>Ancoragem temporal independente</h3>
+          <p>Alem do hash SHA-256 no repositorio versionado (Git), cada versao de <code>manifest.sha256</code> pode receber carimbo de tempo publico via OpenTimestamps (OTS) ou ata notarial / servico de preservacao de provas (ex.: Verifact / ICP-Brasil):</p>
+          <pre class="cli">ots stamp public/data/manifest.sha256
+# Gera manifest.sha256.ots verificavel de forma independente</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>
+      <strong>Iniciativa VIA — Vida Integrada e Autonoma</strong> · Erro util e erro rastreavel. Complexidade paga aluguel. Humano no portao.<br>
+      Codigo estatico soberano · Sem cookies · Sem analytics · Sem dependencias externas.
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      let manifest = null;
+
+      // Tema claro/escuro
+      const btnTheme = document.getElementById("btn-theme");
+      btnTheme.addEventListener("click", () => {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        if (isLight) {
+          document.documentElement.removeAttribute("data-theme");
+          btnTheme.textContent = "Tema claro";
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+          btnTheme.textContent = "Tema escuro";
+        }
+      });
+
+      // Impressao / PDF probatorio
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderKPIs(m) {
+        const grid = document.getElementById("kpi-grid");
+        const items = [
+          { num: m.dias_publicados_na_pagina + " d", lbl: "Dias publicados em /linha/ (" + m.janela_publicada + ")" },
+          { num: m.dias_declarados_acervo_local + " d", lbl: "Dias no acervo local c/ SHA-256 (a importar)" },
+          { num: m.itens_transcritos.toLocaleString("pt-BR"), lbl: "Itens transcritos publicados" },
+          { num: m.posts_titular.toLocaleString("pt-BR"), lbl: "Posts de @lucashrall" },
+          { num: m.respostas_grok.toLocaleString("pt-BR"), lbl: "Respostas de @grok (mediana " + m.mediana_resposta_seg + "s)" },
+          { num: m.mencoes_sem_resposta + " (" + m.taxa_sem_resposta_pct + "%)", lbl: "Mencoes com texto sem resposta visivel" }
+        ];
+        grid.innerHTML = items.map(i => `
+          <div class="kpi">
+            <div class="num">${esc(i.num)}</div>
+            <div class="lbl">${esc(i.lbl)}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderCamadas(rows) {
+        const tbody = document.querySelector("#tabela-camadas tbody");
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${esc(r.camada)}</td>
+            <td class="num">${r.f1}</td>
+            <td class="num">${r.f2}</td>
+            <td class="num">${r.f3}</td>
+            <td class="num">${r.f4}</td>
+            <td class="num">${r.f5}</td>
+            <td class="num">${r.f6}</td>
+            <td class="num"><strong>${r.total}</strong></td>
+          </tr>
+        `).join("");
+      }
+
+      function populateSelects(evidencias) {
+        const entSel = document.getElementById("f-entidade");
+        const catSel = document.getElementById("f-categoria");
+        const entidades = [...new Set(evidencias.map(e => e.entidade).filter(Boolean))].sort();
+        const categorias = [...new Set(evidencias.map(e => e.categoria).filter(Boolean))].sort();
+        entidades.forEach(v => {
+          const o = document.createElement("option");
+          o.value = v; o.textContent = v;
+          entSel.appendChild(o);
+        });
+        categorias.forEach(v => {
+          const o = document.createElement("option");
+          o.value = v; o.textContent = v;
+          catSel.appendChild(o);
+        });
+      }
+
+      function renderEvidencias() {
+        if (!manifest) return;
+        const q = document.getElementById("f-busca").value.trim().toLowerCase();
+        const ent = document.getElementById("f-entidade").value;
+        const cat = document.getElementById("f-categoria").value;
+
+        const filtradas = manifest.evidencias.filter(e => {
+          if (ent && e.entidade !== ent) return false;
+          if (cat && e.categoria !== cat) return false;
+          if (q) {
+            const hay = [e.id, e.entidade, e.categoria, e.titulo, e.resumo_factual, e.texto_verbatim, e.sha256, e.arquivo_local]
+              .join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("ev-count").textContent =
+          `Exibindo ${filtradas.length} de ${manifest.evidencias.length} registros do manifesto.`;
+
+        const list = document.getElementById("ev-list");
+        if (!filtradas.length) {
+          list.innerHTML = `<div class="card"><p>Nenhum registro corresponde aos filtros atuais.</p></div>`;
+          return;
+        }
+
+        list.innerHTML = filtradas.map(e => {
+          const hasHash = Boolean(e.sha256);
+          const badgeClass = hasHash ? "badge-ok" : "badge-warn";
+          const badgeTxt = hasHash ? "SHA-256 VERIFICAVEL" : (e.status_proveniencia || "PENDENTE HASH LOCAL");
+          const urlPart = e.url_origem
+            ? `<a href="${esc(e.url_origem)}" target="_blank" rel="noopener">Fonte externa &rarr;</a>`
+            : "";
+          const anexoPart = e.arquivo_local
+            ? `<a href="/anexos/${encodeURIComponent(e.arquivo_local)}" target="_blank" rel="noopener">Abrir anexo (${esc(e.arquivo_local)})</a>`
+            : "";
+
+          return `
+            <article class="ev-item">
+              <div class="ev-head">
+                <div>
+                  <span class="ev-id">${esc(e.id)}</span>
+                  <span class="badge" style="margin-left:8px;">${esc(e.entidade)}</span>
+                  <span class="badge" style="margin-left:4px;">${esc(e.categoria)}</span>
+                </div>
+                <div>
+                  <span class="badge ${badgeClass}">${esc(badgeTxt)}</span>
+                  <span style="font-family:var(--mono); font-size:0.78rem; color:var(--muted); margin-left:8px;">${esc(e.data_utc)}</span>
+                </div>
+              </div>
+              <h3 style="margin:6px 0 8px;">${esc(e.titulo)}</h3>
+              <p style="margin:0 0 8px; color:var(--muted); font-size:0.94rem;">${esc(e.resumo_factual)}</p>
+              ${e.texto_verbatim ? `<blockquote class="ev-quote">${esc(e.texto_verbatim)}</blockquote>` : ""}
+              <div style="display:flex; gap:16px; flex-wrap:wrap; font-family:var(--mono); font-size:0.82rem; margin-top:8px;">
+                ${urlPart}
+                ${anexoPart}
+              </div>
+              <div class="hash-box">
+                <strong>SHA-256:</strong> ${hasHash ? esc(e.sha256) : "Pendente ingestao local (rode scripts/gerar_manifesto_sha256.py)"}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      async function sha256Hex(buffer) {
+        const digest = await crypto.subtle.digest("SHA-256", buffer);
+        return Array.from(new Uint8Array(digest))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function showHashResult(label, hex) {
+        const out = document.getElementById("verifier-out");
+        const matched = manifest
+          ? manifest.evidencias.find(e => (e.sha256 || "").toLowerCase() === hex.toLowerCase())
+          : null;
+
+        out.className = "verifier-out show " + (matched ? "match" : "nomatch");
+        out.innerHTML = `
+          <div><strong>Entrada:</strong> ${esc(label)}</div>
+          <div style="margin-top:6px; word-break:break-all;"><strong>SHA-256 calculado:</strong> ${esc(hex)}</div>
+          <div style="margin-top:8px;">
+            ${matched
+              ? `<strong>CORRESPONDENCIA CONFIRMADA:</strong> bate exatamente com o registro <strong>${esc(matched.id)}</strong> (${esc(matched.titulo)}).`
+              : `<strong>Sem correspondencia no manifesto atual.</strong> Se este arquivo faz parte do seu acervo local de 89 dias, inclua-o via <code>scripts/gerar_manifesto_sha256.py</code> e republique.`
+            }
+          </div>
+        `;
+      }
+
+      async function handleFile(file) {
+        if (!file) return;
+        const buf = await file.arrayBuffer();
+        const hex = await sha256Hex(buf);
+        showHashResult(`${file.name} (${file.size.toLocaleString("pt-BR")} bytes)`, hex);
+      }
+
+      const fileInput = document.getElementById("file-input");
+      const dropzone = document.getElementById("dropzone");
+      fileInput.addEventListener("change", e => handleFile(e.target.files[0]));
+      dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("over"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("over"));
+      dropzone.addEventListener("drop", e => {
+        e.preventDefault();
+        dropzone.classList.remove("over");
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById("btn-hash-text").addEventListener("click", async () => {
+        const txt = document.getElementById("text-input").value;
+        if (!txt) return;
+        const enc = new TextEncoder().encode(txt);
+        const hex = await sha256Hex(enc.buffer);
+        showHashResult(`Texto verbatim (${enc.byteLength} bytes UTF-8)`, hex);
+      });
+
+      ["f-busca", "f-entidade", "f-categoria"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderEvidencias);
+      });
+      document.getElementById("f-limpar").addEventListener("click", () => {
+        document.getElementById("f-busca").value = "";
+        document.getElementById("f-entidade").value = "";
+        document.getElementById("f-categoria").value = "";
+        renderEvidencias();
+      });
+
+      fetch("/data/evidencias.json")
+        .then(r => r.json())
+        .then(data => {
+          manifest = data;
+          renderKPIs(data.metricas_experimento_x);
+          renderCamadas(data.camadas_experimento_x_f1_f6);
+          populateSelects(data.evidencias);
+          renderEvidencias();
+        })
+        .catch(err => {
+          document.getElementById("ev-list").innerHTML =
+            `<div class="card"><p>Erro ao carregar /data/evidencias.json: ${esc(err.message)}</p></div>`;
+        });
+    })();
+  </script>
+</body>
+</html>

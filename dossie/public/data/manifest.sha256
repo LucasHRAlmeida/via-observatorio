@@ -1,0 +1,3 @@
+# Manifesto SHA-256 — Iniciativa VIA
+# Regere localmente com: python3 scripts/gerar_manifesto_sha256.py <pasta_evidencias>
+1cf6eccd2760652336caac6f5bf46911f4d7cf9ebf5ea892ca8cd6f8a37f1e2d  data/evidencias.json

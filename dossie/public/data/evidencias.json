@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0.0",
+  "projeto": "Iniciativa VIA — Dossie de Soberania Informacional e Auditoria Publica de IA",
+  "titular": "Dr. Lucas HR Almeida (CRM-SP 226836 | CRM-MG 109752)",
+  "gerado_em_utc": "2026-12-27T08:45:00Z",
+  "nota_integridade": "Os registros abaixo refletem exclusivamente fontes publicas verificadas em 2026-12-27. Execute scripts/gerar_manifesto_sha256.py localmente sobre o acervo de 89 dias (JSONL, prints, PDFs e /parsimony) para popular os hashes SHA-256 reais sem trafegar arquivos privados por terceiros.",
+  "metricas_experimento_x": {
+    "fonte_verificada": "https://experimentox.iniciativa-via.com/linha/",
+    "janela_publicada": "20/09/2026 -> 12/12/2026",
+    "dias_publicados_na_pagina": 83,
+    "dias_declarados_acervo_local": 89,
+    "itens_transcritos": 3091,
+    "posts_titular": 2019,
+    "posts_titular_com_texto": 1985,
+    "respostas_grok": 1072,
+    "mediana_resposta_seg": 37,
+    "mencoes_com_texto": 1549,
+    "mencoes_sem_resposta": 485,
+    "taxa_sem_resposta_pct": 31.3,
+    "lacuna_declarada": "24/10/2026 a 01/11/2026 (nenhuma leitura cobre esses dias)"
+  },
+  "camadas_experimento_x_f1_f6": [
+    {
+      "camada": "Interacao com @grok",
+      "f1": 0,
+      "f2": 0,
+      "f3": 37,
+      "f4": 16,
+      "f5": 50,
+      "f6": 4,
+      "total": 107
+    },
+    {
+      "camada": "Factual / noticia",
+      "f1": 7,
+      "f2": 2,
+      "f3": 10,
+      "f4": 16,
+      "f5": 22,
+      "f6": 2,
+      "total": 59
+    },
+    {
+      "camada": "Critica a plataforma / algoritmo / IA corporativa",
+      "f1": 8,
+      "f2": 2,
+      "f3": 13,
+      "f4": 15,
+      "f5": 13,
+      "f6": 0,
+      "total": 51
+    },
+    {
+      "camada": "Pessoal / biografico",
+      "f1": 9,
+      "f2": 4,
+      "f3": 11,
+      "f4": 8,
+      "f5": 11,
+      "f6": 3,
+      "total": 46
+    },
+    {
+      "camada": "Tese de soberania informacional / democracia",
+      "f1": 1,
+      "f2": 4,
+      "f3": 1,
+      "f4": 11,
+      "f5": 7,
+      "f6": 1,
+      "total": 25
+    },
+    {
+      "camada": "Juridico / regulatoria / institucional",
+      "f1": 1,
+      "f2": 1,
+      "f3": 3,
+      "f4": 9,
+      "f5": 6,
+      "f6": 3,
+      "total": 23
+    },
+    {
+      "camada": "Saude / medicina",
+      "f1": 6,
+      "f2": 1,
+      "f3": 2,
+      "f4": 5,
+      "f5": 6,
+      "f6": 2,
+      "total": 22
+    },
+    {
+      "camada": "Epistemologia / filosofia",
+      "f1": 3,
+      "f2": 0,
+      "f3": 7,
+      "f4": 2,
+      "f5": 8,
+      "f6": 0,
+      "total": 20
+    },
+    {
+      "camada": "Espiritual / simbolico",
+      "f1": 0,
+      "f2": 2,
+      "f3": 5,
+      "f4": 2,
+      "f5": 1,
+      "f6": 1,
+      "total": 11
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "EV-001",
+      "data_utc": "2026-12-12T00:00:00Z",
+      "entidade": "xAI / X (@grok)",
+      "categoria": "Auditoria de plataforma e resposta algoritmica",
+      "camada_origem": "experimentox.iniciativa-via.com/linha/",
+      "titulo": "Linha do tempo verbatim @lucashrall <-> @grok (3.091 itens transcritos)",
+      "resumo_factual": "Registro cronologico publico de 20/09/2026 a 12/12/2026 contendo 2.019 posts do titular, 1.072 respostas do @grok (mediana 37 s) e 485 mencoes sem resposta visivel (31%), com lacuna declarada entre 24/10 e 01/11.",
+      "texto_verbatim": "Uma conta pequena, um interlocutor de silicio e oitenta e tres dias de conversa publica. Esta pagina situa a diade no tempo: o que foi dito, quando, e quando o @grok respondeu ou deixou passar.",
+      "url_origem": "https://experimentox.iniciativa-via.com/linha/",
+      "arquivo_local": "",
+      "sha256": "",
+      "status_proveniencia": "FONTE_PUBLICA_VERIFICADA_SEM_HASH_BINARIO"
+    },
+    {
+      "id": "EV-002",
+      "data_utc": "2026-11-07T00:00:00Z",
+      "entidade": "SpaceX / Starlink",
+      "categoria": "Verificacao tecnica vs. promessa comercial",
+      "camada_origem": "experimentox.iniciativa-via.com/",
+      "titulo": "No corte — a operacao espacial da Starlink (Camada 1)",
+      "resumo_factual": "Contraste geometrico e quantitativo entre a malha efetivamente operacional em 450-500 km (colocada quase toda por Falcon 9, elevacao util >= 25 graus, latencia optica de 1,6 ms ate a casca) e promessas de marketing (V3/V4).",
+      "texto_verbatim": "A casca que ja esta no ceu foi colocada, quase toda, por Falcon 9. Promessas de V3 e V4 nao sao esta malha.",
+      "url_origem": "https://experimentox.iniciativa-via.com/",
+      "arquivo_local": "",
+      "sha256": "",
+      "status_proveniencia": "FONTE_PUBLICA_VERIFICADA_SEM_HASH_BINARIO"
+    },
+    {
+      "id": "EV-003",
+      "data_utc": "2026-12-12T00:00:00Z",
+      "entidade": "xAI / Grok",
+      "categoria": "Registro literario e critico de interacao",
+      "camada_origem": "experimentox.iniciativa-via.com/carroceiro/",
+      "titulo": "O Carroceiro Teimoso (Camada 3 — Sala 03)",
+      "resumo_factual": "Artefato interativo em 3 camadas (Carroca, Zeros e uns, Densidade) documentando a metafora da acumulacao de camadas e a materialidade do dialogo com o sistema.",
+      "texto_verbatim": "A carroca nao corre: insiste. E a estrutura que recebe tudo sem escolher — o que chega novo, o que ja passou, o que ainda nao tem nome.",
+      "url_origem": "https://experimentox.iniciativa-via.com/carroceiro/",
+      "arquivo_local": "",
+      "sha256": "",
+      "status_proveniencia": "FONTE_PUBLICA_VERIFICADA_SEM_HASH_BINARIO"
+    },
+    {
+      "id": "EV-004",
+      "data_utc": "2026-12-12T00:00:00Z",
+      "entidade": "Industria de IA e plataformas digitais",
+      "categoria": "Soberania informacional e governanca",
+      "camada_origem": "iniciativa-via.com/via-hub/",
+      "titulo": "Principios publicos da Iniciativa VIA e frente Soberania Informacional",
+      "resumo_factual": "Registro publico do metodo VIA (erro rastreavel, fonte separada da ferramenta, humano no portao) e da frente contra coleta opaca, perfilamento e exploracao de vulnerabilidades.",
+      "texto_verbatim": "O muro e interface, e interface tem portas · a soberania informacional: o que e da VIA fica versionado fora do portao de qualquer fornecedor.",
+      "url_origem": "https://iniciativa-via.com/via-hub/soberania-informacional/",
+      "arquivo_local": "",
+      "sha256": "",
+      "status_proveniencia": "FONTE_PUBLICA_VERIFICADA_SEM_HASH_BINARIO"
+    }
+  ]
+}
