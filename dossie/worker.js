@@ -100,7 +100,7 @@ export default {
     // 4. Rotas de SPA/ancora caem no index.html
     const spaRoutes = new Set(["/", "/evidencias", "/verificador", "/metodologia", "/camadas"]);
     if (spaRoutes.has(path)) {
-      const indexReq = new Request(new URL("/index.html", url.origin), request);
+      const indexReq = new Request(new URL("/", url.origin), request);
       const res = await env.ASSETS.fetch(indexReq);
       return withSecurityHeaders(res, {
         "Content-Type": "text/html; charset=utf-8",

@@ -1,15 +1,15 @@
-# Dossie de Proveniencia e Auditoria Publica — Iniciativa VIA
+# Dossiê de Proveniência e Auditoria Pública — Iniciativa VIA
 
-Build estatico soberano em **Cloudflare Worker + Assets estaticos (+ R2 opcional)** para publicacao de evidencias verificaveis com cadeia de custodia SHA-256, filtro por entidade/categoria, verificador criptografico 100% client-side (Web Crypto API) e exportacao imprimivel (`@media print`) para imprensa e anexos processuais.
+Build estático soberano em **Cloudflare Worker + Assets estáticos (+ R2 opcional)** para publicação de evidências verificáveis com cadeia de custódia SHA-256, filtro por entidade/categoria, verificador criptográfico 100% client-side (Web Crypto API) e exportação imprimível (`@media print`) para imprensa e anexos processuais.
 
 ## Estrutura do pacote
 
-- `worker.js` — Cloudflare Worker com rotas limpas (`/`, `/evidencias`, `/verificador`, `/metodologia`, `/api/manifest.json`, `/manifest.sha256`), headers de seguranca restritivos (CSP, `Referrer-Policy: no-referrer`, zero rastreadores) e suporte opcional a anexos em R2 (`/anexos/<arquivo>`).
-- `wrangler.toml` — Configuracao pronta para deploy na Cloudflare (custo zero no plano Free).
-- `public/index.html` — Interface unica (HTML + CSS + JS inline, sem dependencias externas), ja preenchida com as metricas verificadas das 3 camadas de `experimentox.iniciativa-via.com` (`/`, `/linha/`, `/carroceiro/`).
+- `worker.js` — Cloudflare Worker com rotas limpas (`/`, `/evidencias`, `/verificador`, `/metodologia`, `/api/manifest.json`, `/manifest.sha256`), headers de segurança restritivos (CSP, `Referrer-Policy: no-referrer`, zero rastreadores) e suporte opcional a anexos em R2 (`/anexos/<arquivo>`).
+- `wrangler.toml` — Configuração pronta para deploy na Cloudflare (custo zero no plano Free).
+- `public/index.html` — Interface única (HTML + CSS + JS inline, sem dependências externas), já preenchida com as métricas verificadas das 3 camadas de `experimentox.iniciativa-via.com` (`/`, `/linha/`, `/carroceiro/`).
 - `public/data/evidencias.json` — Manifesto estruturado (schema 1.0.0).
-- `public/data/manifest.sha256` — Checksums compativeis com `sha256sum -c`.
-- `scripts/gerar_manifesto_sha256.py` — Script Python 3 sem dependencias para ingerir localmente seu acervo de 89 dias (JSONL do X, prints, PDFs, `/parsimony`) e gerar os hashes SHA-256 reais sem subir nada para terceiros.
+- `public/data/manifest.sha256` — Checksums compatíveis com `sha256sum -c`.
+- `scripts/gerar_manifesto_sha256.py` — Script Python 3 sem dependências para ingerir localmente seu acervo de 89 dias (JSONL do X, prints, PDFs, `/parsimony`) e gerar os hashes SHA-256 reais sem subir nada para terceiros.
 
 ## Como ingerir seu acervo real de 89 dias e publicar
 
