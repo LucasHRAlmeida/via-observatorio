@@ -104,7 +104,7 @@
       "tier": "primaria"
     },
     "facebook-com": {
-      "title": "https://www.facebook.com/privacy/policy/",
+      "title": "Meta — Política de Privacidade (vigência 23/07/2026; leitura integral recusada 403 em 31/12/2026)",
       "url": "https://www.facebook.com/privacy/policy/",
       "tier": "primaria"
     },
@@ -302,6 +302,11 @@
       "title": "https://help.openai.com/pt-br/articles/11989085-o-que-e-o-chatgpt-go",
       "url": "https://help.openai.com/pt-br/articles/11989085-o-que-e-o-chatgpt-go",
       "tier": "primaria"
+    },
+    "anpd-despacho-20-2024": {
+      "title": "ANPD — Despacho Decisório nº 20/2024/PR/ANPD, DOU 02/07/2024 (suspensão treino IA Meta)",
+      "url": "https://www.in.gov.br/en/web/dou/-/despacho-decisorio-n-20/2024/pr/anpd-569297245",
+      "tier": "primaria"
     }
   },
   "evidence": [
@@ -395,20 +400,21 @@
     {
       "id": "META-05",
       "platform": "meta",
-      "title": "Política de privacidade vigente",
+      "title": "Política de privacidade Meta — vigência 23/07/2026, lacuna estreita",
       "kind": "Lacuna documental",
       "domain": "Brasil",
-      "quote": "SÍNTESE: Não foi possível ler a política em facebook.com nesta rodada.",
-      "reason": "Pergunta da pauta: Política de privacidade vigente. Confiança registrada: baixa. Brasil: Sim.",
+      "quote": "SÍNTESE: Política com vigência de 23/07/2026; leitura integral recusada (403) ao leitor em 31/12/2026, trechos oficiais lidos e Aviso Brasil existente. Despacho ANPD 20/2024 (DOU 02/07/2024) suspendeu no Brasil o uso de dados para treino de IA generativa.",
+      "reason": "Leitura 31/12/2026 estreitou a lacuna: vigência e ato da ANPD verificados em fonte primária; seção Brasil integral e encarregado nomeado seguem por ler.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
-      "limit": "LACUNA. https://www.facebook.com/privacy/policy/ recusou leitura automatizada (robots). | Lacuna: Ler a política e a Central de Privacidade sobre IA generativa no navegador do titular ou por cópia que ele salve.",
-      "next": "Ler a política e a Central de Privacidade sobre IA generativa no navegador do titular ou por cópia que ele salve.",
+      "limit": "LACUNA ESTREITA: seção Brasil integral da política e encarregado nomeado não lidos (403). Nada afirmado além dos trechos oficiais e do Despacho 20/2024.",
+      "next": "Ler seção Brasil integral e encarregado nomeado por cópia legível.",
       "refs": [
-        "facebook-com"
+        "facebook-com",
+        "anpd-despacho-20-2024"
       ],
-      "collectedAt": "2026-12-12",
+      "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "n/a",
+      "counter": "Aviso Brasil existe; suspensão ANPD 2024 é medida preventiva, não condenação.",
       "origin": "Pauta 14 plataformas rodada 1, 2026-12-12, NÃO REVISADO; conversão lotes 1-2 em 2026-12-31",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
