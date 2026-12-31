@@ -150,7 +150,7 @@
       "tier": "imprensa"
     },
     "linkedin-politica": {
-      "title": "LinkedIn — política de privacidade (leitura recusada por robots na pauta)",
+      "title": "LinkedIn — Política de Privacidade br.linkedin.com (lida na íntegra 31/12/2026)",
       "url": "https://br.linkedin.com/legal/privacy-policy",
       "tier": "primaria"
     },
@@ -262,6 +262,16 @@
     "lgpd": {
       "title": "Lei 13.709/2018 (LGPD)",
       "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "tier": "primaria"
+    },
+    "amazon-alexa-privacidade": {
+      "title": "Amazon Brasil — privacidade da Alexa (gravações, nuvem, controles)",
+      "url": "https://www.aboutamazon.com.br/noticias/dispositivos/desmistificando-os-4-maiores-mitos-sobre-alexa",
+      "tier": "primaria"
+    },
+    "baidu-wenxin": {
+      "title": "Baidu Wenxin/Ernie — regras do produto (lidas 31/12/2026; operadora Beijing Baidu Netcom)",
+      "url": "https://yiyan.baidu.com/",
       "tier": "primaria"
     }
   },
@@ -397,20 +407,20 @@
     {
       "id": "LI-05",
       "platform": "linkedin",
-      "title": "Política do LinkedIn não lida (robots)",
-      "kind": "Lacuna documental",
+      "title": "Política do LinkedIn lida — sem seção Brasil/LGPD",
+      "kind": "Cláusula documental",
       "domain": "Privacidade",
-      "quote": "SÍNTESE: Política br.linkedin.com/legal/privacy-policy recusou leitura na rodada da pauta.",
-      "reason": "Sem política lida não há cláusula a registrar.",
+      "quote": "SÍNTESE: VERIFICADO — Controlador LinkedIn Corporation fora UE/EEE/Suíça; dados podem treinar IA; compartilhamento com afiliadas incl. Microsoft; transferência dentro/fora dos EUA sob leis menos protetoras; sem seção Brasil/LGPD/ANPD; encarregado sem nome.",
+      "reason": "Política lida na íntegra em 31/12/2026 em br.linkedin.com/legal/privacy-policy.",
       "norm": "LGPD, art. 9º",
-      "limit": "Lacuna declarada; nada afirmado sobre o conteúdo.",
-      "next": "Obter versão legível datada, seção Brasil e encarregado.",
+      "limit": "Cláusula documental da política vigente na leitura; ausência de seção Brasil/LGPD constatada no texto lido.",
+      "next": "Releitura se a política ganhar seção Brasil ou encarregado nomeado.",
       "refs": [
         "linkedin-politica"
       ],
-      "collectedAt": "2026-12-12",
+      "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "",
+      "counter": "Controles de conta existem na política; não suprem seção Brasil.",
       "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
@@ -440,20 +450,21 @@
     {
       "id": "AM-02",
       "platform": "amazon",
-      "title": "Política Amazon.com.br não lida",
+      "title": "Amazon.com.br — operadora, Alexa e encarregado; lacuna estreita",
       "kind": "Lacuna documental",
       "domain": "Privacidade",
-      "quote": "SÍNTESE: Política do varejo Amazon Brasil não lida (robots) na pauta; rodada 31/12 também não encerrou.",
-      "reason": "Lacuna declarada: data, IA/Alexa e encarregado desconhecidos.",
+      "quote": "SÍNTESE: Operadora Amazon Serviços de Varejo do Brasil; Alexa grava na nuvem e treina reconhecimento, revisão humana de amostra, controles de exclusão; encarregado dpo-amazon-brasil@amazon.com. Aviso principal recusou leitura (403) em 31/12/2026.",
+      "reason": "Leitura 31/12/2026 verificou operadora, Alexa e encarregado; aviso principal segue por ler na íntegra.",
       "norm": "LGPD, art. 9º",
-      "limit": "Nada afirmado sobre conteúdo.",
-      "next": "Obter política varejo legível datada.",
+      "limit": "LACUNA ESTREITA: data do aviso principal e seção de transferências internacionais não lidas (403).",
+      "next": "Ler aviso principal integral: data e transferências.",
       "refs": [
-        "amazon-br-politica"
+        "amazon-br-politica",
+        "amazon-alexa-privacidade"
       ],
-      "collectedAt": "2026-12-12",
+      "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "",
+      "counter": "Controles de exclusão de gravações existem; não apagam outros registros de interação.",
       "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
@@ -739,20 +750,21 @@
     {
       "id": "BD-01",
       "platform": "baidu",
-      "title": "Lacuna declarada: só declaração genérica de RI, sem política de produto",
-      "kind": "Lacuna documental",
+      "title": "Baidu Wenxin/Ernie — regras lidas, sem Brasil/LGPD",
+      "kind": "Cláusula documental",
       "domain": "Privacidade",
-      "quote": "SÍNTESE: Declaração genérica no site de relações com investidores, sem data, sem IA e sem direitos de acesso descritos; não é a política dos produtos em chinês.",
-      "reason": "Baidu entra como lacuna documental declarada, não achado.",
+      "quote": "SÍNTESE: VERIFICADO — Operadora Beijing Baidu Netcom; exige celular real; dados na China, sem transferência ao exterior salvo lei ou consentimento; lei chinesa, foro Haidian; sem Brasil/LGPD.",
+      "reason": "Regras do produto Wenxin lidas em 31/12/2026; vínculo Brasil buscado e não localizado.",
       "norm": "LGPD (referência, vínculo Brasil baixo)",
-      "limit": "Política dos produtos e do Ernie Bot não localizada; relevância Brasil baixa.",
-      "next": "Localizar política produtos/Ernie ou justificar permanência.",
+      "limit": "Lacuna Brasil declarada com busca feita: nenhum vínculo Brasil/LGPD nas regras lidas.",
+      "next": "Releitura se surgir oferta ou seção Brasil.",
       "refs": [
+        "baidu-wenxin",
         "baidu-statement-ri"
       ],
-      "collectedAt": "2026-12-12",
+      "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "",
+      "counter": "Não transferência ao exterior declarada nas regras; sem auditoria independente.",
       "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
