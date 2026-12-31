@@ -207,6 +207,8 @@ mark { background: var(--ambar-bg); color: #5c3c08; padding: 2px 8px; border-rad
 .navy ul { margin: 0; padding: 0; list-style: none; display: grid; }
 .navy li a { color: var(--ice); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
 .navy li a:hover { color: #fff; }
+.leituras-grupo h3 { margin: 18px 0 4px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #a9c4d8; }
+.leituras-grupo li a { min-height: 0; padding: 5px 0; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
 .navy .miudo { font-size: 14px; color: #a9c4d8; }
 
 /* Rodapé */

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { evidence, platforms, sources, PUBLIC_ONLY, pendingReview } from "./lib/feed";
-import { KINDS, METODO, PRINCIPIOS, LEITURAS, DELTA_PASSOS, DELTA_MODELO } from "./lib/conteudo";
+import { KINDS, METODO, PRINCIPIOS, DELTA_PASSOS, DELTA_MODELO } from "./lib/conteudo";
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const fmt = (iso: string) => {
@@ -52,6 +52,22 @@ export default function App() {
   const filtrarTipo = (k: string) => { setKind(k); irParaRegistros(); };
   const filtrarPlataforma = (id: string) => { setPlatform(id); irParaRegistros(); };
   const universo = total + (PUBLIC_ONLY ? pendingReview : 0);
+  // Leituras de referência: toda fonte citada nos registros, com link para a
+  // URL oficial, agrupada pela primeira plataforma que a cita (sem repetir).
+  const leiturasPorPlataforma = useMemo(() => {
+    const nomePlataforma = new Map(platforms.map((p) => [p.id, p.name]));
+    const vistas = new Set<string>();
+    const grupos = new Map<string, { title: string; url: string }[]>();
+    for (const e of evidence) {
+      for (const r of e.refs ?? []) {
+        if (vistas.has(r) || !sources[r]?.url) continue;
+        vistas.add(r);
+        const grupo = nomePlataforma.get(e.platform) ?? e.platform;
+        grupos.set(grupo, [...(grupos.get(grupo) ?? []), sources[r]]);
+      }
+    }
+    return Array.from(grupos.entries()).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
+  }, []);
 
   return (
     <>
@@ -341,10 +357,15 @@ export default function App() {
             <section id="leituras" className="card navy" aria-labelledby="h-leituras">
               <p className="kicker claro">Leituras de referência</p>
               <h2 id="h-leituras">O que as plataformas declaram</h2>
-              <p>Políticas consultadas em 12/12/2026. Cada link abaixo é fonte primária: o que a empresa declara, não comportamento verificado por dentro.</p>
-              <ul>
-                {LEITURAS.map((l) => <li key={l.url}><a href={l.url} rel="noopener noreferrer">{l.t}<Seta c="↗" /></a></li>)}
-              </ul>
+              <p>Todas as {nFontes} fontes citadas nos registros, com link para a URL oficial de cada uma. É o que a fonte declara, não comportamento verificado por dentro.</p>
+              {leiturasPorPlataforma.map(([grupo, fontes]) => (
+                <div key={grupo} className="leituras-grupo">
+                  <h3>{grupo}</h3>
+                  <ul>
+                    {fontes.map((f) => <li key={f.url + f.title}><a href={f.url} rel="noopener noreferrer">{f.title}<Seta c="↗" /></a></li>)}
+                  </ul>
+                </div>
+              ))}
               <p className="miudo"><span className="tag inf">Inferência VIA</span> Em todas, opt-out parcial não equivale a custódia devolvida, custo de saída zerado ou retorno ao titular.</p>
             </section>
           </div>

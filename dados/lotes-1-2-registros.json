@@ -317,6 +317,36 @@
       "title": "TSE — plano/ações Eleições 2026 e AIJE 0603276-73.2026 (investigação cautelar 22/10/2026)",
       "url": "https://www.tse.jus.br/",
       "tier": "primaria"
+    },
+    "x-purchaser-terms": {
+      "title": "X — Purchaser Terms of Service (Premium legado, X Corp.)",
+      "url": "https://legal.x.com/purchaser-terms",
+      "tier": "primaria"
+    },
+    "spacexsi-x-subscription-terms": {
+      "title": "SpaceXSI — X-Subscription Consumer Terms of Service (21/12/2026)",
+      "url": "https://spacexsi.com/legal/x-subscription-terms-of-service",
+      "tier": "primaria"
+    },
+    "spacexsi-bundled-subscription-terms": {
+      "title": "SpaceXSI — Bundled Subscription Terms of Service (21/12/2026)",
+      "url": "https://spacexsi.com/legal/bundled-subscription-terms",
+      "tier": "primaria"
+    },
+    "xai-privacy-policy": {
+      "title": "SpaceXSI/xAI — Privacy Policy (11/12/2026)",
+      "url": "https://x.ai/legal/privacy-policy",
+      "tier": "primaria"
+    },
+    "x-tos": {
+      "title": "X — Terms of Service",
+      "url": "https://x.com/tos",
+      "tier": "primaria"
+    },
+    "x-privacy": {
+      "title": "X — Privacy Policy",
+      "url": "https://x.com/privacy",
+      "tier": "primaria"
     }
   },
   "evidence": [
@@ -863,13 +893,15 @@
       "title": "Dados para IA",
       "kind": "Cláusula documental",
       "domain": "Brasil",
-      "quote": "SÍNTESE: O X pode compartilhar com a xAI posts públicos, metadados, perfil e interações com o Grok para treinar modelos; há opção de saída nas configurações; contas protegidas ficam fora.",
+      "quote": "SÍNTESE: A licença de conteúdo do X inclui treino de ML/IA; o X compartilha dados com a xAI para treino do Grok, salvo opt-out em Grok & Third-party Collaborators; contas protegidas ficam fora.",
       "reason": "Pergunta da pauta: Dados para IA. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
-      "limit": "VERIFICADO (declaração corporativa, lote B). \"About Grok\": https://help.x.com/using-x/about-grok | Lacuna: Política integral x.com/privacy não lida.",
+      "limit": "VERIFICADO (declaração corporativa). Lacuna estreita: íntegras x.com/tos, x.com/privacy e purchaser-terms bloqueadas ao leitor.",
       "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
-        "help-x-com-about-grok"
+        "help-x-com-about-grok",
+        "x-privacy",
+        "x-tos"
       ],
       "collectedAt": "2026-12-12",
       "reviewed": true,
@@ -884,13 +916,14 @@
       "title": "Política do Grok",
       "kind": "Cláusula documental",
       "domain": "Brasil",
-      "quote": "SÍNTESE: x.ai/legal/privacy-policy redireciona para a política da \"SpaceX Super Intelligence LLC\" (27/10/2026), sem seção Brasil.",
+      "quote": "SÍNTESE: A privacidade SpaceXSI/xAI (11/12/2026) declara uso de posts públicos do X para treino; nos textos SpaceXSI não há seção Brasil/LGPD (ausência verificada).",
       "reason": "Pergunta da pauta: Política do Grok. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
-      "limit": "VERIFICADO (lote B). https://spacexsi.com/legal/privacy-policy | Lacuna: Fonte societária.",
+      "limit": "VERIFICADO (leitura 31/12/2026). Sem seção LGPD nos textos SpaceXSI.",
       "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
-        "spacexsi-com-privacy-policy"
+        "spacexsi-com-privacy-policy",
+        "xai-privacy-policy"
       ],
       "collectedAt": "2026-12-12",
       "reviewed": true,
@@ -1087,6 +1120,30 @@
       "reviewed": true,
       "counter": "Não registrar BRL como verificado; divergência pode ser canal/data/geolocalização, inferido e não testado.",
       "origin": "Rodada 2026-12-31 / adendo LinkedIn-Go, NÃO REVISADO",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31"
+    },
+    {
+      "id": "X-05",
+      "platform": "x",
+      "title": "Assinaturas X: Premium legado e combinada SpaceXSI",
+      "kind": "Cláusula documental",
+      "domain": "Brasil",
+      "quote": "SÍNTESE: Duas assinaturas. Premium legado: X Corp. (Austin) é o controlador, purchaser-terms em legal.x.com, Grok dentro do X governado pelos termos do X. Assinatura combinada nova: X Subscription Corp. vende e fatura; SpaceX Super Intelligence LLC (SpaceXSI) presta o Grok, termos de 21/12/2026. Brasil: sem seção LGPD nos textos SpaceXSI (ausência verificada); encarregado do X no Brasil: Joshua Harris, dpo@x.com; ANPD NT 1/2025 recomendou arquivamento.",
+      "reason": "Qual política vale para a assinatura do X e quem responde por ela.",
+      "norm": "LGPD / CDC conforme o caso; sem parecer jurídico nesta conversão",
+      "limit": "VERIFICADO (leitura SpaceXSI/xAI 31/12/2026). Lacuna estreita: íntegras x.com/tos, x.com/privacy e purchaser-terms bloqueadas ao leitor.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
+      "refs": [
+        "x-purchaser-terms",
+        "spacexsi-x-subscription-terms",
+        "spacexsi-bundled-subscription-terms",
+        "xai-privacy-policy"
+      ],
+      "collectedAt": "2026-12-31",
+      "reviewed": true,
+      "counter": "Opt-out de compartilhamento com a xAI existe nas configurações; Premium legado não migra sem compra de plano combinado.",
+      "origin": "Leitura SpaceXSI/xAI incorporada 31/12/2026 a pedido do titular",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
     }
