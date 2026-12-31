@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 2,
+  "_nota": "Candidatos lotes 3-4-5, reviewed:false, para revisão cega e aprovação nominal do titular. Não mesclar/deploy sem gate. Microsoft: 6 revisados intactos, MS-06/MS-07 são sincronização proposta. Aprovado pelo titular em 31/12/2026 às 17:13 BRT para entrar em dados/ e ser visto/aprovado na tela; lacunas declaradas mantidas.",
+  "baselineAt": "2026-12-31T06:43:00-03:00",
+  "platforms": [
+    {
+      "id": "microsoft",
+      "name": "Microsoft — Windows, conta e serviços ao consumidor",
+      "group": "Microsoft",
+      "scope": "Sincronização proposta com os 6 registros já revisados em dados/microsoft_registros_para_mesclar.json; candidatos MS-06/MS-07 da pauta, sem alterar revisados.",
+      "status": "em-analise",
+      "note": "Não mexer nos 6 reviewed:true sem aprovação nominal; deduplicar antes de mesclar.",
+      "links": [
+        {
+          "label": "Declaração de privacidade pt-BR",
+          "url": "https://www.microsoft.com/pt-BR/privacy/privacystatement",
+          "source": "ms-privacidade-ptbr"
+        }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "group": "Microsoft",
+      "scope": "Platform própria separada da Microsoft: DPC €310 mi, litígio Irlanda, política não lida.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "DPC — decisão LinkedIn",
+          "url": "https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million",
+          "source": "dpc-linkedin-2024"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon / AWS",
+      "group": "Amazon",
+      "scope": "AWS aviso pt-BR, varejo Brasil lacuna, FTC Prime, Alexa medição EUA.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "AWS aviso pt-BR",
+          "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/legal/privacy/AWS_Privacy_Notice_05.18.26_PT_BR.pdf",
+          "source": "aws-aviso-ptbr"
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "group": "Samsung",
+      "scope": "Política BR, Galaxy AI declaração, PIPC relato.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "Política BR",
+          "url": "https://www.samsung.com/br/privacy/policy",
+          "source": "samsung-politica-br"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "group": "NVIDIA",
+      "scope": "Política pt-BR GeForce NOW, SAMR preliminar Mellanox.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "Política pt-BR",
+          "url": "https://www.nvidia.com/pt-br/about-nvidia/privacy-policy/",
+          "source": "nvidia-politica-ptbr"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-cloud",
+      "name": "Alibaba Cloud",
+      "group": "Alibaba",
+      "scope": "Política internacional, região São Paulo, Model Studio, MIIT relato.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "Política internacional",
+          "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy-20231207",
+          "source": "alibaba-politica-intl"
+        }
+      ]
+    },
+    {
+      "id": "tencent-cloud",
+      "name": "Tencent Cloud",
+      "group": "Tencent",
+      "scope": "Política seção Brasil, região SP, queixa noyb WeChat, MMTLS.",
+      "status": "em-analise",
+      "links": [
+        {
+          "label": "Política Tencent Cloud",
+          "url": "https://www.tencentcloud.com/document/product/301/17345",
+          "source": "tencent-politica"
+        }
+      ]
+    },
+    {
+      "id": "baidu",
+      "name": "Baidu",
+      "group": "Baidu",
+      "scope": "Lacuna documental declarada: sem política de produto localizada, histórico 2016, Jiangsu relato.",
+      "status": "catalogado",
+      "note": "Entra como lacuna honesta, não achado.",
+      "links": [
+        {
+          "label": "Declaração RI Baidu",
+          "url": "https://baidu.gcs-web.com/baidu-statement-privacy-protection",
+          "source": "baidu-statement-ri"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ms-privacidade-ptbr": {
+      "title": "Microsoft — Declaração de Privacidade pt-BR (set/2026)",
+      "url": "https://www.microsoft.com/pt-BR/privacy/privacystatement",
+      "tier": "primaria"
+    },
+    "ms-lgpd-br": {
+      "title": "Microsoft — contato LGPD Brasil (dez/2025)",
+      "url": "https://www.microsoft.com/pt-br/privacy/br-contact-us-notice",
+      "tier": "primaria"
+    },
+    "dpc-linkedin-2024": {
+      "title": "DPC Irlanda — multa LinkedIn €310 mi, 24/10/2024",
+      "url": "https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million",
+      "tier": "primaria"
+    },
+    "iehc-235-2026": {
+      "title": "Courts Service of Ireland — [2026] IEHC 235, 20/04/2026",
+      "url": "https://ww2.courts.ie/view/judgments/fe952110-0f6c-4236-95d7-97809d8447be/c25c575d-5e94-4d9b-9321-4d1bdb1839a3/2026_IEHC_235.pdf/pdf",
+      "tier": "primaria"
+    },
+    "irish-legal-news-linkedin": {
+      "title": "Irish Legal News, 21/04/2026 — questões preliminares LinkedIn (RELATO)",
+      "url": "https://www.irishlegal.com/articles/high-court-court-determines-preliminary-issues-in-linkedin-appeal-of-2024-dpc-decision",
+      "tier": "imprensa"
+    },
+    "irish-times-linkedin": {
+      "title": "Irish Times, 13/10/2026 — recurso LinkedIn (RELATO)",
+      "url": "https://www.irishtimes.com/crime-law/courts/2026/10/13/supreme-court-to-hear-appeal-on-preliminary-issues-arising-in-linkedin-challenge-to-310m-dpc-fine/",
+      "tier": "imprensa"
+    },
+    "linkedin-politica": {
+      "title": "LinkedIn — política de privacidade (leitura recusada por robots na pauta)",
+      "url": "https://br.linkedin.com/legal/privacy-policy",
+      "tier": "primaria"
+    },
+    "aws-aviso-ptbr": {
+      "title": "AWS — Aviso de Privacidade pt-BR, 18/05/2026",
+      "url": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/legal/privacy/AWS_Privacy_Notice_05.18.26_PT_BR.pdf",
+      "tier": "primaria"
+    },
+    "amazon-br-politica": {
+      "title": "Amazon.com.br — política de privacidade (não lida, robots)",
+      "url": "https://www.amazon.com.br/gp/help/customer/display.html?nodeId=468496",
+      "tier": "primaria"
+    },
+    "ftc-amazon-prime": {
+      "title": "FTC — acordo Prime US$ 2,5 bi, 25/09/2025",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon",
+      "tier": "primaria"
+    },
+    "ftc-amazon-ordem-535": {
+      "title": "Ordem consensual Amazon Prime, doc. 535, 25/09/2025 (via FTC)",
+      "url": "https://search.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf",
+      "tier": "primaria"
+    },
+    "iqbal-alexa-imc23": {
+      "title": "Iqbal et al., ACM IMC '23 — Alexa e perfis publicitários",
+      "url": "https://homes.cs.washington.edu/~franzi/pdf/alexa-echos-imc2023.pdf",
+      "tier": "oficial-secundaria"
+    },
+    "samsung-politica-br": {
+      "title": "Samsung Brasil — política de privacidade pt-BR",
+      "url": "https://www.samsung.com/br/privacy/policy",
+      "tier": "primaria"
+    },
+    "samsung-galaxy-ai": {
+      "title": "Samsung Newsroom Brasil, 16/09/2025 — Galaxy AI e privacidade",
+      "url": "https://news.samsung.com/br/sua-privacidade-protegida-como-o-galaxy-ai-coloca-voce-no-controle-dos-seus-dados",
+      "tier": "primaria"
+    },
+    "asiae-samsung-pipc": {
+      "title": "Asia Economy, 28/06/2023 — multa PIPC Samsung (RELATO)",
+      "url": "https://view.asiae.co.kr/en/article/2023062813591777075",
+      "tier": "imprensa"
+    },
+    "nvidia-politica-ptbr": {
+      "title": "NVIDIA — política de privacidade pt-BR (desde 22/09/2025)",
+      "url": "https://www.nvidia.com/pt-br/about-nvidia/privacy-policy/",
+      "tier": "primaria"
+    },
+    "samr-nvidia-2025": {
+      "title": "SAMR — investigação preliminar NVIDIA/Mellanox, 15/09/2025",
+      "url": "https://www.samr.gov.cn/xw/zj/art/2025/art_66b8363c3a194ba0a394a843d6cf3fd1.html",
+      "tier": "primaria"
+    },
+    "alibaba-politica-intl": {
+      "title": "Alibaba Cloud — política internacional de privacidade, 30/08/2024",
+      "url": "https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-privacy-policy-20231207",
+      "tier": "primaria"
+    },
+    "alibaba-regiao-brasil": {
+      "title": "Alibaba Cloud — primeira região no Brasil (São Paulo), 27/08/2026",
+      "url": "https://www.alibabacloud.com/en/press-room/alibaba-cloud-launch-first-cloud-region-in-brazil",
+      "tier": "primaria"
+    },
+    "alibaba-model-studio": {
+      "title": "Alibaba Model Studio — privacy notice (never train)",
+      "url": "https://help.aliyun.com/en/model-studio/privacy-notice",
+      "tier": "primaria"
+    },
+    "aljazeera-miit-alibaba": {
+      "title": "Al Jazeera, 22/12/2021 — MIIT suspende parceria Alibaba Cloud (RELATO)",
+      "url": "https://www.aljazeera.com/economy/2021/12/22/chinese-regulators-suspend-partnership-with-alibaba-cloud",
+      "tier": "imprensa"
+    },
+    "tencent-politica": {
+      "title": "Tencent Cloud — política de privacidade (atualizada 27/07/2026)",
+      "url": "https://www.tencentcloud.com/document/product/301/17345",
+      "tier": "primaria"
+    },
+    "tencent-infra-sp": {
+      "title": "Tencent Cloud — infraestrutura global / região São Paulo",
+      "url": "https://www.tencentcloud.com/pt/global-infrastructure",
+      "tier": "primaria"
+    },
+    "noyb-wechat": {
+      "title": "noyb — queixa WeChat à autoridade holandesa (2025)",
+      "url": "https://noyb.eu/sites/default/files/2025-01/WeChat_complaint_redacted_FIN%20EN.pdf",
+      "tier": "oficial-secundaria"
+    },
+    "citizenlab-wechat-mmtls": {
+      "title": "Citizen Lab, 2024 — análise MMTLS do WeChat",
+      "url": "https://citizenlab.ca/2024/10/should-we-chat-too-security-analysis-of-wechats-mmtls-encryption-protocol/",
+      "tier": "oficial-secundaria"
+    },
+    "baidu-statement-ri": {
+      "title": "Baidu — declaração de privacidade no site de RI (sem data)",
+      "url": "https://baidu.gcs-web.com/baidu-statement-privacy-protection",
+      "tier": "primaria"
+    },
+    "citizenlab-baidu-2016": {
+      "title": "Citizen Lab, 2016 — Baidu Browser e SDK",
+      "url": "https://citizenlab.ca/2016/02/privacy-security-issues-baidu-browser/",
+      "tier": "oficial-secundaria"
+    },
+    "chinadaily-baidu-jiangsu": {
+      "title": "China Daily, 15/03/2018 — ação Jiangsu Baidu (RELATO)",
+      "url": "https://www.chinadaily.com.cn/a/201803/15/WS5aaa1535a3106e7dcc141dda.html",
+      "tier": "imprensa"
+    },
+    "lgpd": {
+      "title": "Lei 13.709/2018 (LGPD)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "tier": "primaria"
+    }
+  },
+  "evidence": [
+    {
+      "id": "MS-06",
+      "platform": "microsoft",
+      "title": "Declaração pt-BR: uso para treinar modelos de IA e opt-out de anúncios",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/IA",
+      "quote": "SÍNTESE: Versão pt-BR (set/2026) diz que a Microsoft poderá utilizar dados para desenvolver e treinar modelos de IA; oferece opt-out de anúncios personalizados.",
+      "reason": "Mínimo comparável da pauta; candidato a sincronizar/deduplicar com os 6 registros já revisados, sem alterá-los.",
+      "norm": "LGPD, arts. 7º e 8º",
+      "limit": "Pode haver versão posterior; escopo do treino por produto e opt-out não fechados.",
+      "next": "Sincronizar com dados/microsoft_registros_para_mesclar.json e fechar DD (G-URL/G-OFERTAS/G-TRANSF).",
+      "refs": [
+        "ms-privacidade-ptbr",
+        "lgpd"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Declaração corporativa; opt-out de anúncios existe.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "MS-07",
+      "platform": "microsoft",
+      "title": "Canal LGPD Brasil com encarregado nomeado",
+      "kind": "Cláusula documental",
+      "domain": "LGPD",
+      "quote": "SÍNTESE: Página de contato LGPD com encarregado nomeado e controladora brasileira identificada, contato por formulário, atualização dez/2025.",
+      "reason": "Canal brasileiro verificável; sincronizar com os 6 revisados sem alterá-los.",
+      "norm": "LGPD, art. 41",
+      "limit": "Não nomeia a ANPD na página lida.",
+      "next": "Sincronizar/deduplicar; nenhuma alteração nos revisados sem aprovação.",
+      "refs": [
+        "ms-lgpd-br",
+        "lgpd"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Canal e encarregado declarados.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "LI-01",
+      "platform": "linkedin",
+      "title": "DPC Irlanda: multa de €310 mi por base legal de publicidade direcionada",
+      "kind": "Precedente oficial",
+      "domain": "Proteção de dados (UE)",
+      "quote": "SÍNTESE: DPC anunciou decisão final com repreensão, ordem de conformidade e três multas somando €310 milhões (decisão 22/10/2024, comunicado 24/10/2024) por base legal inválida para análise comportamental e publicidade direcionada.",
+      "reason": "Precedente oficial europeu; LinkedIn separado da Microsoft como platform própria.",
+      "norm": "GDPR, arts. 5º, 6º e 83",
+      "limit": "Decisão contestada em juízo; sem fonte lida de anulação ou suspensão. Fiscalização preventiva ANPD 21/08/2026 citada na pauta sem ato próprio aqui.",
+      "next": "Ler PDF [2026] IEHC 235 e localizar determinação da Suprema Corte em portal oficial.",
+      "refs": [
+        "dpc-linkedin-2024"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Contestação judicial em curso; mérito não encerrado.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "LI-02",
+      "platform": "linkedin",
+      "title": "High Court [2026] IEHC 235 — existência e metadados",
+      "kind": "Precedente oficial",
+      "domain": "Litígio (Irlanda)",
+      "quote": "SÍNTESE: Existe sentença da High Court [2026] IEHC 235, 20/04/2026, Cahill J., registro 2024 580 MCA, página oficial da Courts Service.",
+      "reason": "Existência verificada; teor não relido.",
+      "norm": "Data Protection Act 2018 (Irlanda), art. 142",
+      "limit": "VERIFICADO só quanto a existência/metadados; PDF integral não relido na rodada 31/12.",
+      "next": "Ler o PDF integral antes de afirmar o teor.",
+      "refs": [
+        "iehc-235-2026"
+      ],
+      "collectedAt": "2026-12-31",
+      "reviewed": true,
+      "counter": "Questões preliminares não decidem o mérito da multa.",
+      "origin": "Adendo LinkedIn/Go 2026-12-31 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "LI-03",
+      "platform": "linkedin",
+      "title": "Teor das questões preliminares — só RELATO",
+      "kind": "Lacuna documental",
+      "domain": "Litígio (Irlanda)",
+      "quote": "SÍNTESE: Imprensa relata que o recurso do art. 142 se limita à multa e é sobre o registro, com nova prova a critério do tribunal.",
+      "reason": "RELATO não vira Precedente: entra como lacuna até leitura do inteiro teor.",
+      "norm": "Data Protection Act 2018 (Irlanda), art. 142",
+      "limit": "Fonte secundária; teor não confirmado na sentença.",
+      "next": "Ler [2026] IEHC 235 integral.",
+      "refs": [
+        "irish-legal-news-linkedin"
+      ],
+      "collectedAt": "2026-12-31",
+      "reviewed": true,
+      "counter": "Preliminares não decidem mérito.",
+      "origin": "Adendo LinkedIn/Go 2026-12-31 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "LI-04",
+      "platform": "linkedin",
+      "title": "Suprema Corte [2026] IESCDET 124 — só RELATO",
+      "kind": "Lacuna documental",
+      "domain": "Litígio (Irlanda)",
+      "quote": "SÍNTESE: Imprensa relata autorização de recurso direto à DPC em três questões preliminares e recurso cruzado do LinkedIn em outra, determinação de 09/10/2026.",
+      "reason": "RELATO não vira Precedente.",
+      "norm": "—",
+      "limit": "Página oficial da determinação não validada; previsão de audiência em 2027 em fonte única.",
+      "next": "Localizar determinação em portal judicial oficial.",
+      "refs": [
+        "irish-times-linkedin"
+      ],
+      "collectedAt": "2026-12-31",
+      "reviewed": true,
+      "counter": "Admissibilidade não é julgamento de mérito.",
+      "origin": "Adendo LinkedIn/Go 2026-12-31 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "LI-05",
+      "platform": "linkedin",
+      "title": "Política do LinkedIn não lida (robots)",
+      "kind": "Lacuna documental",
+      "domain": "Privacidade",
+      "quote": "SÍNTESE: Política br.linkedin.com/legal/privacy-policy recusou leitura na rodada da pauta.",
+      "reason": "Sem política lida não há cláusula a registrar.",
+      "norm": "LGPD, art. 9º",
+      "limit": "Lacuna declarada; nada afirmado sobre o conteúdo.",
+      "next": "Obter versão legível datada, seção Brasil e encarregado.",
+      "refs": [
+        "linkedin-politica"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AM-01",
+      "platform": "amazon",
+      "title": "AWS: aviso pt-BR com seção Brasil e encarregado, sem IA",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/LGPD",
+      "quote": "SÍNTESE: Aviso pt-BR de 18/05/2026 tem seção Brasil com encarregado e direito de reclamar à ANPD; não menciona IA.",
+      "reason": "Declaração corporativa da nuvem, não do varejo.",
+      "norm": "LGPD, arts. 9º e 41",
+      "limit": "Em discrepância prevalece o inglês; não cobre varejo nem Alexa.",
+      "next": "Ler política do varejo e termos Alexa Brasil.",
+      "refs": [
+        "aws-aviso-ptbr",
+        "lgpd"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Seção Brasil e encarregado declarados.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AM-02",
+      "platform": "amazon",
+      "title": "Política Amazon.com.br não lida",
+      "kind": "Lacuna documental",
+      "domain": "Privacidade",
+      "quote": "SÍNTESE: Política do varejo Amazon Brasil não lida (robots) na pauta; rodada 31/12 também não encerrou.",
+      "reason": "Lacuna declarada: data, IA/Alexa e encarregado desconhecidos.",
+      "norm": "LGPD, art. 9º",
+      "limit": "Nada afirmado sobre conteúdo.",
+      "next": "Obter política varejo legível datada.",
+      "refs": [
+        "amazon-br-politica"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AM-03",
+      "platform": "amazon",
+      "title": "FTC Prime: acordo US$ 2,5 bi e ordem consensual registrada",
+      "kind": "Precedente oficial",
+      "domain": "Consumidor (EUA)",
+      "quote": "SÍNTESE: FTC obteve acordo de US$ 2,5 bi no caso Prime (inscrição sem consentimento e cancelamento dificultado, segundo a FTC); ordem estipulada registrada em 25/09/2025, documento 535, processo 2:23-cv-00932-JHC.",
+      "reason": "Precedente oficial com homologação fechada na rodada 31/12.",
+      "norm": "FTC Act / ROSCA (EUA)",
+      "limit": "Acordo sem admissão de culpa; ordem consensual, não julgamento após instrução.",
+      "next": "Acompanhar fundo de reparação; replicação Brasil não demonstrada.",
+      "refs": [
+        "ftc-amazon-prime",
+        "ftc-amazon-ordem-535"
+      ],
+      "collectedAt": "2026-12-31",
+      "reviewed": true,
+      "counter": "Sem admissão; consensual.",
+      "origin": "Pauta 2026-12-12 + rodada 2026-12-31 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AM-04",
+      "platform": "amazon",
+      "title": "Alexa/Echo e perfis publicitários (medição EUA)",
+      "kind": "Indício condicionado",
+      "domain": "Publicidade/IA",
+      "quote": "SÍNTESE: Interações com Echo/Alexa parecem alimentar perfis publicitários, lances até 30× maiores em 6 de 9 personas (Iqbal et al., IMC '23).",
+      "reason": "Evidência independente condicionada ao desenho do estudo.",
+      "norm": "LGPD, arts. 7º e 20 (referência Brasil)",
+      "limit": "Medição nos EUA, 2021-22; sem replicação no Brasil.",
+      "next": "Replicação Brasil ou termo Alexa Brasil.",
+      "refs": [
+        "iqbal-alexa-imc23"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Personas sintéticas; contexto EUA.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "SS-01",
+      "platform": "samsung",
+      "title": "Política BR: transferência EUA/Coreia, encarregado, sem IA",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/LGPD",
+      "quote": "SÍNTESE: Política pt-BR (vigência desde 17/09/2020) prevê transferência aos EUA e Coreia do Sul por cláusulas-padrão, anúncios por interesse com consentimento, encarregado e portal; não cita IA.",
+      "reason": "Declaração corporativa brasileira.",
+      "norm": "LGPD, arts. 33 e 41",
+      "limit": "Data de alteração só nos metadados (20/12/2024); complemento móvel/cookies não lido.",
+      "next": "Ler complemento móvel e cookies.",
+      "refs": [
+        "samsung-politica-br",
+        "lgpd"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Consentimento para anúncios e encarregado declarados.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "SS-02",
+      "platform": "samsung",
+      "title": "Galaxy AI: declaração de não treinar com dados pessoais",
+      "kind": "Cláusula documental",
+      "domain": "IA/Privacidade",
+      "quote": "SÍNTESE: Samsung declara modelo híbrido, opção de desativar processamento online e que dados pessoais não treinam IA (Newsroom BR, 16/09/2025).",
+      "reason": "Declaração corporativa, não auditoria.",
+      "norm": "LGPD, art. 9º",
+      "limit": "Rodapés exigem conexão/login para recursos ditos locais; sem auditoria independente.",
+      "next": "Auditoria independente ou termos Galaxy AI Brasil.",
+      "refs": [
+        "samsung-galaxy-ai"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Opção de desativar online declarada.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "SS-03",
+      "platform": "samsung",
+      "title": "Multa PIPC coreana — só RELATO",
+      "kind": "Lacuna documental",
+      "domain": "Regulador (Coreia)",
+      "quote": "SÍNTESE: Imprensa relata multa da PIPC (28/06/2023) por segurança em vazamentos, com valores divergentes no próprio texto.",
+      "reason": "RELATO não vira Precedente.",
+      "norm": "—",
+      "limit": "Sem primária PIPC; nenhum ato brasileiro encontrado.",
+      "next": "Localizar primária PIPC.",
+      "refs": [
+        "asiae-samsung-pipc"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Valores divergentes na fonte secundária.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "NV-01",
+      "platform": "nvidia",
+      "title": "Política pt-BR: GeForce NOW com anúncios, sem seção Brasil",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/Publicidade",
+      "quote": "SÍNTESE: Política pt-BR desde 22/09/2025: no GeForce NOW com anúncios, idade, idioma, país e IP vão a provedores de publicidade; dados em geral nos EUA; sem seção Brasil.",
+      "reason": "Declaração corporativa aplicável a conta NVIDIA/GeForce NOW/app.",
+      "norm": "LGPD, arts. 7º e 33 (referência)",
+      "limit": "Não menciona LGPD nem ANPD; telemetria do app e treino não fechados.",
+      "next": "Telemetria NVIDIA app e treino de modelos.",
+      "refs": [
+        "nvidia-politica-ptbr"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Escopo declarado por produto.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "NV-02",
+      "platform": "nvidia",
+      "title": "SAMR: constatação preliminar Mellanox, sem multa",
+      "kind": "Precedente oficial",
+      "domain": "Concorrência (China)",
+      "quote": "SÍNTESE: SAMR indicou em investigação preliminar violação antimonopólio ligada à compra da Mellanox e abriu investigação adicional (15/09/2025).",
+      "reason": "Preliminar oficial, rotulado como preliminar.",
+      "norm": "Lei Antimonopólio (China)",
+      "limit": "Preliminar, sem multa; concorrência, não dados do usuário. CADE/FTC/DOJ não pesquisados.",
+      "next": "Resultado SAMR; pesquisar CADE/FTC/DOJ.",
+      "refs": [
+        "samr-nvidia-2025"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Sem multa; fase preliminar.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AL-01",
+      "platform": "alibaba-cloud",
+      "title": "Política internacional sem LGPD; região São Paulo desde 2026",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/Nuvem",
+      "quote": "SÍNTESE: Política internacional (30/08/2024): processadora do conteúdo do cliente, transferências a EUA, Singapura e China, sem menção à LGPD. Região Brasil (São Paulo) desde 27/08/2026.",
+      "reason": "Declaração corporativa internacional com presença Brasil.",
+      "norm": "LGPD, art. 33 (referência)",
+      "limit": "Lista órgãos de queixa de outros países, não do Brasil; entidade contratante desconhecida.",
+      "next": "Versão Brasil/LGPD e entidade contratante.",
+      "refs": [
+        "alibaba-politica-intl",
+        "alibaba-regiao-brasil"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Região São Paulo anunciada.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AL-02",
+      "platform": "alibaba-cloud",
+      "title": "Model Studio declara nunca treinar com dados do cliente",
+      "kind": "Cláusula documental",
+      "domain": "IA/Nuvem",
+      "quote": "SÍNTESE: Model Studio declara 'will never use your data for model training'; guarda dados de chamadas para cumprir leis, sem prazo.",
+      "reason": "Declaração corporativa.",
+      "norm": "LGPD, art. 9º (referência)",
+      "limit": "Não diz região de armazenamento nem prazo; Service Agreement não lido.",
+      "next": "Ler Service Agreement.",
+      "refs": [
+        "alibaba-model-studio"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Compromisso declarado de não treinar.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "AL-03",
+      "platform": "alibaba-cloud",
+      "title": "MIIT 2021 Log4j2 — só RELATO",
+      "kind": "Lacuna documental",
+      "domain": "Segurança (China)",
+      "quote": "SÍNTESE: Imprensa relata suspensão pelo MIIT de parceria de ameaças com a Alibaba Cloud em 2021 (Log4j2).",
+      "reason": "RELATO não vira Precedente; segurança, não privacidade.",
+      "norm": "—",
+      "limit": "Sem aviso primário do MIIT.",
+      "next": "Localizar primária MIIT ou manter lacuna.",
+      "refs": [
+        "aljazeera-miit-alibaba"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Tema de segurança, não privacidade.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "TC-01",
+      "platform": "tencent-cloud",
+      "title": "Política com seção Brasil e região São Paulo; IA fora do corpo",
+      "kind": "Cláusula documental",
+      "domain": "Privacidade/Nuvem",
+      "quote": "SÍNTESE: Política atualizada 27/07/2026; transferências a Singapura, Hong Kong, China e EUA; seção Brasil sobre consentimento; região em São Paulo.",
+      "reason": "Declaração corporativa parcial verificada.",
+      "norm": "LGPD, arts. 7º e 33",
+      "limit": "IA não aparece no corpo; AI Service Terms não lidos; seção Brasil literal a conferir.",
+      "next": "Ler AI Service Terms e seção Brasil literal.",
+      "refs": [
+        "tencent-politica",
+        "tencent-infra-sp",
+        "lgpd"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Seção Brasil e região SP declaradas.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "TC-02",
+      "platform": "tencent-cloud",
+      "title": "Queixa noyb WeChat por transferência à China",
+      "kind": "Indício condicionado",
+      "domain": "Transferência internacional",
+      "quote": "SÍNTESE: noyb apresentou queixa à autoridade holandesa contra entidade europeia do WeChat por transferência à China.",
+      "reason": "Queixa verificada como queixa, não decisão.",
+      "norm": "GDPR, cap. V",
+      "limit": "Queixa não é decisão; andamento e data exata abertos.",
+      "next": "Andamento da queixa.",
+      "refs": [
+        "noyb-wechat"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Sem decisão; entidade europeia do WeChat, não Tencent Cloud Brasil.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "TC-03",
+      "platform": "tencent-cloud",
+      "title": "Citizen Lab: fragilidades MMTLS sem quebra completa",
+      "kind": "Indício condicionado",
+      "domain": "Segurança",
+      "quote": "SÍNTESE: Citizen Lab apontou fragilidades criptográficas no MMTLS do WeChat, sem quebra completa nem ataque completo.",
+      "reason": "Evidência independente condicionada.",
+      "norm": "—",
+      "limit": "Resposta da Tencent no apêndice não incorporada; vínculo Brasil baixo.",
+      "next": "Ler resposta Tencent no apêndice.",
+      "refs": [
+        "citizenlab-wechat-mmtls"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Sem quebra completa demonstrada.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "BD-01",
+      "platform": "baidu",
+      "title": "Lacuna declarada: só declaração genérica de RI, sem política de produto",
+      "kind": "Lacuna documental",
+      "domain": "Privacidade",
+      "quote": "SÍNTESE: Declaração genérica no site de relações com investidores, sem data, sem IA e sem direitos de acesso descritos; não é a política dos produtos em chinês.",
+      "reason": "Baidu entra como lacuna documental declarada, não achado.",
+      "norm": "LGPD (referência, vínculo Brasil baixo)",
+      "limit": "Política dos produtos e do Ernie Bot não localizada; relevância Brasil baixa.",
+      "next": "Localizar política produtos/Ernie ou justificar permanência.",
+      "refs": [
+        "baidu-statement-ri"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "BD-02",
+      "platform": "baidu",
+      "title": "Lacuna atual: Citizen Lab 2016 é histórico",
+      "kind": "Lacuna documental",
+      "domain": "Segurança/Privacidade",
+      "quote": "SÍNTESE: Citizen Lab (2016): Baidu Browser enviava GPS, buscas e URLs sem cifra; SDK em 22.548 apps. Parte corrigida.",
+      "reason": "Histórico verificável para a época; não sustenta afirmação atual no Brasil.",
+      "norm": "—",
+      "limit": "Histórico, parte corrigida; vínculo atual com Brasil desconhecido.",
+      "next": "Vínculo atual Brasil ou manter lacuna histórica.",
+      "refs": [
+        "citizenlab-baidu-2016"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Parte corrigida desde 2016.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    },
+    {
+      "id": "BD-03",
+      "platform": "baidu",
+      "title": "Ação Jiangsu 2018 — só RELATO, sem sentença",
+      "kind": "Lacuna documental",
+      "domain": "Tribunal (China)",
+      "quote": "SÍNTESE: Imprensa relata ação civil pública de Jiangsu (2018), retirada após remoção das funções, sem sentença.",
+      "reason": "RELATO não vira Precedente.",
+      "norm": "—",
+      "limit": "Sem primária da corte; relevância atual baixa no Brasil.",
+      "next": "Primária da corte ou manter lacuna.",
+      "refs": [
+        "chinadaily-baidu-jiangsu"
+      ],
+      "collectedAt": "2026-12-12",
+      "reviewed": true,
+      "counter": "Retirada após remoção relatada.",
+      "origin": "Pauta 14 plataformas 2026-12-12 (NÃO REVISADO)",
+      "reviewedBy": "Dr Lucas HR Almeida",
+      "reviewedAt": "2026-12-31T17:13:39-03:00"
+    }
+  ]
+}
