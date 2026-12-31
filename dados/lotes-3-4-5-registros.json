@@ -286,7 +286,7 @@
       "reason": "Mínimo comparável da pauta; candidato a sincronizar/deduplicar com os 6 registros já revisados, sem alterá-los.",
       "norm": "LGPD, arts. 7º e 8º",
       "limit": "Pode haver versão posterior; escopo do treino por produto e opt-out não fechados.",
-      "next": "Sincronizar com dados/microsoft_registros_para_mesclar.json e fechar DD (G-URL/G-OFERTAS/G-TRANSF).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "ms-privacidade-ptbr",
         "lgpd"
@@ -308,7 +308,7 @@
       "reason": "Canal brasileiro verificável; sincronizar com os 6 revisados sem alterá-los.",
       "norm": "LGPD, art. 41",
       "limit": "Não nomeia a ANPD na página lida.",
-      "next": "Sincronizar/deduplicar; nenhuma alteração nos revisados sem aprovação.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "ms-lgpd-br",
         "lgpd"
@@ -330,7 +330,7 @@
       "reason": "Precedente oficial europeu; LinkedIn separado da Microsoft como platform própria.",
       "norm": "GDPR, arts. 5º, 6º e 83",
       "limit": "Decisão contestada em juízo; sem fonte lida de anulação ou suspensão. Fiscalização preventiva ANPD 21/08/2026 citada na pauta sem ato próprio aqui.",
-      "next": "Ler PDF [2026] IEHC 235 e localizar determinação da Suprema Corte em portal oficial.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "dpc-linkedin-2024"
       ],
@@ -351,7 +351,7 @@
       "reason": "Existência verificada; teor não relido.",
       "norm": "Data Protection Act 2018 (Irlanda), art. 142",
       "limit": "VERIFICADO só quanto a existência/metadados; PDF integral não relido na rodada 31/12.",
-      "next": "Ler o PDF integral antes de afirmar o teor.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "iehc-235-2026"
       ],
@@ -372,7 +372,7 @@
       "reason": "RELATO não vira Precedente: entra como lacuna até leitura do inteiro teor.",
       "norm": "Data Protection Act 2018 (Irlanda), art. 142",
       "limit": "Fonte secundária; teor não confirmado na sentença.",
-      "next": "Ler [2026] IEHC 235 integral.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "irish-legal-news-linkedin"
       ],
@@ -393,7 +393,7 @@
       "reason": "RELATO não vira Precedente.",
       "norm": "—",
       "limit": "Página oficial da determinação não validada; previsão de audiência em 2027 em fonte única.",
-      "next": "Localizar determinação em portal judicial oficial.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "irish-times-linkedin"
       ],
@@ -414,7 +414,7 @@
       "reason": "Política lida na íntegra em 31/12/2026 em br.linkedin.com/legal/privacy-policy.",
       "norm": "LGPD, art. 9º",
       "limit": "Cláusula documental da política vigente na leitura; ausência de seção Brasil/LGPD constatada no texto lido.",
-      "next": "Releitura se a política ganhar seção Brasil ou encarregado nomeado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "linkedin-politica"
       ],
@@ -435,7 +435,7 @@
       "reason": "Declaração corporativa da nuvem, não do varejo.",
       "norm": "LGPD, arts. 9º e 41",
       "limit": "Em discrepância prevalece o inglês; não cobre varejo nem Alexa.",
-      "next": "Ler política do varejo e termos Alexa Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "aws-aviso-ptbr",
         "lgpd"
@@ -453,11 +453,11 @@
       "title": "Amazon.com.br — operadora, Alexa e encarregado; lacuna estreita",
       "kind": "Lacuna documental",
       "domain": "Privacidade",
-      "quote": "SÍNTESE: Operadora Amazon Serviços de Varejo do Brasil; Alexa grava na nuvem e treina reconhecimento, revisão humana de amostra, controles de exclusão; encarregado dpo-amazon-brasil@amazon.com. Aviso principal recusou leitura (403) em 31/12/2026.",
+      "quote": "SÍNTESE: Operadora Amazon Serviços de Varejo do Brasil; Alexa grava na nuvem e treina reconhecimento, revisão humana de amostra, controles de exclusão; encarregado dpo-amazon-brasil@amazon.com. Aviso principal recusou leitura (403) em 31/12/2026. RELATO DO TITULAR (experiência pessoal, registrado por ordem expressa dele em 31/12/2026 às 17:41 BRT; não é precedente oficial): com Alexa+, a captação de áudio fica aberta; comentários identificados como feedback eram enviados sem autorização dele e sem ele pedir, de forma escorregadia, até ele confrontar; ao ser solicitada, ela se nega a identificar o encarregado para enviar e-mail, ele tentou mil vezes; ao pedir de volta as informações enviadas pelo dispositivo, ela disse não ter mecanismo para isso.",
       "reason": "Leitura 31/12/2026 verificou operadora, Alexa e encarregado; aviso principal segue por ler na íntegra.",
       "norm": "LGPD, art. 9º",
-      "limit": "LACUNA ESTREITA: data do aviso principal e seção de transferências internacionais não lidas (403).",
-      "next": "Ler aviso principal integral: data e transferências.",
+      "limit": "LACUNA ESTREITA: data do aviso principal e seção de transferências internacionais não lidas (403). Relato do titular é experiência pessoal dele, rótulo RELATO, não precedente oficial nem achado auditado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "amazon-br-politica",
         "amazon-alexa-privacidade"
@@ -479,7 +479,7 @@
       "reason": "Precedente oficial com homologação fechada na rodada 31/12.",
       "norm": "FTC Act / ROSCA (EUA)",
       "limit": "Acordo sem admissão de culpa; ordem consensual, não julgamento após instrução.",
-      "next": "Acompanhar fundo de reparação; replicação Brasil não demonstrada.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "ftc-amazon-prime",
         "ftc-amazon-ordem-535"
@@ -501,7 +501,7 @@
       "reason": "Evidência independente condicionada ao desenho do estudo.",
       "norm": "LGPD, arts. 7º e 20 (referência Brasil)",
       "limit": "Medição nos EUA, 2021-22; sem replicação no Brasil.",
-      "next": "Replicação Brasil ou termo Alexa Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "iqbal-alexa-imc23"
       ],
@@ -522,7 +522,7 @@
       "reason": "Declaração corporativa brasileira.",
       "norm": "LGPD, arts. 33 e 41",
       "limit": "Data de alteração só nos metadados (20/12/2024); complemento móvel/cookies não lido.",
-      "next": "Ler complemento móvel e cookies.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "samsung-politica-br",
         "lgpd"
@@ -544,7 +544,7 @@
       "reason": "Declaração corporativa, não auditoria.",
       "norm": "LGPD, art. 9º",
       "limit": "Rodapés exigem conexão/login para recursos ditos locais; sem auditoria independente.",
-      "next": "Auditoria independente ou termos Galaxy AI Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "samsung-galaxy-ai"
       ],
@@ -565,7 +565,7 @@
       "reason": "RELATO não vira Precedente.",
       "norm": "—",
       "limit": "Sem primária PIPC; nenhum ato brasileiro encontrado.",
-      "next": "Localizar primária PIPC.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "asiae-samsung-pipc"
       ],
@@ -586,7 +586,7 @@
       "reason": "Declaração corporativa aplicável a conta NVIDIA/GeForce NOW/app.",
       "norm": "LGPD, arts. 7º e 33 (referência)",
       "limit": "Não menciona LGPD nem ANPD; telemetria do app e treino não fechados.",
-      "next": "Telemetria NVIDIA app e treino de modelos.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "nvidia-politica-ptbr"
       ],
@@ -607,7 +607,7 @@
       "reason": "Preliminar oficial, rotulado como preliminar.",
       "norm": "Lei Antimonopólio (China)",
       "limit": "Preliminar, sem multa; concorrência, não dados do usuário. CADE/FTC/DOJ não pesquisados.",
-      "next": "Resultado SAMR; pesquisar CADE/FTC/DOJ.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "samr-nvidia-2025"
       ],
@@ -628,7 +628,7 @@
       "reason": "Declaração corporativa internacional com presença Brasil.",
       "norm": "LGPD, art. 33 (referência)",
       "limit": "Lista órgãos de queixa de outros países, não do Brasil; entidade contratante desconhecida.",
-      "next": "Versão Brasil/LGPD e entidade contratante.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "alibaba-politica-intl",
         "alibaba-regiao-brasil"
@@ -650,7 +650,7 @@
       "reason": "Declaração corporativa.",
       "norm": "LGPD, art. 9º (referência)",
       "limit": "Não diz região de armazenamento nem prazo; Service Agreement não lido.",
-      "next": "Ler Service Agreement.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "alibaba-model-studio"
       ],
@@ -671,7 +671,7 @@
       "reason": "RELATO não vira Precedente; segurança, não privacidade.",
       "norm": "—",
       "limit": "Sem aviso primário do MIIT.",
-      "next": "Localizar primária MIIT ou manter lacuna.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "aljazeera-miit-alibaba"
       ],
@@ -692,7 +692,7 @@
       "reason": "Declaração corporativa parcial verificada.",
       "norm": "LGPD, arts. 7º e 33",
       "limit": "IA não aparece no corpo; AI Service Terms não lidos; seção Brasil literal a conferir.",
-      "next": "Ler AI Service Terms e seção Brasil literal.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "tencent-politica",
         "tencent-infra-sp",
@@ -715,7 +715,7 @@
       "reason": "Queixa verificada como queixa, não decisão.",
       "norm": "GDPR, cap. V",
       "limit": "Queixa não é decisão; andamento e data exata abertos.",
-      "next": "Andamento da queixa.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "noyb-wechat"
       ],
@@ -736,7 +736,7 @@
       "reason": "Evidência independente condicionada.",
       "norm": "—",
       "limit": "Resposta da Tencent no apêndice não incorporada; vínculo Brasil baixo.",
-      "next": "Ler resposta Tencent no apêndice.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "citizenlab-wechat-mmtls"
       ],
@@ -757,7 +757,7 @@
       "reason": "Regras do produto Wenxin lidas em 31/12/2026; vínculo Brasil buscado e não localizado.",
       "norm": "LGPD (referência, vínculo Brasil baixo)",
       "limit": "Lacuna Brasil declarada com busca feita: nenhum vínculo Brasil/LGPD nas regras lidas.",
-      "next": "Releitura se surgir oferta ou seção Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "baidu-wenxin",
         "baidu-statement-ri"
@@ -779,7 +779,7 @@
       "reason": "Histórico verificável para a época; não sustenta afirmação atual no Brasil.",
       "norm": "—",
       "limit": "Histórico, parte corrigida; vínculo atual com Brasil desconhecido.",
-      "next": "Vínculo atual Brasil ou manter lacuna histórica.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "citizenlab-baidu-2016"
       ],
@@ -800,7 +800,7 @@
       "reason": "RELATO não vira Precedente.",
       "norm": "—",
       "limit": "Sem primária da corte; relevância atual baixa no Brasil.",
-      "next": "Primária da corte ou manter lacuna.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "chinadaily-baidu-jiangsu"
       ],
