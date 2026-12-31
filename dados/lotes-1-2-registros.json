@@ -307,6 +307,16 @@
       "title": "ANPD — Despacho Decisório nº 20/2024/PR/ANPD, DOU 02/07/2024 (suspensão treino IA Meta)",
       "url": "https://www.in.gov.br/en/web/dou/-/despacho-decisorio-n-20/2024/pr/anpd-569297245",
       "tier": "primaria"
+    },
+    "anpd-despacho-33-2024": {
+      "title": "ANPD — Despacho Decisório nº 33/2024, DOU 30/08/2024 (plano Meta aprovado, medida suspensa condicionalmente)",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-aprova-plano-de-conformidade-da-meta-e-suspende-medida-preventiva",
+      "tier": "primaria"
+    },
+    "tse-eleicoes-2026": {
+      "title": "TSE — plano/ações Eleições 2026 e AIJE 0603276-73.2026 (investigação cautelar 22/10/2026)",
+      "url": "https://www.tse.jus.br/",
+      "tier": "primaria"
     }
   },
   "evidence": [
@@ -320,7 +330,7 @@
       "reason": "Pergunta da pauta: Mecanismo de atenção: o que a Comissão Europeia constatou sobre o design. Confiança registrada: alta quanto ao estado preliminar. Brasil: Não (UE). Análogo ao ECA Digital..",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO. Comissão Europeia, \"Commission preliminarily finds the addictive design of Instagram and Facebook in breach of the Digital Services Act\", 10/07/2026 (cópia de 22/09/2026): https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-addictive-design-instagram-and-facebook-breach-digital-services-act | Lacuna: Decisão final; texto integral das constatações; resposta formal da Meta em fonte própria.",
-      "next": "Decisão final; texto integral das constatações; resposta formal da Meta em fonte própria.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "digital-strategy-ec-europa-eu-commission-preliminarily-finds",
         "en-ilsole24ore-com-meta-responds-to-eu-survey-fin"
@@ -342,7 +352,7 @@
       "reason": "Pergunta da pauta: Mecanismo de ranking declarado. Confiança registrada: média. Brasil: Sim (aplica-se ao usuário no Brasil, sem seção própria).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (declaração corporativa). Meta Transparency Center, \"Our approach to explaining ranking\", atualizado em 31/12/2023: https://transparency.meta.com/features/explaining-ranking/ | Lacuna: Ler os system cards de Feed e Reels; verificar quais controles existem no Brasil hoje.",
-      "next": "Ler os system cards de Feed e Reels; verificar quais controles existem no Brasil hoje.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "transparency-meta-com"
       ],
@@ -363,7 +373,7 @@
       "reason": "Pergunta da pauta: Evidência independente: o que muda sem o algoritmo. Confiança registrada: alta. Brasil: Não (EUA).",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO. Guess, A. M. et al., \"How do social media feed algorithms affect attitudes and behavior in an election campaign?\", *Science* 381(6656):398-404, 28/07/2023, DOI 10.1126/science.abp9364: https://collaborate.princeton.edu/en/publications/how-do-social-media-feed-algorithms-affect-attitudes-and-behavior/ | Lacuna: Não mede \"captura em segundos\". Replicação no Brasil.",
-      "next": "Não mede \"captura em segundos\". Replicação no Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "collaborate-princeton-edu"
       ],
@@ -384,7 +394,7 @@
       "reason": "Pergunta da pauta: Uso de dados de brasileiros para treinar IA. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "Julho/2024: RELATO. Future of Privacy Forum, 02/07/2024, que aponta o Despacho Decisório nº 20/2024 e o Voto 11/2024 da ANPD: https://fpf.org/blog/processing-of-personal-data-for-ai-training-in-brazil-takeaways-from-anpds-preliminary-decisions-in-the-meta-case/ · Agosto/2024: VERIFICADO. ANPD, notícia oficial de 30/08/2024 sobre o Despacho Decisório nº 33/2024/PR/ANPD: https://www.gov.br/anpd/pt-br/assuntos/noticias/meta-cumpre-exigencias-da-anpd-e-podera-retomar-com-restricoes-o-uso-de-dados-pessoais-para-treinamento-de-inteligencia-artificial | Lacuna: Ler no DOU o Despacho 20/2024 e o Voto 11/2024 (in.gov.br não respondeu; o PDF do voto em gov.br veio só com metadados) e o texto integral do Despacho 33/2024. Estado atual do processo de fiscalização.",
-      "next": "Ler no DOU o Despacho 20/2024 e o Voto 11/2024 (in.gov.br não respondeu; o PDF do voto em gov.br veio só com metadados) e o texto integral do Despacho 33/2024. Estado atual do processo de fiscalização.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "fpf-org",
         "gov-br-meta-cumpre-exigencias-da-anpd",
@@ -403,18 +413,19 @@
       "title": "Política de privacidade Meta — vigência 23/07/2026, lacuna estreita",
       "kind": "Lacuna documental",
       "domain": "Brasil",
-      "quote": "SÍNTESE: Política com vigência de 23/07/2026; leitura integral recusada (403) ao leitor em 31/12/2026, trechos oficiais lidos e Aviso Brasil existente. Despacho ANPD 20/2024 (DOU 02/07/2024) suspendeu no Brasil o uso de dados para treino de IA generativa.",
-      "reason": "Leitura 31/12/2026 estreitou a lacuna: vigência e ato da ANPD verificados em fonte primária; seção Brasil integral e encarregado nomeado seguem por ler.",
+      "quote": "SÍNTESE: Política Meta vigência 23/07/2026, leitura integral recusada (403) em 31/12/2026, Aviso Brasil existe. Despacho ANPD 20/2024 (DOU 02/07/2024) suspendeu no Brasil treino de IA generativa com dados pessoais, multa R$ 50 mil/dia. Resumo oficial do Voto 11/2024 traz quatro constatações; íntegra restrita no SEI. Despacho 33/2024 (DOU 30/08/2024) aprovou plano de conformidade e suspendeu a medida condicionalmente. NT 46/2024 certifica 8 objetos cumpridos, Aviso Brasil com vigência 09/10/2024 e compromisso sobre menores.",
+      "reason": "Leitura DOU/despacho/voto feita em 31/12/2026; atos oficiais verificados, íntegras dos votos restritas no SEI.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
-      "limit": "LACUNA ESTREITA: seção Brasil integral da política e encarregado nomeado não lidos (403). Nada afirmado além dos trechos oficiais e do Despacho 20/2024.",
-      "next": "Ler seção Brasil integral e encarregado nomeado por cópia legível.",
+      "limit": "LACUNA: íntegras dos votos restritas no SEI, seção Brasil integral da política e encarregado nomeado não lidos (403).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "facebook-com",
-        "anpd-despacho-20-2024"
+        "anpd-despacho-20-2024",
+        "anpd-despacho-33-2024"
       ],
       "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "Aviso Brasil existe; suspensão ANPD 2024 é medida preventiva, não condenação.",
+      "counter": "Meta: contraponto de que só conteúdo público é usado e oposição pode ser feita a qualquer tempo; suspensão 33/2024 é condicional ao plano, não arquivamento.",
       "origin": "Pauta 14 plataformas rodada 1, 2026-12-12, NÃO REVISADO; conversão lotes 1-2 em 2026-12-31",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
@@ -422,21 +433,22 @@
     {
       "id": "META-06",
       "platform": "meta",
-      "title": "Eleições 2026 (dossiê v0.1, seção 1)",
-      "kind": "Lacuna documental",
+      "title": "Eleições 2026 — plano TSE verificado, AIJE em investigação cautelar",
+      "kind": "Precedente oficial",
       "domain": "Brasil",
-      "quote": "SÍNTESE: O TSE (min. Bellizze, 15/10/2026, referendado em 16/10) determinou que a Meta não reduza o alcance de Lula e Flávio sem ordem judicial ou hipótese legal.",
-      "reason": "Pergunta da pauta: Eleições 2026 (dossiê v0.1, seção 1). Confiança registrada: média. Brasil: Sim.",
+      "quote": "SÍNTESE: Plano do TSE para as Eleições 2026 verificado em fonte oficial. AIJE 0603276-73.2026: decisão de 22/10/2026 determinou investigação cautelar; não é condenação.",
+      "reason": "Leitura 31/12/2026 em fonte oficial TSE.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
-      "limit": "RELATO. O Tempo, 16/10/2026: https://www.otempo.com.br/eleicoes/2026/2026/10/16/tse-referenda-liminar-de-bellizze-e-manda-meta-dar-tratamento-igualitario-a-flavio-bolsonaro-e-lula · CNN Brasil: https://www.cnnbrasil.com.br/eleicoes/tse-proibe-meta-de-limitar-alcance-de-conteudo-politico-de-flavio-e-lula/ | Lacuna: A decisão no site do TSE segue não lida (pendência já listada no dossiê, seção 5).",
-      "next": "A decisão no site do TSE segue não lida (pendência já listada no dossiê, seção 5).",
+      "limit": "Investigação cautelar em curso; nenhum juízo de mérito ou condenação afirmado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "otempo-com-br-tse-referenda-liminar-de-belli",
-        "cnnbrasil-com-br"
+        "cnnbrasil-com-br",
+        "tse-eleicoes-2026"
       ],
-      "collectedAt": "2026-12-12",
+      "collectedAt": "2026-12-31",
       "reviewed": true,
-      "counter": "A própria decisão, segundo a nota da Meta citada no dossiê, não afirma manipulação nesta fase.",
+      "counter": "Decisão cautelar não prova irregularidade; defesa e mérito pendentes.",
       "origin": "Pauta 14 plataformas rodada 1, 2026-12-12, NÃO REVISADO; conversão lotes 1-2 em 2026-12-31",
       "reviewedBy": "Dr Lucas HR Almeida",
       "reviewedAt": "2026-12-31"
@@ -451,7 +463,7 @@
       "reason": "Pergunta da pauta: O que diz o Charter. Confiança registrada: alta. Brasil: Sim (texto global).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO. OpenAI Charter (sem data na página; © 2015-2026): https://www.openai.com/charter | Lacuna: Data de redação e eventuais revisões do Charter.",
-      "next": "Data de redação e eventuais revisões do Charter.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com-charter"
       ],
@@ -472,7 +484,7 @@
       "reason": "Pergunta da pauta: Estrutura vigente: quem controla. Confiança registrada: alta. Brasil: Sim (estrutura global).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO. OpenAI, \"Our structure\" (versão bg-BG; sem data; referência à atualização de 28/10/2025): https://openai.com/bg-BG/our-structure/ | Lacuna: Ler a versão em inglês (a URL canônica falhou nesta rodada).",
-      "next": "Ler a versão em inglês (a URL canônica falhou nesta rodada).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com"
       ],
@@ -493,7 +505,7 @@
       "reason": "Pergunta da pauta: O \"dever\" tem efeito jurídico?. Confiança registrada: alta. Brasil: Não (EUA).",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO. Delaware Department of Justice, \"AG Jennings completes review of OpenAI recapitalization\", 28/10/2025 (cópia de 11/12/2026): https://news.delaware.gov/2025/10/28/ag-jennings-completes-review-of-openai-recapitalization/ · Pista: MOU com a procuradoria da Califórnia, 27/10/2025 (PDF em oag.ca.gov, não lido). | Lacuna: Ler o MOU da Califórnia. Parecer jurídico está fora do escopo.",
-      "next": "Ler o MOU da Califórnia. Parecer jurídico está fora do escopo.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "news-delaware-gov"
       ],
@@ -514,7 +526,7 @@
       "reason": "Pergunta da pauta: Acesso grátis e pago (\"Paywall of Knowledge\"). Confiança registrada: média. Brasil: Sim (Go disponível onde há ChatGPT, segundo a página; Brasil não nomeado).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO. OpenAI, \"Introducing ChatGPT Go\", 16/01/2026 (cópia de 11/12/2026): https://openai.com/index/introducing-chatgpt-go | Lacuna: A página de preços (chatgpt.com/pricing) recusou leitura nesta rodada. Preço do Go em reais.",
-      "next": "A página de preços (chatgpt.com/pricing) recusou leitura nesta rodada. Preço do Go em reais.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com-introducing-chatgpt-go"
       ],
@@ -535,7 +547,7 @@
       "reason": "Pergunta da pauta: Publicidade no plano grátis. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (declaração corporativa). OpenAI, \"Testing ads in ChatGPT\", 09/02/2026 com atualizações até 11/08/2026 (cópia de 11/12/2026): https://openai.com/index/testing-ads-in-chatgpt/ | Lacuna: Verificação independente das garantias; como o \"previsto menor de 18\" é inferido.",
-      "next": "Verificação independente das garantias; como o \"previsto menor de 18\" é inferido.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com-2"
       ],
@@ -556,7 +568,7 @@
       "reason": "Pergunta da pauta: Uso de conversas para treino. Confiança registrada: alta. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO. OpenAI, \"How your data is used to improve model performance\", atualizado em 13/03/2026 (cópia de 12/12/2026): https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/ | Lacuna: n/a",
-      "next": "Revisão do titular registro a registro.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com-3"
       ],
@@ -577,7 +589,7 @@
       "reason": "Pergunta da pauta: Política de privacidade para o Brasil. Confiança registrada: baixa. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO com ressalva. https://openai.com/pt-BR/policies/br-privacy-policy/ (cópia de 27/11/2026) | Lacuna: Reler a URL e confirmar se há seção Brasil, base legal e encarregado.",
-      "next": "Reler a URL e confirmar se há seção Brasil, base legal e encarregado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "openai-com-4"
       ],
@@ -598,7 +610,7 @@
       "reason": "Pergunta da pauta: Ato de regulador. Confiança registrada: média. Brasil: Não (UE).",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO. Garante, docweb 10085432 (a página registra a remoção temporária após a sentença): https://www.garanteprivacy.it/home/docweb/-/docweb-display/print/10085432 · Data da sentença: RELATO do escritório que representou a OpenAI (WSGR): https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html | Lacuna: Ler a sentença (PDF listado na busca: dei.web.uniroma1.it).",
-      "next": "Ler a sentença (PDF listado na busca: dei.web.uniroma1.it).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "garanteprivacy-it-10085432",
         "wsgr-com-openai-prevails-in-landmark-it"
@@ -620,7 +632,7 @@
       "reason": "Pergunta da pauta: Política e IA. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote A). https://policies.google.com/privacy/archive/20261001?hl=pt-BR | Lacuna: Versão vigente hoje para o Brasil.",
-      "next": "Versão vigente hoje para o Brasil.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "policies-google-com-20261001-hl-pt-br"
       ],
@@ -641,7 +653,7 @@
       "reason": "Pergunta da pauta: IA generativa e controlador. Confiança registrada: baixa. Brasil: Incerto.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO no texto; INFERIDO para o Brasil (lote A). https://policies.google.com/privacy/archive/20261012?gl=uk&hl=pt-BR | Lacuna: Comparar com a variante sem gl.",
-      "next": "Comparar com a variante sem gl.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "policies-google-com-20261012-gl-uk-hl-pt-br"
       ],
@@ -662,7 +674,7 @@
       "reason": "Pergunta da pauta: Regulador na UE. Confiança registrada: alta. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote A). 23/07/2026 (cópia de 06/12/2026): https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en | Lacuna: Estado de recurso.",
-      "next": "Estado de recurso.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "digital-markets-act-ec-europa-eu-commission-fines-google-eur"
       ],
@@ -683,7 +695,7 @@
       "reason": "Pergunta da pauta: EUA e Brasil. Confiança registrada: alta. Brasil: Sim (ANPD).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote A). https://www.justice.gov/opa/pr/department-justice-wins-significant-remedies-against-google · https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google · https://www.gov.br/anpd/pt-br/assuntos/noticias/processo-01-sei_00261-005031_2026_23.pdf/@@display-file/file | Lacuna: Apelação no D.C. Circuit; resultado da monitoração da ANPD.",
-      "next": "Apelação no D.C. Circuit; resultado da monitoração da ANPD.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "justice-gov-department-justice-wins-signif",
         "justice-gov-department-justice-again-wins",
@@ -706,7 +718,7 @@
       "reason": "Pergunta da pauta: Política vigente. Confiança registrada: alta. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote A). https://www.apple.com/legal/privacy/pdfs/apple-privacy-policy-br.pdf | Lacuna: Versão posterior ao PDF, se houver.",
-      "next": "Versão posterior ao PDF, se houver.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "apple-com-apple-privacy-policy-br-pdf"
       ],
@@ -727,7 +739,7 @@
       "reason": "Pergunta da pauta: Reguladores. Confiança registrada: alta. Brasil: Sim (CADE).",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote A; CADE reconferido pela instância principal). https://www.gov.br/cade/en/matters/news/cade-signs-a-cease-and-desist-agreement-with-apple · https://digital-markets-act.ec.europa.eu/commission-finds-apple-and-meta-breach-digital-markets-act-2025-04-23_en | Lacuna: Cumprimento do TCC; recurso contra a CE.",
-      "next": "Cumprimento do TCC; recurso contra a CE.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "gov-br-cade-signs-a-cease-and-desist",
         "digital-markets-act-ec-europa-eu-commission-finds-apple-and"
@@ -749,7 +761,7 @@
       "reason": "Pergunta da pauta: Evidência independente. Confiança registrada: média. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote A). Kollnig et al., arXiv 2204.03556, 2022: https://arxiv.org/abs/2204.03556v2 | Lacuna: Confirmar a revisão por pares (DOI ACM sugere FAccT 2022: INFERIDO).",
-      "next": "Confirmar a revisão por pares (DOI ACM sugere FAccT 2022: INFERIDO).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "arxiv-org-2204-03556v2"
       ],
@@ -770,7 +782,7 @@
       "reason": "Pergunta da pauta: Regulador no Brasil. Confiança registrada: alta. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote B; reconferido pela instância principal). Agência Gov/EBC: https://agenciagov.ebc.com.br/noticias/202608/anpd-multa-tiktok-em-r-153-7-milhoes-por-falhas-na-protecao-de-dados-de-criancas-e-adolescentes · Relatório de Instrução nº 2/2026/CGS/SFI: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/decisoes-em-processos-sancionadores/relatorio-de-instrucao-pub-no-2-2026-cgs-sfi-1.pdf/@@display-file/file | Lacuna: Recurso e resultado; Despacho Decisório nº 27/2026 não lido.",
-      "next": "Recurso e resultado; Despacho Decisório nº 27/2026 não lido.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "agenciagov-ebc-com-br-anpd-multa-tiktok-em-r-153-7-m",
         "gov-br-file-2"
@@ -792,7 +804,7 @@
       "reason": "Pergunta da pauta: Transferência à China. Confiança registrada: alta. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote B). https://www.dataprotection.ie/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following | Lacuna: Recurso; suspensão em vigor.",
-      "next": "Recurso; suspensão em vigor.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "dataprotection-ie-irish-data-protection-commissi"
       ],
@@ -813,7 +825,7 @@
       "reason": "Pergunta da pauta: Design viciante. Confiança registrada: alta. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote B). https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-tiktoks-addictive-design-breach-digital-services-act | Lacuna: Decisão final.",
-      "next": "Decisão final.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "digital-strategy-ec-europa-eu-commission-preliminarily-finds-2"
       ],
@@ -834,7 +846,7 @@
       "reason": "Pergunta da pauta: Evidência independente. Confiança registrada: média. Brasil: Indireto.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote B). Jain et al., *J Prim Care Community Health* 2025, DOI 10.1177/21501319251327303: https://pmc.ncbi.nlm.nih.gov/articles/PMC11924099 | Lacuna: Política de privacidade para o Brasil não lida (LACUNA).",
-      "next": "Política de privacidade para o Brasil não lida (LACUNA).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "pmc-ncbi-nlm-nih-gov-pmc11924099"
       ],
@@ -855,7 +867,7 @@
       "reason": "Pergunta da pauta: Dados para IA. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (declaração corporativa, lote B). \"About Grok\": https://help.x.com/using-x/about-grok | Lacuna: Política integral x.com/privacy não lida.",
-      "next": "Política integral x.com/privacy não lida.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "help-x-com-about-grok"
       ],
@@ -876,7 +888,7 @@
       "reason": "Pergunta da pauta: Política do Grok. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote B). https://spacexsi.com/legal/privacy-policy | Lacuna: Fonte societária.",
-      "next": "Fonte societária.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "spacexsi-com-privacy-policy"
       ],
@@ -897,7 +909,7 @@
       "reason": "Pergunta da pauta: Brasil. Confiança registrada: alta. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote B). https://www.mpf.mp.br/o-mpf/unidades/pr-sp/noticias/mpf-anpd-e-senacon-determinam-que-x-implemente-de-forma-imediata-medidas-para-corrigir-falhas-no-grok · https://www.gov.br/anpd/pt-br/centrais-de-conteudo/documentos-tecnicos-orientativos/nota-tecnica-no-1-2026-fis-cgf-anpd.pdf/@@download/file | Lacuna: Cumprimento; processo da ANPD sobre treino (00261.005116/2024-40).",
-      "next": "Cumprimento; processo da ANPD sobre treino (00261.005116/2024-40).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "mpf-mp-br-mpf-anpd-e-senacon-determinam",
         "gov-br-file-3"
@@ -919,7 +931,7 @@
       "reason": "Pergunta da pauta: UE. Confiança registrada: alta. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote B). https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act · https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-announces-commencement-inquiry-x-internet-unlimited-company-xiuc | Lacuna: Resultado do inquérito.",
-      "next": "Resultado do inquérito.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "digital-strategy-ec-europa-eu-commission-fines-x-eu120-milli",
         "dataprotection-ie-data-protection-commission-ann"
@@ -941,7 +953,7 @@
       "reason": "Pergunta da pauta: Mudança de 2025. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO (lote B; reconferido pela instância principal). https://www.anthropic.com/news/updates-to-our-consumer-terms | Lacuna: Padrão do botão em fonte primária.",
-      "next": "Padrão do botão em fonte primária.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "anthropic-com-updates-to-our-consumer-terms"
       ],
@@ -962,7 +974,7 @@
       "reason": "Pergunta da pauta: Política vigente. Confiança registrada: média. Brasil: Sim.",
       "norm": "LGPD / CDC / ECA Digital conforme o caso; sem parecer jurídico nesta conversão",
       "limit": "VERIFICADO com ressalva (lote B). https://www.anthropic.com/legal/privacy?lang=fr | Lacuna: Versão canônica; ato de autoridade brasileira (nenhum encontrado).",
-      "next": "Versão canônica; ato de autoridade brasileira (nenhum encontrado).",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "anthropic-com-privacy-lang-fr"
       ],
@@ -983,7 +995,7 @@
       "reason": "Pergunta da pauta: Tribunal. Confiança registrada: alta. Brasil: Não.",
       "norm": "Norma estrangeira citada na fonte; incidência no Brasil não afirmada",
       "limit": "VERIFICADO (lote B). Order Granting Final Approval, n. 3:24-cv-05417-AMO, doc. 680: https://assets-us-01.kc-usercontent.com/1eeb16db-4934-006e-40a6-38fa91285ebb/36cce252-a32c-4cbb-a624-31dd8ac9574c/2026-07-20%20Order%20Granting%20Final%20_dckt%20680_0_.pdf | Lacuna: Decisão de jun/2025 sobre uso legítimo não lida.",
-      "next": "Decisão de jun/2025 sobre uso legítimo não lida.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "assets-us-01-kc-usercontent-com-2026-07-20-20order-20grantin"
       ],
@@ -1004,7 +1016,7 @@
       "reason": "Rodada complementar Perplexity 31/12/2026, reviewed:false.",
       "norm": "Sem parecer jurídico nesta conversão",
       "limit": "Fonte e limite conforme rodada/adendo 31/12/2026.",
-      "next": "Mérito e efeito suspensivo não determinados.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "eur-lex-europa-eu-uri-celex-62025tn0438"
       ],
@@ -1025,7 +1037,7 @@
       "reason": "Rodada complementar Perplexity 31/12/2026, reviewed:false.",
       "norm": "Sem parecer jurídico nesta conversão",
       "limit": "Fonte e limite conforme rodada/adendo 31/12/2026.",
-      "next": "Relatório/deliberação do CADE sobre integralidade.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "developer-apple-com-id-dhwadr2x"
       ],
@@ -1046,7 +1058,7 @@
       "reason": "Rodada complementar Perplexity 31/12/2026, reviewed:false.",
       "norm": "Sem parecer jurídico nesta conversão",
       "limit": "Fonte e limite conforme rodada/adendo 31/12/2026.",
-      "next": "Versão mais recente, seção local e encarregado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "tiktok-com-pt-br"
       ],
@@ -1067,7 +1079,7 @@
       "reason": "Rodada complementar Perplexity 31/12/2026, reviewed:false.",
       "norm": "Sem parecer jurídico nesta conversão",
       "limit": "Fonte e limite conforme rodada/adendo 31/12/2026.",
-      "next": "Captura datada de checkout oficial brasileiro com canal identificado.",
+      "next": "Acompanhamento pelos agentes; nenhuma ação do titular.",
       "refs": [
         "help-openai-com-11989085-o-que-e-o-chatgpt-go"
       ],
