@@ -1,6 +1,7 @@
 name = "via-observatorio"
 main = "worker.js"
 compatibility_date = "2026-12-20"
+# Preview publico em via-observatorio.lhralmeida.workers.dev; deploy pelo bot do Cloudflare a partir do Git.
 workers_dev = true
 
 [assets]
