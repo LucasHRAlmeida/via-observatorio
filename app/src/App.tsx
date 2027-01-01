@@ -80,6 +80,7 @@ export default function App() {
         </a>
         <nav aria-label="Principal">
           <a href="#destaques">Tese</a>
+          <a href="#sobre">Sobre</a>
           <a href="#metodo">Método</a>
           <a href="#plataformas">Plataformas</a>
           <a href="#registros">Registros</a>
@@ -206,6 +207,21 @@ export default function App() {
                 <p className="modelo">{DELTA_MODELO}</p>
                 <a className="link-forte" href="#delta">Como registrar<Seta /></a>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="sobre" className="secao sobre" aria-labelledby="h-sobre">
+          <div className="secao-in">
+            <p className="kicker">Sobre o Observatório</p>
+            <h2 id="h-sobre" className="serif sobre-titulo">Observar antes de alegar.</h2>
+            <p className="sobre-lede">O Observatório VIA registra, com data e fonte, o que as plataformas declaram, o que autoridades decidiram e onde falta documento. Não mede intenção: mede assimetria, em prova que qualquer pessoa pode conferir.</p>
+            <div className="grade sobre-grade">
+              <article className="card"><small className="num">O que é</small><h3 className="serif">Um acervo, não um veredito</h3><p className="corpo">Registros datados sobre privacidade e soberania informacional, plataforma por plataforma. Cada registro traz fonte, limite e contraponto quando existe.</p></article>
+              <article className="card"><small className="num">Método</small><h3 className="serif">Fonte primária primeiro</h3><p className="corpo">Política, decisão e documento oficial antes de imprensa. Relato não vira precedente, e lacuna declarada não vira afirmação.</p><a className="link-forte" href="#metodo">Ver o método<Seta /></a></article>
+              <article className="card"><small className="num">Rótulos</small><h3 className="serif">Verdade no rótulo</h3><p className="corpo">Cláusula documental, precedente oficial, indício condicionado, lacuna documental e contraprova. Fato, relato e inferência nunca se misturam.</p></article>
+              <article className="card"><small className="num">Limites</small><h3 className="serif">O que isto não prova</h3><p className="corpo">Política citada é o que a empresa declara, não comportamento interno verificado. Documento de trabalho; não é assessoria jurídica nem acusação de ilícito sem decisão.</p></article>
+              <article className="card azulado"><small className="num">Quem assina</small><h3 className="serif">Humano no portão</h3><p className="corpo">Autoria da Iniciativa VIA, responsabilidade editorial do Dr Lucas HR Almeida. Nada é publicado sem decisão humana nomeada.</p><a className="link-forte" href="https://iniciativa-via.com/via-hub/">VIA Hub<Seta c="↗" /></a></article>
             </div>
           </div>
         </section>

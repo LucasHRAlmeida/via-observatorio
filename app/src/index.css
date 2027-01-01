@@ -341,3 +341,10 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
   .painel, .faixa-in, .passos, .card, .evidencia { box-shadow: none; }
   .evidencia { break-inside: avoid; }
 }
+
+/* Sobre / About */
+.sobre { background: linear-gradient(145deg,#fbfcfa,var(--paper-soft)); border-top:1px solid var(--paper-line); }
+.sobre-titulo { font-size:clamp(32px,4vw,52px) !important; line-height:1.05; margin-bottom:14px !important; }
+.sobre-lede { max-width:72ch; font-size:18px; line-height:1.65; color:var(--texto); margin:0 0 28px; }
+.sobre-grade { grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.sobre .card h3 { font-size:26px; }
